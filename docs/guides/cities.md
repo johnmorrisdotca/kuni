@@ -5,14 +5,14 @@ order: 18
 description: Load the world's cities in tiers, look one up by id, list a country's, and find the city nearest to a point.
 ---
 
-The cities come in tiers, so a page pays only for what it uses. `capitals` holds every capital of any size; `1m` (a million people or more), `100k` (100,000 or more) and `15k` (15,000 or more) hold every city of that many people, capitals too, so a capital can be in two tiers; `citySet` keeps a city once. A country has exactly one national capital; another seat of government (Cape Town, Kyoto) is `"alternate"`, and the capital of a subdivision is `"subdivision"`. `docs/cities.md` counts what is in each tier and what is missing, and the README's entry table gives each size.
+Load the tiers your page needs. A city can belong to both `capitals` and its population tier. `citySet` keeps each city once. The capital roles are `"national"` for the primary national capital, `"alternate"` for an alternate capital, and `"subdivision"` for a subdivision capital. The [coverage report](../cities.md) counts what each tier contains, and the README's entry table gives its size.
 
 | Import | Holds |
 | --- | --- |
 | `@johnmorrisdotca/kuni/cities/capitals` | every capital, of a country or of a subdivision |
 | `@johnmorrisdotca/kuni/cities/1m` | the cities of a million people or more |
-| `@johnmorrisdotca/kuni/cities/100k` | the cities of 100,000 or more |
-| `loadCities("15k")` | the cities of 15,000 or more, made from the countries' own files (all of them are fetched) |
+| `@johnmorrisdotca/kuni/cities/100k` | cities with 100,000 to under 1 million people |
+| `loadCities("15k")` | cities with 15,000 to under 100,000 people, assembled from all country files |
 | `@johnmorrisdotca/kuni/cities/<code>` | one country's cities, every tier together (`/cities/jp`) |
 | `@johnmorrisdotca/kuni/cities` | the lookups: `citySet`, `loadCities`, `citiesOf`, `cityById` |
 | `@johnmorrisdotca/kuni/places` | `continents()`, `countriesOf(continent)`, `searchPlaces(text)` and `cityNamesOf(code)`, for a chooser |
@@ -52,7 +52,7 @@ console.log(tokyo.timeZone, tokyo.timeZoneEstimated, tokyo.elevation, country(to
 
 `continents()` lists the seven continents with their names in English and Japanese, and `countriesOf("AS")` the countries of one, both from kuni's groupings. `searchPlaces(text, { lang, limit })` finds countries and cities by what somebody typed, in English, Japanese or the place's own language, with case, accents and kana folded (a small kana the same as its full-size one), ranked by the whole name, the start of it, the start of a word, then anywhere, and by population among equals. By default it looks in the capitals and the cities of 100,000 or more; `tiers` names others (`"15k"` fetches every country's file) and `country` searches one country's cities, every tier, on their own. `lang` is the language of each hit's `label`. Kuni draws nothing: a page builds its own chooser on these.
 
-For a box that searches as somebody types, `searchPlaces(text, { match: "start" })` finds a name only from its start or the start of a word in it (Paris and New York for "york", not "ork"), and so fetches only the part of the capitals and of the 100k tier that holds such names: about 50 kB gzipped for a first search at the median and 120 kB at most, against 472 kB for the three whole tiers. Each part is an entry of its own, `/cities/capitals-<key>` and `/cities/100k-<key>`: a to z, `0`, a kana row (`kana-k`), or one of sixteen groups for kanji and other scripts. For a country, `cityNamesOf("US")` gives the light list first, each city's `id`, `name` and `major` (the capital and the first twenty), about half the country's full file; `cityById` fetches the rest of the one that is chosen.
+For a box that searches as somebody types, `searchPlaces(text, { match: "start" })` matches the start of a name or one of its words. For example, `"york"` finds New York City. It fetches only the part of the capitals and of the 100k tier that holds such names: about 50 kB gzipped for a first search at the median and 120 kB at most, against 472 kB for the three whole tiers. Each part is an entry of its own, `/cities/capitals-<key>` and `/cities/100k-<key>`: a to z, `0`, a kana row (`kana-k`), or one of sixteen groups for kanji and other scripts. For a country, `cityNamesOf("US")` gives the light list first, each city's `id`, `name` and `major` (the capital and the first twenty), about half the country's full file; `cityById` fetches the rest of the one that is chosen.
 
 ## What a city holds
 

@@ -12,7 +12,7 @@ import { CITY_ALIASES } from "./data/city-aliases.data";
 import { CITY_LOADERS } from "./data/city-loaders.data";
 import type { LatLon } from "./types";
 
-/** The four tiers, smallest first: `capitals` (every capital, of a country or a subdivision, of any size), `1m` (the other cities of a million people or more), `100k` (the others of 100,000 or more) and `15k` (the others of 15,000 or more). A city is in one tier only.
+/** The four tiers: `capitals` (national, alternate and subdivision capitals), `1m` (at least a million people), `100k` (100,000 to under a million), and `15k` (15,000 to under 100,000). A capital may also appear in its population tier.
  *
  * @example
  * ```ts
@@ -169,6 +169,8 @@ const citySet = (...lists: readonly (readonly City[])[]): CitySet => {
     add(countries, city.country, city);
     add(subdivisions, city.subdivision, city);
   }
+  for (const list of countries.values()) Object.freeze(list);
+  for (const list of subdivisions.values()) Object.freeze(list);
   // The unit vectors of every city, laid out flat, so that a search is one pass over one array.
   const vectors = new Float64Array(cities.length * 3);
   cities.forEach((city, at) => vectors.set(unit(city.lat, city.lon), at * 3));

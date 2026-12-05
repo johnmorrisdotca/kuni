@@ -66,6 +66,8 @@ describe("citySet", () => {
     expect(set.inSubdivision("FR-IDF")).toEqual([PARIS]);
     expect(set.inSubdivision("XX-1")).toEqual([]);
     expect(set.inCountry(3 as unknown as string)).toEqual([]);
+    expect(Object.isFrozen(set.inCountry("FR"))).toBe(true);
+    expect(Object.isFrozen(set.inSubdivision("FR-IDF"))).toBe(true);
   });
 
   it("answers the nearest city and how far it is", () => {

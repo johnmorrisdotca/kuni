@@ -126,7 +126,7 @@ interface SearchPlacesOptions {
   country?: string;
   /**
    * "anywhere" (the default) finds the text anywhere in a name. "start" finds it only at the start of a name or of a
-   * word in it (Paris, New York for "york"), and so fetches only the part of the capitals and of the 100k tier that
+   * word in it (New York for "york"), and so fetches only the part of the capitals and of the 100k tier that
    * holds such names (a few kilobytes, not the whole tier): the right one for a box that searches as somebody types.
    */
   match?: "anywhere" | "start";
@@ -137,8 +137,8 @@ const DEFAULT_TIERS: readonly CityTier[] = Object.freeze(["capitals", "1m", "100
 
 /**
  * What a person typed, found among countries and cities, best first. Names are compared folded (case, accents, width and
- * kana set aside, as `fold` does) over the English, Japanese and native names, and over a country's reading in kana; a city's
- * Japanese name is found as it is written (パリ, 東京), since no source gives a city's reading. A match is ranked: the whole name, then the
+ * kana set aside, as `fold` does) over the English, Japanese and native names, and over kana readings when available.
+ * A match is ranked: the whole name, then the
  * start of the name, then the start of a word in it, then anywhere in it; among equal matches the more populous place
  * comes first. Only the tiers asked for are loaded (by default the capitals and the cities of 100,000 or more); with
  * `country`, that country's cities, every tier, and no countries.
@@ -186,7 +186,7 @@ const searchPlaces = async (text: string, options: SearchPlacesOptions = {}): Pr
       const folded = fold(name);
       const at = folded.indexOf(wanted);
       if (at < 0) continue;
-      const here = folded === wanted ? 0 : at === 0 ? 1 : folded[at - 1] === " " ? 2 : 3;
+      const here = folded === wanted ? 0 : at === 0 ? 1 : folded.includes(` ${wanted}`) ? 2 : 3;
       if (here < score || (here === score && folded.length < length)) {
         score = here;
         length = folded.length;

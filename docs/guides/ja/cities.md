@@ -5,14 +5,14 @@ order: 18
 description: 世界の都市を段階ごとに読み込み、IDで引き、国別に一覧にし、ある地点に最も近い都市を探します。
 ---
 
-都市は段階（ティア）に分かれていて、ページは使うものの分だけを読み込みます。`capitals` は大きさにかかわらずすべての首都を、`1m`（100万人以上）、`100k`（10万人以上）、`15k`（1万5千人以上）はその人口のすべての都市を、首都も含めて収めます。そのため首都は2つの段階に入ることがあり、`citySet` は1つの都市を一度だけ保ちます。1つの国の国の首都（`"national"`）は1つだけです。ほかの政府の所在地（ケープタウン、京都）は `"alternate"`、行政区画の首都は `"subdivision"` です。各段階の件数と欠けている都市は `docs/cities.md` に、大きさは README のエントリー表にあります。
+ページに必要な区分だけを読み込めます。首都や州都などは `capitals` と人口別の区分の両方に入ることがあります。`citySet` は各都市を1件にまとめます。首都の種別は、国の主な首都が `"national"`、別の首都が `"alternate"`、行政区画の中心都市が `"subdivision"` です。区分ごとの収録件数は[収録状況のレポート（英語）](../../cities.md)、ファイルサイズは README の一覧で確認できます。
 
 | import 先 | 内容 |
 | --- | --- |
 | `@johnmorrisdotca/kuni/cities/capitals` | 国の首都と行政区画の首都のすべて |
 | `@johnmorrisdotca/kuni/cities/1m` | 人口100万人以上の都市 |
-| `@johnmorrisdotca/kuni/cities/100k` | 人口10万人以上の都市 |
-| `loadCities("15k")` | 人口1万5千人以上の都市。各国のファイルから作られます（すべての国のファイルを取得します） |
+| `@johnmorrisdotca/kuni/cities/100k` | 人口10万人以上100万人未満の都市 |
+| `loadCities("15k")` | 人口1万5千人以上10万人未満の都市。すべての国のファイルから集めます |
 | `@johnmorrisdotca/kuni/cities/<code>` | 1つの国の都市を、すべての段階まとめて（`/cities/jp`） |
 | `@johnmorrisdotca/kuni/cities` | 検索用の関数：`citySet`、`loadCities`、`citiesOf`、`cityById` |
 | `@johnmorrisdotca/kuni/places` | 場所の選択用：`continents()`、`countriesOf(continent)`、`searchPlaces(text)`、`cityNamesOf(code)` |

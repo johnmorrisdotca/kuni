@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Place search recognizes a word-start match even when the same text occurs earlier inside a word. `citySet` freezes the country and subdivision lists it returns. / 地名検索で、同じ文字列が先に単語の途中に現れても、後にある単語の先頭での一致を検出します。`citySet` が返す国別・行政区画別の一覧は変更できません。
+- Node and TypeScript usage examples can run on their own. The city guides now describe the population tiers and how they overlap with the capitals tier. / Node と TypeScript の利用例を単独で検証できます。都市ガイドに人口別の区分と首都・州都などの区分の重複を記載しました。
+- Refreshed the README's coverage and card styling guidance and regenerated the subdivision-name review table with current English labels. / README の収録件数とカードのスタイル設定を更新し、行政区画名の確認表を最新の英語名で再生成しました。
+
 ## [1.19.0] - 2026-11-27
 
 ### Added

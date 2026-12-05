@@ -184,6 +184,11 @@ describe("searchPlaces from the start of a word", () => {
     expect((await searchPlaces("ork", { match: "start" })).some((hit) => hit.kind === "city" && hit.city.name.en === "New York City")).toBe(false);
     expect((await searchPlaces("ork")).some((hit) => hit.kind === "city" && hit.city.name.en === "New York City")).toBe(true);
   });
+
+  it("finds a word start after an earlier match inside a word", async () => {
+    const hits = await searchPlaces("gua", { match: "start", tiers: ["capitals"], limit: 100 });
+    expect(hits.some((hit) => hit.kind === "city" && hit.city.id === "Q212773")).toBe(true); // Antigua Guatemala
+  });
 });
 
 describe("cityNamesOf", () => {

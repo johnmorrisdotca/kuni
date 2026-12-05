@@ -2004,18 +2004,18 @@ CLDR had no name that passed the checks, so the label below is the one kept. The
 | TZ-24 | 塔波拉区 | zh-hans | Tabora |
 | TZ-26 | 曼亚拉区 | zh-hans | Manyara |
 | TZ-29 | 恩琼贝区 | zh-hans | Njombe |
-| UA-07 | 沃伦州 | zh-hans | Volyn |
-| UA-09 | 卢甘斯克州 | zh-hans | Luhanshchyna |
-| UA-18 | 日托米尔州 | zh-hans | Zhytomyrshchyna |
-| UA-21 | 外喀尔巴阡州 | zh-hans | Zakarpattia |
-| UA-23 | 扎波罗热州 | zh-hans | Zaporizhzhya |
+| UA-07 | 沃伦州 | zh-hans | Volyn Oblast |
+| UA-09 | 卢甘斯克州 | zh-hans | Luhansk Oblast |
+| UA-18 | 日托米尔州 | zh-hans | Zhytomyr Oblast |
+| UA-21 | 外喀尔巴阡州 | zh-hans | Zakarpattia Oblast |
+| UA-23 | 扎波罗热州 | zh-hans | Zaporizhzhia Oblast |
 | UA-40 | 塞瓦斯托波尔 | zh-hans | Sevastopol |
-| UA-56 | 罗夫诺州 | zh-hans | Rivnenshchyna |
-| UA-59 | 苏梅州 | zh-hans | Sumshchyna |
-| UA-61 | 捷尔诺波尔州 | zh-hans | Ternopilshchyna |
-| UA-63 | 哈尔科夫州 | zh-hans | Kharkivshchyna |
-| UA-71 | 切尔卡瑟州 | zh-hans | Cherkashchyna |
-| UA-74 | 切尔尼希夫州 | zh-hans | Chernihivshchyna |
+| UA-56 | 罗夫诺州 | zh-hans | Rivne Oblast |
+| UA-59 | 苏梅州 | zh-hans | Sumy Oblast |
+| UA-61 | 捷尔诺波尔州 | zh-hans | Ternopil Oblast |
+| UA-63 | 哈尔科夫州 | zh-hans | Kharkiv Oblast |
+| UA-71 | 切尔卡瑟州 | zh-hans | Cherkasy Oblast |
+| UA-74 | 切尔尼希夫州 | zh-hans | Chernihiv Oblast |
 | UA-77 | 切尔尼夫齐州 | zh-hans | Chernivtsi Oblast |
 | UG-101 | 卡兰加拉区 | zh-hans | Kalangala |
 | UG-102 | 坎帕拉区 | zh-hans | Kampala |
@@ -3518,8 +3518,8 @@ CLDR had no name that passed the checks, so the label below is the one kept. The
 | IN-AR | 阿魯納恰爾邦 | zh-hant | Arunachal Pradesh |
 | IN-AS | 阿薩姆邦 | zh-hant | Assam |
 | IN-BR | 比哈爾邦 | zh-hant | Bihar |
-| IN-CG | 切蒂斯格爾邦 | zh-hant | Chhattīsgarh |
-| IN-DH | 達德拉-納加爾哈維利和達曼-第烏 | zh-hant | Dādra and Nagar Haveli and Damān and Diu |
+| IN-CG | 切蒂斯格爾邦 | zh-hant | Chhattisgarh |
+| IN-DH | 達德拉-納加爾哈維利和達曼-第烏 | zh-hant | Dadra and Nagar Haveli and Daman and Diu |
 | IN-GA | 果亞邦 | zh-hant | Goa |
 | IN-GJ | 古吉拉特邦 | zh-hant | Gujarat |
 | IN-HP | 喜馬偕爾邦 | zh-hant | Himachal Pradesh |
@@ -3543,7 +3543,7 @@ CLDR had no name that passed the checks, so the label below is the one kept. The
 | IN-SK | 錫金邦 | zh-hant | Sikkim |
 | IN-TN | 坦米爾納杜邦 | zh-hant | Tamil Nadu |
 | IN-TR | 特里普拉邦 | zh-hant | Tripura |
-| IN-TS | 泰倫加納邦 | zh-hant | Telangāna |
+| IN-TS | 泰倫加納邦 | zh-hant | Telangana |
 | IN-UK | 北阿坎德邦 | zh-hant | Uttarākhand |
 | IN-UP | 北方邦 | zh-hant | Uttar Pradesh |
 | IN-WB | 西孟加拉邦 | zh-hant | West Bengal |
@@ -5063,31 +5063,31 @@ CLDR had no name that passed the checks, so the label below is the one kept. The
 | TZ-27 | 蓋塔區 | zh-hant | Geita |
 | TZ-28 | 卡塔維區 | zh-hant | Katavi |
 | TZ-30 | 錫米尤區 | zh-hant | Simiyu |
-| UA-05 | 文尼察州 | zh-hant | Vinnychchyna |
-| UA-07 | 沃倫州 | zh-hant | Volyn |
-| UA-09 | 盧甘斯克州 | zh-hant | Luhanshchyna |
-| UA-12 | 第聶伯羅彼得羅夫斯克州 | zh-hant | Dnipropetrovshchyna |
-| UA-14 | 頓涅茨克州 | zh-hant | Donechchyna |
-| UA-21 | 外喀爾巴阡州 | zh-hant | Zakarpattia |
-| UA-23 | 扎波羅熱州 | zh-hant | Zaporizhzhya |
-| UA-26 | 伊萬諾-弗蘭基夫斯克州 | zh-hant | Prykarpattia |
+| UA-05 | 文尼察州 | zh-hant | Vinnytsia Oblast |
+| UA-07 | 沃倫州 | zh-hant | Volyn Oblast |
+| UA-09 | 盧甘斯克州 | zh-hant | Luhansk Oblast |
+| UA-12 | 第聶伯羅彼得羅夫斯克州 | zh-hant | Dnipropetrovsk Oblast |
+| UA-14 | 頓涅茨克州 | zh-hant | Donetsk Oblast |
+| UA-21 | 外喀爾巴阡州 | zh-hant | Zakarpattia Oblast |
+| UA-23 | 扎波羅熱州 | zh-hant | Zaporizhzhia Oblast |
+| UA-26 | 伊萬諾-弗蘭基夫斯克州 | zh-hant | Ivano-Frankivsk Oblast |
 | UA-30 | 基輔 | zh-hant | Kyiv |
-| UA-32 | 基輔州 | zh-hant | Kyivshchyna |
-| UA-35 | 基洛沃赫拉德州 | zh-hant | Kirovohradschyna |
+| UA-32 | 基輔州 | zh-hant | Kyiv Oblast |
+| UA-35 | 基洛沃赫拉德州 | zh-hant | Kirovohrad Oblast |
 | UA-40 | 塞瓦斯托波爾 | zh-hant | Sevastopol |
-| UA-43 | 克里米亞自治共和國 | zh-tw | Crimea |
-| UA-46 | 利沃夫州 | zh-hant | Lvivshchyna |
-| UA-48 | 尼古拉耶夫州 | zh-hant | Mykolayivschyna |
-| UA-51 | 奧德薩州 | zh-hant | Odeshchyna |
-| UA-53 | 波爾塔瓦州 | zh-hant | Poltavshchyna |
-| UA-56 | 羅夫諾州 | zh-hant | Rivnenshchyna |
-| UA-59 | 蘇梅州 | zh-hant | Sumshchyna |
-| UA-61 | 捷爾諾波爾州 | zh-hant | Ternopilshchyna |
-| UA-63 | 哈爾科夫州 | zh-hant | Kharkivshchyna |
-| UA-65 | 赫爾松州 | zh-hant | Khersonshchyna |
-| UA-68 | 赫梅利尼茨基州 | zh-hant | Khmelnychchyna |
-| UA-71 | 切爾卡瑟州 | zh-hant | Cherkashchyna |
-| UA-74 | 切爾尼希夫州 | zh-hant | Chernihivshchyna |
+| UA-43 | 克里米亞自治共和國 | zh-tw | Autonomous Republic of Crimea |
+| UA-46 | 利沃夫州 | zh-hant | Lviv Oblast |
+| UA-48 | 尼古拉耶夫州 | zh-hant | Mykolaiv Oblast |
+| UA-51 | 奧德薩州 | zh-hant | Odesa Oblast |
+| UA-53 | 波爾塔瓦州 | zh-hant | Poltava Oblast |
+| UA-56 | 羅夫諾州 | zh-hant | Rivne Oblast |
+| UA-59 | 蘇梅州 | zh-hant | Sumy Oblast |
+| UA-61 | 捷爾諾波爾州 | zh-hant | Ternopil Oblast |
+| UA-63 | 哈爾科夫州 | zh-hant | Kharkiv Oblast |
+| UA-65 | 赫爾松州 | zh-hant | Kherson Oblast |
+| UA-68 | 赫梅利尼茨基州 | zh-hant | Khmelnytskyi Oblast |
+| UA-71 | 切爾卡瑟州 | zh-hant | Cherkasy Oblast |
+| UA-74 | 切爾尼希夫州 | zh-hant | Chernihiv Oblast |
 | UA-77 | 切爾尼夫齊州 | zh-hant | Chernivtsi Oblast |
 | UG-101 | 卡蘭加拉區 | zh-hant | Kalangala |
 | UG-103 | 基博加區 | zh-hant | Kiboga |
@@ -5423,10 +5423,10 @@ Spanish 594, German 552, Simplified Chinese 448, Traditional Chinese 0.
 
 ### Names the same as the English name
 
-Spanish and German share many names with English (Paris, Texas), so this is a list to look at and not a list of mistakes. Counts: Spanish 1754 of 4830, German 2209 of 4923. In the Chinese entries a name with no Chinese character is always left out, so none is the English name.
+Spanish and German share many names with English (Paris, Texas), so this is a list to look at and not a list of mistakes. Counts: Spanish 1756 of 4830, German 2211 of 4923. In the Chinese entries a name with no Chinese character is always left out, so none is the English name.
 
-- Spanish, by source: cldr:es:provisional 1742, wikidata:es 12.
-- German, by source: cldr:de:provisional 2195, cldr:de 2, wikidata:de 12.
+- Spanish, by source: cldr:es:provisional 1744, wikidata:es 12.
+- German, by source: cldr:de:provisional 2197, cldr:de 2, wikidata:de 12.
 
 ### Chinese labels with no script
 
