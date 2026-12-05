@@ -3,7 +3,6 @@
 // their countries once.
 import { describe, expect, it } from "vitest";
 
-import { MEMBERSHIPS_LEFT_OUT } from "../scripts/groupings-config";
 import { GROUPING_KINDS, grouping, groupings, groupingsOf, membersOf, unknownMembersOf } from "./groupings";
 import { standing, sureFrom, sureTo } from "./grouping-days";
 import { countries, COUNTRY_CODES } from "./index";
@@ -93,6 +92,32 @@ describe("the international bodies", () => {
     expect(grouping("mercosur")?.others?.find((one) => one.code === "VE")?.status).toBe("suspended");
     expect(grouping("caricom")?.others?.filter((one) => one.status === "associate")).toHaveLength(5);
     for (const one of groupings({ kind: "membership" })) for (const other of one.others ?? []) expect(one.members, `${one.id} ${other.code}`).not.toContain(other.code);
+  });
+
+  it("records Francophonie participants with country codes in their published tiers", () => {
+    const oif = grouping("francophonie");
+    expect(oif?.asOf).toBe("2026-12-06");
+    expect(oif?.members).toHaveLength(50);
+    expect(oif?.members).toEqual(expect.arrayContaining(["CA", "CY", "FR", "GH"]));
+    expect(oif?.others?.filter(({ status }) => status === "associate").map(({ code }) => code)).toEqual(["AE", "NC", "QA", "RS", "XK"]);
+    const observers = oif?.others?.filter(({ status }) => status === "observer").map(({ code }) => code);
+    expect(observers).toHaveLength(29);
+    expect(observers).toEqual(expect.arrayContaining(["KN", "PF"]));
+  });
+
+  it("uses the dates of full membership for Francophonie accessions and withdrawals", () => {
+    expect(unknownMembersOf("francophonie", { on: "1970-06-01" })).toContain("FR");
+    expect(membersOf("francophonie", { on: "2024-10-04" })).not.toContain("GH");
+    expect(membersOf("francophonie", { on: "2024-10-05" })).toEqual(expect.arrayContaining(["CY", "GH"]));
+    for (const [code, before, end] of [
+      ["BF", "2025-08-27", "2025-08-28"],
+      ["NE", "2025-09-06", "2025-09-07"],
+      ["ML", "2025-09-17", "2025-09-18"],
+    ] as const) {
+      expect(membersOf("francophonie", { on: before })).toContain(code);
+      expect(membersOf("francophonie", { on: end })).not.toContain(code);
+      expect(membersOf("francophonie")).not.toContain(code);
+    }
   });
 
   it("answer for a day in the past", () => {
@@ -317,12 +342,6 @@ describe("the international bodies", () => {
     }
   });
 
-  it("leave out on purpose only with a reason", () => {
-    for (const [id, why] of Object.entries(MEMBERSHIPS_LEFT_OUT)) {
-      expect(grouping(id), id).toBeNull();
-      expect(why.length).toBeGreaterThan(40);
-    }
-  });
 });
 
 describe("the informal groupings", () => {

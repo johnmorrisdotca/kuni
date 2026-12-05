@@ -38,8 +38,8 @@
       "gzip": 164780
     },
     "./groupings": {
-      "minified": 86847,
-      "gzip": 16869
+      "minified": 89827,
+      "gzip": 17690
     },
     "./withdrawn": {
       "minified": 6620,
@@ -70,8 +70,8 @@
       "gzip": 212106
     },
     "./places": {
-      "minified": 10019878,
-      "gzip": 3329688
+      "minified": 10022858,
+      "gzip": 3330475
     },
     "./names/fr": {
       "minified": 10445,

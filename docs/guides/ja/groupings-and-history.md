@@ -20,3 +20,14 @@ console.log(withdrawn("SU").map(record=>record.code));
 ## 過去のコードを保つ
 
 廃止コードは、1つが複数の過去の記録を示すことがあるため、一覧を返します。ISO 3166-3、使っていた期間、後継を保ち、推測した現在の国に置き換えません。IOCは現在の国の任意の項目で、ISOのalpha-2とは別です。元の[まとまり](../../groupings.md)と[廃止コード](../../withdrawn.md)を読めます。
+
+## フランコフォニー国際機関の加盟情報を読む
+
+`membersOf("francophonie")` は、Kuni に国コードがある正加盟国・地域を返します。`grouping("francophonie")?.others` では、準加盟とオブザーバーの区分を確認できます。ニューカレドニアは準加盟、フランス領ポリネシアはオブザーバーです。独自の国コードがなく、OIF が個別に掲載している8つの政府は注記に記載しています。過去の日付を指定した場合は、正加盟の期間を参照します。
+
+```ts
+import { grouping, membersOf } from "@johnmorrisdotca/kuni/groupings";
+console.log(grouping("francophonie")?.others?.find(({ code }) => code === "NC")?.status); // "associate"
+console.log(membersOf("francophonie", { on: "2025-08-27" })?.includes("BF")); // true
+console.log(membersOf("francophonie", { on: "2025-08-28" })?.includes("BF")); // false
+```

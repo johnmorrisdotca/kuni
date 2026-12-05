@@ -131,6 +131,7 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 // The page imports the ESM build only; the CommonJS files and the type declarations are left out.
 cpSync("dist", "site/dist", { recursive: true, filter: (source) => !/\.(cjs|d\.ts|d\.cts)$/.test(source) });
+await build({ entryPoints: ["src/grouping-days.ts"], outfile: "site/grouping-days.js", format: "esm", minify: true, logLevel: "silent" });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");

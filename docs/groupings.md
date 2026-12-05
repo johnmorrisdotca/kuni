@@ -3,7 +3,7 @@
 Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The lists written by hand are in
 `scripts/groupings-config.ts`, each with its source.
 
-107 groupings: 7 continents, 30 UN M49 areas, 23 international bodies, 16 informal groupings and 31 groupings of subdivisions inside a country. As of 2026-10-09.
+108 groupings: 7 continents, 30 UN M49 areas, 24 international bodies, 16 informal groupings and 31 groupings of subdivisions inside a country. The default roster date is 2026-10-09. Each record gives its own date.
 
 ## The continents
 
@@ -17,8 +17,8 @@ intermediate areas Latin America and the Caribbean (419) and Sub-Saharan Africa 
 
 ## International bodies
 
-Each body's members are its own published list on the day above, written by hand; Wikidata's "member of" (P463)
-gives the dates. The table is the cross-check: the members Wikidata does not list as current members, and the
+Each body has its published roster. Dates are from official records or Wikidata's "member of" (P463) statements.
+The table cross-checks the snapshot: the members Wikidata does not list as current members, and the
 countries Wikidata lists that the body does not (stale or wrong statements there; the body's list is kept).
 
 | Body | Members | Not current in Wikidata | In Wikidata, not the body's list | With a start date |
@@ -45,10 +45,11 @@ countries Wikidata lists that the body does not (stale or wrong statements there
 | PIF | 18 | CK FJ FM KI MH NC NR NU NZ PF PG PW SB TO TV VU WS | – | 18 |
 | Nordic Council | 8 | – | – | 2 |
 | Benelux | 3 | – | – | 0 |
+| OIF | 50 | No snapshot rows | – | 50 |
 
 ### Days read from the body's own page
 
-Where Wikidata gives a member no day, or a day that is a placeholder, the body's own page is read (on 2026-11-18, each page by itself); the day and the line it rests on are in `scripts/groupings-config.ts` (`JOINED`).
+The official sources for these dates are recorded in `scripts/groupings-config.ts`. The earlier set was read on 2026-11-18.
 
 - **EU** BE: 1958-01-01 (filled): https://european-union.europa.eu/principles-countries-history/eu-countries/belgium_en: "EU Member State: since 1 January 1958"
 - **EU** DE: 1958-01-01 (confirmed: Wikidata has the same day): https://european-union.europa.eu/principles-countries-history/eu-countries/germany_en: "EU Member State: since 1 January 1958"
@@ -210,6 +211,59 @@ Where Wikidata gives a member no day, or a day that is a placeholder, the body's
 - **PIF** PW: 1995 (the page gives the year only) (filled): https://forumsec.org/timeline-major-forum-events: "Palau joins the Forum"
 - **PIF** NC: 2016-09-07 (filled): https://forumsec.org/timeline-major-forum-events: "New Caledonia and French Polynesia admitted as Full Forum Members (7 September 2016)"
 - **PIF** PF: 2016-09-07 (filled): https://forumsec.org/timeline-major-forum-events: "New Caledonia and French Polynesia admitted as Full Forum Members (7 September 2016)"
+- **OIF** BF: 1970 to 2025-08-28 (the page gives the year only): https://www.francophonie.org/sites/default/files/2026-11/etats_financiers_2025.pdf#page=11: "Note 1, effective withdrawal of Burkina Faso"
+- **OIF** NE: 1970 to 2025-09-07 (the page gives the year only): https://www.francophonie.org/sites/default/files/2026-11/etats_financiers_2025.pdf#page=11: "Note 1, effective withdrawal of Niger"
+- **OIF** ML: 1970 to 2025-09-18 (the page gives the year only): https://www.francophonie.org/sites/default/files/2026-11/etats_financiers_2025.pdf#page=11: "Note 1, effective withdrawal of Mali"
+- **OIF** BE: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** BI: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** BJ: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CA: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CI: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** FR: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** GA: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** HT: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** LU: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MC: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MG: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MU: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** RW: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** SN: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** TD: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** TG: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** TN: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** VN: 1970 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** LA: 1972 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CF: 1973 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** LB: 1973 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CM: 1975 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** SC: 1976 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CD: 1977 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** DJ: 1977 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** KM: 1977 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** DM: 1979 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** GW: 1979 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** VU: 1979 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MR: 1980 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CG: 1981 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** GN: 1981 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** LC: 1981 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MA: 1981 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** EG: 1983 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** GQ: 1989 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** BG: 1993 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** KH: 1993 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** RO: 1993 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MD: 1995 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CH: 1996 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CV: 1996 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** AL: 1999 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** ST: 1999 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** AD: 2004 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** AM: 2004 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** GR: 2004 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** MK: 2006 (the page gives the year only) (filled): https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf: "Full member in the OIF accession table"
+- **OIF** CY: 2024-10-05 (filled): https://www.francophonie.org/bilan-du-xixe-sommet-de-la-francophonie-3394: "The closing summit decision granted Cyprus and Ghana full membership"
+- **OIF** GH: 2024-10-05 (filled): https://www.francophonie.org/bilan-du-xixe-sommet-de-la-francophonie-3394: "The closing summit decision granted Cyprus and Ghana full membership"
 
 ### Members with no day
 
@@ -238,10 +292,7 @@ No source gives these a day, so a call for a day (`membersOf(id, { on })`) does 
 - **PIF** (0): none
 - **Nordic Council** (6): AX DK FO GL IS NO
 - **Benelux** (3): BE LU NL
-
-Left out on purpose:
-
-- **francophonie**: Organisation internationale de la Francophonie: its members come in three tiers (members, associates, observers), Burkina Faso, Mali and Niger announced their withdrawal in 2025, and the list could not be checked against the organisation's own on the day this was written. Left for a later version rather than shipped with a doubt.
+- **OIF** (0): none
 
 ## Informal groupings
 

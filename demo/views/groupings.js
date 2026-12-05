@@ -4,6 +4,7 @@
 import { country } from "../dist/index.js";
 import { grouping, groupings, membersOf, unknownMembersOf } from "../dist/groupings.js";
 import { subdivision } from "../dist/subdivisions.js";
+import { standing } from "../grouping-days.js";
 import { $, downloads, el, flagged, helpRow, lang, ruby, say } from "../shared.js";
 
 let id = "eu";
@@ -36,7 +37,9 @@ export function render(asked) {
   const dated = el("input", { id: "grouping-day", class: "fam-field", type: "date", "data-testid": "grouping-day", value: day, min: "1945-01-01", max: one.asOf, disabled: !body, onchange: () => ((day = dated.value), render()) });
   const members = (membersOf(id, day === "" ? {} : { on: day }) ?? []).map(member);
   const unknown = day === "" ? [] : (unknownMembersOf(id, { on: day }) ?? []).map(member);
-  const periods = new Map((one.periods ?? []).filter((period) => period.until === null).map((period) => [period.code, period.since]));
+  const periods = new Map((one.periods ?? [])
+    .filter(({ since, until }) => day === "" ? until === null : standing(since, until, day) === "yes")
+    .map(({ code, since }) => [code, since]));
   const left = (one.periods ?? []).filter((period) => period.until !== null);
 
   const head = el(

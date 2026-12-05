@@ -38,7 +38,7 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
 </tr>
 </table>
 
-Kuni is the country list every site ends up keeping for itself, kept once, with what a form, a profile page or a map quiz asks of it: the 250 countries with their ISO 3166-1 codes, and their 5,050 ISO 3166-2 subdivisions (Japan's prefectures, the American states, Canada's provinces and territories, France's regions and departments), all named in English, with Japanese where a source has it. Beside the names, in entries of their own so a page that only names countries does not carry them: each country's capital, population and area with the year each is for, coordinates, land borders, driving side and calendar conventions; each subdivision's capital, population and area; and 107 groupings, from the continents and the EU to Japan's eight regions; and, in a list of its own so no country picker shows them, the 31 countries that were withdrawn from ISO 3166-1 (the Soviet Union, Yugoslavia, Czechoslovakia, East Germany, Zaire) with the codes they held and what came after. The names are Unicode CLDR's, with Wikidata filling the gaps, so they are the same on a server and in a browser, which `Intl.DisplayNames` is not. It looks a country up by what somebody typed (Holland, ＵＳＡ, にほん, 米国) and a region by its code or its name. It works in [the demo](https://johnmorrisdotca.github.io/kuni/) with nothing to install.
+Kuni is the country list every site ends up keeping for itself, kept once, with what a form, a profile page or a map quiz asks of it: the 250 countries with their ISO 3166-1 codes, and their 5,050 ISO 3166-2 subdivisions (Japan's prefectures, the American states, Canada's provinces and territories, France's regions and departments), all named in English, with Japanese where a source has it. Beside the names, in entries of their own so a page that only names countries does not carry them: each country's capital, population and area with the year each is for, coordinates, land borders, driving side and calendar conventions; each subdivision's capital, population and area; and 108 groupings, from the continents and the EU to Japan's eight regions; and, in a list of its own so no country picker shows them, the 31 countries that were withdrawn from ISO 3166-1 (the Soviet Union, Yugoslavia, Czechoslovakia, East Germany, Zaire) with the codes they held and what came after. The names are Unicode CLDR's, with Wikidata filling the gaps, so they are the same on a server and in a browser, which `Intl.DisplayNames` is not. It looks a country up by what somebody typed (Holland, ＵＳＡ, にほん, 米国) and a region by its code or its name. It works in [the demo](https://johnmorrisdotca.github.io/kuni/) with nothing to install.
 
 ## In 30 seconds
 
@@ -108,7 +108,7 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 - **Places outside ISO 3166-1** (`/reserved`): the 14 places with a code or a flag in common use that are no country: seven reserved codes (AC, CP, CQ, DG, EA, IC, TA), three user-assigned (XA, XC, XO) and four de-facto states, each with its names and the state it lies in or is claimed by. They are never in `countries()`. [docs/reserved.md](docs/reserved.md) lists them.
 - **Cities** (`/cities`): load capitals (`/cities/capitals`), cities of at least a million people (`/cities/1m`), cities of 100,000 to under a million (`/cities/100k`), or cities of 15,000 to under 100,000 (`loadCities("15k")`). Use `/cities/<code>` for one country's cities. Each record has an ID, names, coordinates and available facts such as population, time zone and elevation. `citySet` finds a city by ID or by its distance from a point. [City coverage](./docs/cities.md).
 - **Olympic codes**: `country(code).ioc` is the International Olympic Committee's three-letter code ("JPN", "GER" for Germany, "SUI" for Switzerland) for the 209 countries that have one.
-- **Groupings** (`/groupings`): the seven continents, the 30 UN M49 areas, 23 international bodies (the UN, the EU, the euro area, Schengen, NATO, ASEAN and more) with the days members joined and left, 16 informal groupings (the Middle East, the Balkans, the Sahel) each with its definition, and regions inside a country (Japan's 地方, the US Census regions).
+- **Groupings** (`/groupings`): the seven continents, the 30 UN M49 areas, 24 international bodies (the UN, the EU, the euro area, Schengen, NATO, ASEAN, the Francophonie and more) with the days members joined and left, 16 informal groupings (the Middle East, the Balkans, the Sahel) each with its definition, and regions inside a country (Japan's 地方, the US Census regions).
 - **Small where it matters.** The countries and lookups are 22.7 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
 - **Typed, frozen, pure and the same everywhere.** ESM and CommonJS, types for both, no dependencies, no network and no `Intl`. Every export carries a doc comment with a runnable example, which an editor shows on hover and the tests run.
 - **A demo to use, not just to read.** A page for each country, two countries compared, every country in a sortable table, the groupings explorer, fourteen seeded quizzes, a country and region form widget with its code to copy, and the data's quality in the open, each at an address of its own and downloadable as CSV, JSON, text, a Markdown table or SQL: [the demo](https://johnmorrisdotca.github.io/kuni/).
@@ -156,7 +156,7 @@ It ships ES modules and CommonJS, with types for both and `sideEffects: false`. 
 | `@johnmorrisdotca/kuni/zones` | A subdivision's IANA time zone, and the zone at a point in a country | 26.9 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivision-facts` | `loadSubdivisionFacts(code)`, one dynamic import per country | 161.1 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivision-facts/<code>` | One country's subdivision facts (`/subdivision-facts/jp`) | 0.4–7.3 kB; Japan 2.4 kB |
-| `@johnmorrisdotca/kuni/groupings` | The 107 groupings and their lookups | 15.9 kB min+gzip |
+| `@johnmorrisdotca/kuni/groupings` | The 108 groupings and their lookups | 17.7 kB min+gzip |
 | `@johnmorrisdotca/kuni/withdrawn` | The 31 withdrawn countries (ISO 3166-3) and `withdrawn(code)` | 2.1 kB min+gzip |
 | `@johnmorrisdotca/kuni/capitals` | `capitalsOf(code)`: the capitals, each with its role, of the countries that have more than one capital city | 1.0 kB min+gzip |
 | `@johnmorrisdotca/kuni/reserved` | The 14 places outside ISO 3166-1 (reserved and user-assigned codes, de-facto states) and `reservedPlace(code)` | 1.5 kB min+gzip |
@@ -572,7 +572,7 @@ The data and lookup entries leave styling to the host page. The optional `<kuni-
 | Olympic codes | 209 of 250 countries | `ioc` |
 | Withdrawn countries | the 31 of ISO 3166-3, each with a successor | `/withdrawn` |
 | Places outside ISO 3166-1 | 14, 12 with a parent | `/reserved` |
-| Groupings | 7 continents, 30 UN M49 areas, 23 bodies, 16 informal, 31 inside a country | `/groupings` |
+| Groupings | 7 continents, 30 UN M49 areas, 24 bodies, 16 informal, 31 inside a country | `/groupings` |
 | Languages | English and Japanese | `LANGUAGES` |
 
 Extra translations are available through `/names/<language>` and `/subdivision-names/<language>`. CLDR marks nearly all of its Japanese subdivision names "provisional"; where Wikidata names a place differently, CLDR's name is kept and the difference listed in [docs/disagreements.md](./docs/disagreements.md) (226 of 4,313 compared) for review. CLDR's trailing brackets are taken off by a rule listed in [docs/name-rules.md](./docs/name-rules.md). The Japanese names a reviewer found wrong (56) and the English names that failed the check against Wikidata's labels (59) are corrected by hand, with their reasons, in [docs/disagreements.md](./docs/disagreements.md). Where ISO 3166-2 has changed since CLDR's release (Norway's counties of 2024), the codes follow ISO.
@@ -602,7 +602,6 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 
 - Each subdivision's name in its own language and script (Wikidata P1705).
 - The Japanese names CLDR and Wikidata both lack (listed in [docs/ja-gaps.md](./docs/ja-gaps.md)), when a source has them.
-- La Francophonie among the groupings, once its tiers and its 2025 withdrawals can be checked against its own list.
 
 [Chizu](https://github.com/johnmorrisdotca/chizu) provides geometry. For SVG flags, pass the same alpha-2 or subdivision code to [Hata](https://johnmorrisdotca.github.io/hata/).
 
@@ -623,7 +622,7 @@ The [architecture guide](docs/guides/architecture.md) retains the complete origi
 | Capitals in Japanese, coordinates, area, driving side, borders, subdivisions' capitals and figures, and the dates members joined bodies | Wikidata, the dump of 2026-11-17 (`data-sources/wikidata-facts-2026-11-17.json`) | CC0 |
 | Land borders, confirmed | Natural Earth 5.1.2 admin-0 at 1:50m, as drawn by Chizu 1.0.2 (a development dependency of the build, never of the package) | Public domain (Natural Earth); MIT (Chizu) |
 | First day of the week, measurement system, paper size, clock; UN M49; the UN's members | Unicode CLDR 48.2 (`cldr-core`) | Unicode-3.0 |
-| The bodies' members, the informal groupings and the regions inside a country | written for this package from each body's own list, on 2026-10-09 (`scripts/groupings-config.ts`) | MIT; lists of facts |
+| The bodies' members, the informal groupings and the regions inside a country | written for this package from each body's own list, with reading dates (`scripts/groupings-config.ts`) | MIT; lists of facts |
 | IOC codes, and the withdrawn countries' names | Wikidata, a snapshot of 2026-10-10 (`data-sources/wikidata-codes-2026-10-10.json`) | CC0 |
 | The places outside ISO 3166-1 | IANA's Language Subtag Registry, Unicode CLDR 48.2, Wikidata (2026-11-17) and country-flag-icons 1.6.20 | A list of facts; Unicode-3.0; CC0; MIT |
 | The cities: names, coordinates, populations with dates, countries, subdivisions, capitals | Wikidata, a snapshot of 2026-11-11 (`data-sources/wikidata-cities-2026-11-11.json`) | CC0 |

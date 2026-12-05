@@ -20,3 +20,14 @@ A grouping includes its kind, definition, source/licence and asOf date. Informal
 ## Preserve historical codes
 
 Withdrawn-code lookup returns a list because one old code can identify multiple historical records. Keep ISO 3166-3 identifiers, active periods and successors; do not turn an old record into a guessed current country. IOC codes are an optional current-country field, separate from ISO alpha-2. See the original [groupings](../groupings.md) and [withdrawn-code reference](../withdrawn.md).
+
+## Read Francophonie membership
+
+`membersOf("francophonie")` lists full members with Kuni country codes. `grouping("francophonie")?.others` gives associates and observers with their status. That includes New Caledonia as an associate and French Polynesia as an observer. The grouping's note names the eight governments the OIF lists separately that have no country code of their own. The historical periods cover full membership.
+
+```ts
+import { grouping, membersOf } from "@johnmorrisdotca/kuni/groupings";
+console.log(grouping("francophonie")?.others?.find(({ code }) => code === "NC")?.status); // "associate"
+console.log(membersOf("francophonie", { on: "2025-08-27" })?.includes("BF")); // true
+console.log(membersOf("francophonie", { on: "2025-08-28" })?.includes("BF")); // false
+```

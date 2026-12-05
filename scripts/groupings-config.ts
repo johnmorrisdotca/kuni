@@ -4,12 +4,14 @@
 // Wikidata (CC0) gives the dates members joined and left. Everything here is MIT, written for kuni; every Japanese
 // string is hand-written and listed for review by a native reader.
 //
-// The lists are facts as each source publishes them on the day in AS_OF. Where Wikidata's "member of" (P463) and a
+// The lists are facts as each source publishes them on its own day or AS_OF. Where Wikidata's "member of" (P463) and a
 // list here disagree, the list here is kept and docs/groupings.md shows the difference.
 
 const AS_OF = "2026-10-09";
 // Ecuador's and Gabon's periods cite this article's membership table. The table gives years and no day. The article's text is not stored.
 const OPEC_TABLE = "https://en.wikipedia.org/wiki/OPEC";
+const OIF_ACCESSION_YEARS = "https://www.francophonie.org/sites/default/files/2019-09/Statut%20et%20adhesion.pdf";
+const OIF_WITHDRAWALS = "https://www.francophonie.org/sites/default/files/2026-11/etats_financiers_2025.pdf#page=11";
 
 type Status = "candidate" | "associate" | "observer" | "suspended";
 
@@ -25,6 +27,7 @@ interface MembershipConfig {
   others?: Record<string, Status>; // Candidates, associates, observers and suspended members, not counted as members
   former?: { code: string; since: string | null; until: string; why: string; url?: string; line?: string }[]; // A closed period Wikidata does not have. A current member may have one that ended before they rejoined.
   source: { name: string; url: string };
+  asOf?: string; // The roster's own reading date where it differs from AS_OF.
   note?: string;
 }
 
@@ -327,18 +330,33 @@ const MEMBERSHIPS: MembershipConfig[] = [
     source: { name: "Benelux Union", url: "https://www.benelux.int/en/" },
     note: "No joining day is given for the three: the Benelux page names two starts, a customs agreement the three signed in 1944 and the Benelux Treaty establishing the Benelux Economic Union, signed in 1958, and no rule says which one is joining.",
   },
+  {
+    id: "francophonie",
+    item: "Q134102",
+    en: "Organisation internationale de la Francophonie",
+    ja: "フランコフォニー国際機関",
+    reading: "ふらんこふぉにーこくさいきかん",
+    shortEn: "OIF",
+    members: "AD AL AM BE BG BI BJ CA CD CF CG CH CI CM CV CY DJ DM EG FR GA GH GN GQ GR GW HT KH KM LA LB LC LU MA MC MD MG MK MR MU RO RW SC SN ST TD TG TN VN VU",
+    others: {
+      AE: "associate", NC: "associate", QA: "associate", RS: "associate", XK: "associate",
+      AO: "observer", AR: "observer", AT: "observer", BA: "observer", CL: "observer", CR: "observer", CZ: "observer", DO: "observer", EE: "observer", GE: "observer", GM: "observer", HR: "observer", HU: "observer", IE: "observer", KN: "observer", KR: "observer", LT: "observer", LV: "observer", ME: "observer", MT: "observer", MX: "observer", MZ: "observer", PF: "observer", PL: "observer", SI: "observer", SK: "observer", TH: "observer", UA: "observer", UY: "observer",
+    },
+    former: [
+      { code: "BF", since: "1970", until: "2025-08-28", why: `Accession year: ${OIF_ACCESSION_YEARS}`, url: OIF_WITHDRAWALS, line: "Note 1, effective withdrawal of Burkina Faso" },
+      { code: "NE", since: "1970", until: "2025-09-07", why: `Accession year: ${OIF_ACCESSION_YEARS}`, url: OIF_WITHDRAWALS, line: "Note 1, effective withdrawal of Niger" },
+      { code: "ML", since: "1970", until: "2025-09-18", why: `Accession year: ${OIF_ACCESSION_YEARS}`, url: OIF_WITHDRAWALS, line: "Note 1, effective withdrawal of Mali" },
+    ],
+    source: { name: "Organisation internationale de la Francophonie, Member states and governments", url: "https://www.francophonie.org/node/125" },
+    asOf: "2026-12-06",
+    note: "The OIF lists 53 full members, 5 associates and 34 observers. The country-code lists omit three full-member governments (New Brunswick, Quebec and Wallonia-Brussels) and five observer governments (Manitoba, Nova Scotia, Ontario, Louisiana and Saarland). New Caledonia and French Polynesia have their own alpha-2 codes. Historical periods cover full membership.",
+  },
 ];
-
-// Bodies asked for and left out on purpose, with the reason, so that their absence is a decision.
-const MEMBERSHIPS_LEFT_OUT: Record<string, string> = {
-  francophonie:
-    "Organisation internationale de la Francophonie: its members come in three tiers (members, associates, observers), Burkina Faso, Mali and Niger announced their withdrawal in 2025, and the list could not be checked against the organisation's own on the day this was written. Left for a later version rather than shipped with a doubt.",
-};
 
 // The day a member joined a body, read from the body's own page where Wikidata has none (or has a placeholder), each with
 // the page and the line it rests on. A year alone ("1975") is used only where the page gives no more; `since: null`
 // replaces a day that is wrong with "unknown". A member in no row, and with no day in Wikidata, has a null `since`, which `membersOf(id, { on })` treats as
-// unknown, not as a member. Read on DATES_READ; each page by itself, with nothing taken from a cache or a PDF.
+// unknown, not as a member. Each entry gives the official source.
 const DATES_READ = "2026-11-18";
 
 interface JoinedConfig {
@@ -370,6 +388,19 @@ const commonwealth = (rows: [string, string, string, string][]): JoinedConfig[] 
   rows.map(([code, since, slug, said]) => ({ body: "commonwealth", code, since, url: `${CW}/${slug}`, line: `Joined the Commonwealth: ${said}` }));
 
 const JOINED: JoinedConfig[] = [
+  // The OIF's accession table gives a year and no day for these full members.
+  ...Object.entries({
+    1970: "BE BI BJ CA CI FR GA HT LU MC MG MU RW SN TD TG TN VN",
+    1972: "LA", 1973: "CF LB", 1975: "CM", 1976: "SC", 1977: "CD DJ KM", 1979: "DM GW VU",
+    1980: "MR", 1981: "CG GN LC MA", 1983: "EG", 1989: "GQ", 1993: "BG KH RO",
+    1995: "MD", 1996: "CH CV", 1999: "AL ST", 2004: "AD AM GR", 2006: "MK",
+  }).flatMap(([since, codes]) => codes.split(" ").map((code) => ({
+    body: "francophonie", code, since, url: OIF_ACCESSION_YEARS, line: "Full member in the OIF accession table",
+  }))),
+  ...["CY", "GH"].map((code) => ({
+    body: "francophonie", code, since: "2024-10-05", url: "https://www.francophonie.org/bilan-du-xixe-sommet-de-la-francophonie-3394",
+    line: "The closing summit decision granted Cyprus and Ghana full membership",
+  })),
   { body: "nato", code: "DK", since: "1949-04-04", url: "https://www.nato.int/cps/en/natohq/topics_52044.htm", line: "NATO was created by 12 countries from Europe and North America on 4 April 1949. NATO's founding member countries were: Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal, the United Kingdom and the United States." },
   { body: "nato", code: "NL", since: "1949-04-04", url: "https://www.nato.int/cps/en/natohq/topics_52044.htm", line: "NATO was created by 12 countries from Europe and North America on 4 April 1949. NATO's founding member countries were: Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal, the United Kingdom and the United States." },
   ...["AE", "EG", "ET", "IR"].map((code) => ({
@@ -695,5 +726,5 @@ const M49_READINGS: Record<string, string> = {
   "155": "にしよーろっぱ",
 };
 
-export { AS_OF, CONTINENT_READINGS, DATES_READ, JOINED, M49_READINGS, INFORMAL, MEMBERSHIPS, MEMBERSHIPS_LEFT_OUT, SUBDIVISION_GROUPINGS };
+export { AS_OF, CONTINENT_READINGS, DATES_READ, JOINED, M49_READINGS, INFORMAL, MEMBERSHIPS, SUBDIVISION_GROUPINGS };
 export type { InformalConfig, JoinedConfig, MembershipConfig, Status, SubdivisionGroupingConfig };

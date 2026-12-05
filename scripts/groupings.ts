@@ -4,7 +4,7 @@
 // country. Members are alpha-2 codes, or ISO 3166-2 codes for a grouping inside a country.
 
 import { sureFrom, sureTo } from "../src/grouping-days.ts";
-import { AS_OF, CONTINENT_READINGS, DATES_READ, INFORMAL, JOINED, M49_READINGS, MEMBERSHIPS, MEMBERSHIPS_LEFT_OUT, SUBDIVISION_GROUPINGS } from "./groupings-config.ts";
+import { AS_OF, CONTINENT_READINGS, DATES_READ, INFORMAL, JOINED, M49_READINGS, MEMBERSHIPS, SUBDIVISION_GROUPINGS } from "./groupings-config.ts";
 import type { Status } from "./groupings-config.ts";
 
 type Row = unknown[];
@@ -123,6 +123,7 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
   const noDay: string[] = [];
   const partial = (day: string | null | undefined): string => (day !== null && day !== undefined && /^\d{4}$/.test(day) ? " (the page gives the year only)" : day !== null && day !== undefined && /^\d{4}-\d{2}$/.test(day) ? " (the page gives the month only)" : "");
   for (const body of MEMBERSHIPS) {
+    const asOf = body.asOf ?? AS_OF;
     const members = body.id === "un" ? unMembers : codesOf(body.members).sort(byText);
     check(body.id, members);
     const others = Object.entries(body.others ?? {}).sort((a, b) => byText(a[0], b[0]));
@@ -184,7 +185,10 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
     const current = new Set(stated.filter((one) => one.end === null).map((one) => one.code));
     const wikidataOnly = [...current].filter((code) => !members.includes(code) && !(code in (body.others ?? {}))).sort(byText);
     const listOnly = members.filter((code) => !current.has(code));
-    if (body.id !== "un") crossCheck.push(`| ${body.shortEn ?? body.en} | ${members.length} | ${listOnly.join(" ") || "–"} | ${wikidataOnly.join(" ") || "–"} | ${periods.filter(([, since, until]) => until === null && since !== null).length} |`);
+    if (body.id !== "un") {
+      const left = stated.length === 0 ? "No snapshot rows" : listOnly.join(" ") || "–";
+      crossCheck.push(`| ${body.shortEn ?? body.en} | ${members.length} | ${left} | ${wikidataOnly.join(" ") || "–"} | ${periods.filter(([, since, until]) => until === null && since !== null).length} |`);
+    }
     records.push({
       id: body.id,
       kind: "membership",
@@ -196,10 +200,10 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
       members,
       periods,
       ...(others.length === 0 ? {} : { others }),
-      definition: `The members ${body.id === "un" ? "the United Nations lists" : `${body.source.name.split(",")[0]} lists`} on ${AS_OF}; the dates they joined and left are Wikidata's (CC0), read ${inputs.snapshotRead}, except those taken from the body's own page (docs/groupings.md). A member with no day is unknown on a day, not a member.`,
+      definition: `The members ${body.id === "un" ? "the United Nations lists" : `${body.source.name.split(",")[0]} lists`} on ${asOf}; ${stated.length === 0 ? "membership dates are from the body's published records (docs/groupings.md)" : `the dates they joined and left are Wikidata's (CC0), read ${inputs.snapshotRead}, except those taken from the body's own page (docs/groupings.md)`}. A member with no day is unknown on a day, not a member.`,
       ...(body.note === undefined ? {} : { note: body.note }),
-      source: [body.source.name, body.source.url, body.id === "un" ? `${CLDR_LICENCE} (CLDR); dates CC0 (Wikidata)` : "A list of facts; dates CC0 (Wikidata)"],
-      asOf: AS_OF,
+      source: [body.source.name, body.source.url, body.id === "un" ? `${CLDR_LICENCE} (CLDR); dates CC0 (Wikidata)` : stated.length === 0 ? "A list of facts" : "A list of facts; dates CC0 (Wikidata)"],
+      asOf,
     });
   }
 
@@ -273,7 +277,7 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
     "Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The lists written by hand are in",
     "`scripts/groupings-config.ts`, each with its source.",
     "",
-    `${records.length} groupings: ${count("continent")} continents, ${count("m49")} UN M49 areas, ${count("membership")} international bodies, ${count("informal")} informal groupings and ${count("subdivision")} groupings of subdivisions inside a country. As of ${AS_OF}.`,
+    `${records.length} groupings: ${count("continent")} continents, ${count("m49")} UN M49 areas, ${count("membership")} international bodies, ${count("informal")} informal groupings and ${count("subdivision")} groupings of subdivisions inside a country. The default roster date is ${AS_OF}. Each record gives its own date.`,
     "",
     "## The continents",
     "",
@@ -287,8 +291,8 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
     "",
     "## International bodies",
     "",
-    "Each body's members are its own published list on the day above, written by hand; Wikidata's \"member of\" (P463)",
-    "gives the dates. The table is the cross-check: the members Wikidata does not list as current members, and the",
+    "Each body has its published roster. Dates are from official records or Wikidata's \"member of\" (P463) statements.",
+    "The table cross-checks the snapshot: the members Wikidata does not list as current members, and the",
     "countries Wikidata lists that the body does not (stale or wrong statements there; the body's list is kept).",
     "",
     "| Body | Members | Not current in Wikidata | In Wikidata, not the body's list | With a start date |",
@@ -297,7 +301,7 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
     "",
     `### Days read from the body's own page`,
     "",
-    `Where Wikidata gives a member no day, or a day that is a placeholder, the body's own page is read (on ${DATES_READ}, each page by itself); the day and the line it rests on are in \`scripts/groupings-config.ts\` (\`JOINED\`).`,
+    `The official sources for these dates are recorded in \`scripts/groupings-config.ts\`. The earlier set was read on ${DATES_READ}.`,
     "",
     ...pageDays,
     "",
@@ -306,10 +310,6 @@ const buildGroupings = (inputs: GroupingsInputs): { records: GroupingRecord[]; d
     "No source gives these a day, so a call for a day (`membersOf(id, { on })`) does not count them; `unknownMembersOf` lists them.",
     "",
     ...noDay,
-    "",
-    "Left out on purpose:",
-    "",
-    ...Object.entries(MEMBERSHIPS_LEFT_OUT).map(([id, why]) => `- **${id}**: ${why}`),
     "",
     "## Informal groupings",
     "",

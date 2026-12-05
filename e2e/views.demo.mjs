@@ -137,6 +137,7 @@ test("groupings: a body's members now and on a day in the past, the candidates a
   await page.locator(at("grouping-day")).dispatchEvent("change");
   await expect(page.locator(at("grouping-members")).locator("tbody tr")).toHaveCount(28);
   await expect(page.locator(at("grouping-members"))).toContainText("GB");
+  await expect(members.filter({ has: page.getByRole("cell", { name: "GB", exact: true }) })).toContainText("1973-01-01");
   await page.locator(at("grouping-pick")).selectOption("middle-east");
   await expect(page).toHaveURL(/#\/groupings\/middle-east$/);
   await expect(page.locator(at("grouping-note"))).toContainText("No definition is agreed");
