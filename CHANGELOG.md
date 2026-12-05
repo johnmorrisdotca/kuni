@@ -6,16 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Added Japanese names for fifteen first-level subdivisions using Japan's Ministry of Foreign Affairs and embassy records. / 外務省と在外公館の資料に基づき、第1階層の行政区画15件に日本語名を追加しました。
-- Added the seats of Ealing and Taranaki from their councils' records. `/trivia` now identifies Schaan as Liechtenstein's largest municipality using comparable official population figures. / 各議会の公式資料に基づき、イーリングとタラナキの行政庁所在地を追加しました。`/trivia` では、同じ基準日の公式人口統計に基づき、シャーンをリヒテンシュタインで人口が最も多い自治体として収録しました。
-
 ## [1.20.0] - 2026-12-06
 
 ### Added
 
 - Added the Francophonie to `/groupings` with full members, associates and observers keyed by country code. Dated lookups use official full-membership records, including the 2025 withdrawals of Burkina Faso, Niger and Mali. / `/groupings` にフランコフォニー国際機関を追加しました。正加盟、準加盟、オブザーバーを国コードで確認でき、日付指定の検索には公式記録に基づく正加盟期間と、ブルキナファソ、ニジェール、マリの2025年の脱退日を使用します。
+- Added Japanese names for fifteen first-level subdivisions using Japan's Ministry of Foreign Affairs and embassy records. / 外務省と在外公館の資料に基づき、第1階層の行政区画15件に日本語名を追加しました。
+- Added the seats of Ealing and Taranaki from their councils' records. `/trivia` now identifies Schaan as Liechtenstein's largest municipality using comparable official population figures. / 各議会の公式資料に基づき、イーリングとタラナキの行政庁所在地を追加しました。`/trivia` では、同じ基準日の公式人口統計に基づき、シャーンをリヒテンシュタインで人口が最も多い自治体として収録しました。
 
 ### Fixed
 
