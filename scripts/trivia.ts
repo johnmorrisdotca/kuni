@@ -10,7 +10,7 @@
 //     municipality, commune or district that is the city, as its census or statistics office counts it), not the
 //     urban or metropolitan area round it: Rome, not Milan; Jerusalem, not Tel Aviv. The figure is the one /cities
 //     holds (Wikidata's latest best-ranked P1082, else Natural Earth's), except where scripts/largest-city.ts sets
-//     the census figure, with its source, because Wikidata's is not the city's own (Banikoara's is its department's);
+//     comparable official figures with their sources;
 //     a city with no figure comes after every city with one. China and India are ranked by their censuses, as /cities
 //     ranks them (scripts/urban-facts.ts), since Wikidata's figure there is a whole municipality or territory. None
 //     for a country with no city of 15,000 people in kuni, or whose largest place kuni does not have under its code
@@ -168,7 +168,7 @@ const buildTrivia = (inputs: TriviaInputs): { records: TriviaRecord[]; doc: stri
     "",
     "`largestCity` is the city with the most people in the city itself: its city proper, the municipality, commune or district that is the city, as its census or statistics office counts it. Not the urban or metropolitan area round it, which joins other towns to it. So Rome is Italy's, not Milan; Jerusalem is Israel's, not Tel Aviv; Quezon City is the Philippines', not Manila; New Taipei City is Taiwan's, not Taipei. Where a country counts a city only as a whole (Greater Sydney, Santiago's communes together, Lagos), that whole is the city.",
     "",
-    "The figure is the one `/cities` holds: Wikidata's latest best-ranked population (P1082), else Natural Earth's. Where Wikidata's figure is not the city's own (a department's, a kingdom's, an estimate of the urban area), `scripts/largest-city.ts` sets the census figure, below. A city with no figure comes after every city with one. China and India are ranked by their censuses, as `/cities` ranks them (`scripts/urban-facts.ts`), since Wikidata's figure there is a whole municipality or territory: China's urban population at the 2020 census (Shanghai; Chongqing's 32 million is its municipality's, mostly countryside), India's 2011 census (Mumbai; its cities proper also put Mumbai, 12,442,373, ahead of Delhi, 11,034,555).",
+    "The figure is the one `/cities` holds: Wikidata's latest best-ranked population (P1082), else Natural Earth's. The entries in `scripts/largest-city.ts` supply comparable official figures where needed. A city with no figure comes after every city with one. China and India are ranked by their censuses, as `/cities` ranks them (`scripts/urban-facts.ts`), since Wikidata's figure there is a whole municipality or territory: China's urban population at the 2020 census (Shanghai; Chongqing's 32 million is its municipality's, mostly countryside), India's 2011 census (Mumbai; its cities proper also put Mumbai, 12,442,373, ahead of Delhi, 11,034,555).",
     "",
     `By the urban area round it, the answer would be another city in ${URBAN_ANSWERS.length} countries: ${URBAN_ANSWERS.join("; ")}.`,
     "",

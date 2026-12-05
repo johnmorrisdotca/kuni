@@ -19,7 +19,7 @@ DI|Diyala|ディヤーラー県|0
 DQ|Dhi Qar|ジーカール県|0
 KA|Karbala|カルバラー県|0
 KI|Kirkuk|キルクーク県|0
-KR|Kurdistan
+KR|Kurdistan|クルディスタン地域
 MA|Maysan|マイサーン県|0
 MU|Al Muthanna|ムサンナー県|0
 NA|Najaf|ナジャフ県|0

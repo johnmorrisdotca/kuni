@@ -5,17 +5,13 @@ Written by `pnpm data:report`; do not edit by hand.
 - Countries: 250 (249 ISO, 1 user-assigned)
 - Countries with subdivisions: 200
 - Subdivisions: 5050 (level 1: 3594, level 2: 1456, level 3: 0)
-- Japanese names, level 1: 3527 of 3594 (CLDR 3376, overrides 50, Wikidata 101)
-- Japanese names, all levels: 4751 of 5050 (CLDR 4544, overrides 56, Wikidata 151)
+- Japanese names, level 1: 3542 of 3594 (CLDR 3376, overrides 65, Wikidata 101)
+- Japanese names, all levels: 4766 of 5050 (CLDR 4544, overrides 71, Wikidata 151)
 - Kinds of place known: 4745 of 5050
 - Country readings: 53; kanji names without one: none
 - Regular CLDR codes not reached through the containment tree: 0
 
-Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.ja` is `null`.
-
-## Congo - Brazzaville (CG), 1
-
-- CG-16 Pointe-Noire (level 1)
+These have `name.ja` set to `null` because the pinned sources give no usable Japanese name and no override supplies one.
 
 ## Czechia (CZ), 49
 
@@ -183,10 +179,6 @@ Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.
 - GW-N Norte (level 1)
 - GW-S Sul (level 1)
 
-## Iraq (IQ), 1
-
-- IQ-KR Kurdistan (level 1)
-
 ## Iceland (IS), 47
 
 - IS-ARN Árneshreppur (level 2)
@@ -236,12 +228,6 @@ Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.
 - IS-TJO Tjörneshreppur (level 2)
 - IS-VER Vesturbyggð (level 2)
 - IS-VOP Vopnafjarðarhreppur (level 2)
-
-## Kenya (KE), 3
-
-- KE-05 Elgeyo-Marakwet (level 1)
-- KE-39 Taita-Taveta (level 1)
-- KE-41 Tharaka-Nithi (level 1)
 
 ## Lithuania (LT), 47
 
@@ -329,14 +315,6 @@ Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.
 - MK-814 Centar † (level 1)
 - MK-815 Čair † (level 1)
 
-## Maldives (MV), 1
-
-- MV-08 Thaa (level 1)
-
-## Nepal (NP), 1
-
-- NP-P4 Gandaki (level 1)
-
 ## Serbia (RS), 4
 
 - RS-26 Peć (level 2)
@@ -349,17 +327,11 @@ Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.
 - SC-26 Ile Perseverance I (level 1)
 - SC-27 Ile Perseverance II (level 1)
 
-## Slovenia (SI), 14
+## Slovenia (SI), 8
 
-- SI-023 Domžale (level 1)
-- SI-029 Gornja Radgona (level 1)
-- SI-036 Idrija (level 1)
 - SI-038 Ilirska Bistrica (level 1)
-- SI-050 Koper (level 1)
-- SI-061 Ljubljana (level 1)
 - SI-074 Mežica (level 1)
 - SI-097 Puconci (level 1)
-- SI-142 Zagorje ob Savi (level 1)
 - SI-156 Dobrovnik (level 1)
 - SI-195 Apače (level 1)
 - SI-196 Cirkulane (level 1)
@@ -375,11 +347,3 @@ Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.
 - UG-334 Nabilatuk (level 2)
 - UG-336 Madi-Okollo (level 2)
 - UG-432 Kikuube (level 2)
-
-## Vietnam (VN), 1
-
-- VN-43 Bà Rịa–Vũng Tàu (level 1)
-
-## Zimbabwe (ZW), 1
-
-- ZW-BU Bulawayo (level 1)

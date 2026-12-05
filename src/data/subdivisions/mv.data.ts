@@ -16,7 +16,7 @@ const MV: SubdivisionTable = {
 04|Vaavu|フェリデ環礁|0
 05|Laamu|ラーム環礁|0
 07|Haa Alif|ハーアリフ環礁|0
-08|Thaa||0
+08|Thaa|ター環礁|0
 12|Meemu|ミーム環礁|0
 13|Raa|ラー環礁|0
 14|Faafu|北ニランデ環礁区|0

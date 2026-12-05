@@ -1201,7 +1201,7 @@ const writeTrivia = (): void => {
     header(`The trivia about every country (${records.length}), one row each; src/trivia.ts says what the columns are.`, [
       `Wikidata (CC0), the snapshot data-sources/${triviaFile.path}: when each began`,
       `${CLDR_SOURCE}: official languages (territoryInfo)`,
-      "The cities of /cities, by the people of the city itself, with the census figures of scripts/largest-city.ts: the largest city",
+      "The cities of /cities, by the people of the city itself, with the official figures of scripts/largest-city.ts: the largest city",
     ]) +
       'import type { TriviaRow } from "../rows";\n\n' +
       `const TRIVIA_ROWS: readonly TriviaRow[] = [\n${rows.join("\n")}\n];\n\n` +
@@ -1562,7 +1562,7 @@ const writeSubdivisionFacts = (): void => {
     "",
     "Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The rules are at the top of",
     "`scripts/subdivision-facts.ts`. Every figure is Wikidata's (CC0), from the snapshot",
-    `\`${factsFile.path}\`; a fact Wikidata does not give, or gives two ways, is \`null\`, never a guess.`,
+    `\`${factsFile.path}\`. The overrides below identify the seat of government among ambiguous capital entries. A missing or unresolved fact is \`null\`.`,
     "",
     "| Fact | Level 1 | All levels | Why the rest are null |",
     "| --- | --- | --- | --- |",
@@ -1694,8 +1694,8 @@ const writeDisagreements = (): void => {
     "",
     `## Resolved by an override, ${overridden.length}`,
     "",
-    "A reviewer found these CLDR names wrong, out of date or naming another place. `JA_NAME_OVERRIDES` in",
-    "`scripts/data-config.ts` replaces them, and the reason is beside each. They are no longer disagreements.",
+    "`JA_NAME_OVERRIDES` in `scripts/data-config.ts` corrects names and supplies missing ones.",
+    "The reason or source is beside each entry.",
     "",
     "| Code | English | CLDR | Wikidata | Kept | Why |",
     "| --- | --- | --- | --- | --- | --- |",
@@ -1794,7 +1794,7 @@ const report = (): void => {
   ];
   console.log(summary.join("\n"));
   const lines = ["# Subdivisions without a Japanese name", "", "Written by `pnpm data:report`; do not edit by hand.", "", ...summary.map((line) => `- ${line}`), ""];
-  lines.push("Neither Unicode CLDR nor Wikidata has a Japanese name for these, so their `name.ja` is `null`.", "");
+  lines.push("These have `name.ja` set to `null` because the pinned sources give no usable Japanese name and no override supplies one.", "");
   for (const [country, records] of groupBy(subdivisions.filter((record) => record.ja === null))) {
     const named = countries.find((one) => one.alpha2 === country)!;
     lines.push(`## ${named.en} (${country}), ${records.length}`, "");

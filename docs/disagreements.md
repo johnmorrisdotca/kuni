@@ -8,10 +8,10 @@ package keeps CLDR's name (after the bracket rule in [name-rules.md](name-rules.
 under Resolved. This list is for a reader of Japanese to judge which is right; most of the differences are a
 type word one source adds (州, 県, 地域圏) or a different spelling of a foreign name in katakana.
 
-## Resolved by an override, 56
+## Resolved by an override, 71
 
-A reviewer found these CLDR names wrong, out of date or naming another place. `JA_NAME_OVERRIDES` in
-`scripts/data-config.ts` replaces them, and the reason is beside each. They are no longer disagreements.
+`JA_NAME_OVERRIDES` in `scripts/data-config.ts` corrects names and supplies missing ones.
+The reason or source is beside each entry.
 
 | Code | English | CLDR | Wikidata | Kept | Why |
 | --- | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ A reviewer found these CLDR names wrong, out of date or naming another place. `J
 | AG-07 | Saint Peter | セント・ピーター (ドミニカ国) | セント・ピーター教区 | セント・ピーター教区 | A parish (教区), as Wikidata names it; CLDR's bracket names Dominica, not Antigua. |
 | AZ-LA | Lankaran | レンキャラン県 | ランカラン | ランカラン | CLDR swaps the city and the district: ISO's AZ-LA is the city of Lankaran. |
 | AZ-LAN | Lankaran District | ランカラン | レンキャラン県 | ランカラン県 | CLDR swaps the city and the district: ISO's AZ-LAN is Lankaran District. |
+| CG-16 | Pointe-Noire |  |  | ポワント・ノワール県 | [Embassy of Japan in the Democratic Republic of the Congo](https://www.rdc.emb-japan.go.jp/files/000187553.pdf#page=3) names the department separately from the city. |
 | DM-02 | Saint Andrew | セント・アンドルー (ドミニカ国) | セント・アンドリュー教区 | セント・アンドリュー教区 | A parish (教区), as Wikidata names it; CLDR adds a country bracket. |
 | DM-03 | Saint David | セント・デイヴィッド郡 (ドミニカ国) | セント・デイヴィッド教区 | セント・デイヴィッド教区 | A parish (教区), as Wikidata names it; CLDR calls it a 郡 (county). |
 | DM-04 | Saint George | セント・ジョージ (ドミニカ国) | セント・ジョージ教区 | セント・ジョージ教区 | A parish (教区), as Wikidata names it; CLDR adds a country bracket. |
@@ -40,6 +41,10 @@ A reviewer found these CLDR names wrong, out of date or naming another place. `J
 | HU-CS | Csongrád-Csanád | チョングラード県 | チョングラード・チャナード県 | チョングラード・チャナード県 | Renamed in 2020: Csongrád became Csongrád-Csanád, as Wikidata has it. |
 | IE-LS | Laois | ラオース州 | リーシュ県 | リーシュ州 | Laois is リーシュ in Japanese, as Wikidata also has it; Ireland's counties are written 州. |
 | IN-JK | Jammu and Kashmir | ジャンムー・カシミール州 | ジャンムー・カシミール連邦直轄領 | ジャンムー・カシミール連邦直轄領 | Not a state since 2019: a union territory (連邦直轄領). |
+| IQ-KR | Kurdistan |  |  | クルディスタン地域 | [Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/area/iraq/data.html) uses this name for Iraq's Kurdistan Region. |
+| KE-05 | Elgeyo-Marakwet |  |  | エルゲヨ・マラクウェト郡 | [Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/j-activities.html) uses this name for the county in its report on the governor's visit. |
+| KE-39 | Taita-Taveta |  |  | タイタ・タベタ郡 | [Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/j-activities.html) uses this name for the county in its report on a school grant. |
+| KE-41 | Tharaka-Nithi |  |  | タラカ・ニティ郡 | [Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/kusanone2024-2020.html) gives this name alongside Tharaka Nithi County in its grant list. |
 | KP-07 | Kangwon | 江原道 (北) | 江原道 | 江原道 | North Korea's Kangwon is 江原道; CLDR's bracket (北) is not part of the name. |
 | KR-42 | Gangwon | 江原道 (南) | 江原特別自治道 | 江原特別自治道 | Renamed in 2023: Gangwon State became Gangwon Special Self-Governing Province. |
 | KR-45 | North Jeolla | 全羅北道 | 全北特別自治道 | 全北特別自治道 | Renamed in 2024: North Jeolla became Jeonbuk Special Self-Governing Province. |
@@ -58,12 +63,20 @@ A reviewer found these CLDR names wrong, out of date or naming another place. `J
 | MT-06 | Cospicua | ボルムラ | コスピクア | コスピクア | CLDR gives the Maltese name, Bormla; Japanese uses the English-derived コスピクア. |
 | MT-20 | Senglea | イシーラ | セングレア | セングレア | CLDR gives the Maltese name, L-Isla; Japanese uses the English-derived セングレア. |
 | MT-45 | Victoria | ラバット | ラバト | ヴィクトリア | The name of the town on Gozo; CLDR gives the Maltese Rabat. |
+| MV-08 | Thaa |  |  | ター環礁 | [Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/gaiko/oda/shiryo/hyouka/kunibetu/gai/suisan/pdfs/sk11_03_01.pdf#page=12) uses this name for the atoll containing Gaadhiffushi, which the [Maldives government register](https://www.atollsofmaldives.gov.mv/atolls/Kolhumadulu-%28Thaa-Atoll%29/Gaadhiffushi-%28I%29/288) places in Thaa Atoll. |
 | NG-LA | Lagos | レゴス州 | ラゴス州 | ラゴス州 | Lagos is ラゴス in Japanese, as Wikidata also has it, not CLDR's レゴス. |
 | NI-AN | North Caribbean Coast | 北アトランティコ自治地域 |  | 北カリブ海岸自治地域 | Renamed in 2016: the North Atlantic autonomous region became the North Caribbean Coast, as Wikidata has it. |
 | NI-AS | South Caribbean Coast | 南アトランティコ自治地域 | 南カリブ海岸自治地域 | 南カリブ海岸自治地域 | Renamed in 2016: the South Atlantic autonomous region became the South Caribbean Coast, as Wikidata has it. |
+| NP-P4 | Gandaki |  |  | ガンダキ州 | [Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/gaiko/oda/region/s_asia/nepal/exchange.html) uses this name for Gandaki Province in its ODA records. |
 | PH-COM | Davao de Oro | コンポステラ・バレー州 | ダバオ・デ・オロ | ダバオ・デ・オロ州 | Renamed in 2019: Compostela Valley became Davao de Oro; 州 as for the other provinces. |
 | PH-DAV | Davao del Norte | ダバオ州 | 北ダバオ | 北ダバオ州 | Davao del Norte is North Davao: 北ダバオ州. |
 | PH-DIN | Dinagat Islands | ディナガット・アイランズ州 | ディナガット諸島 | ディナガット諸島州 | CLDR leaves the English word Islands in katakana; 諸島 is the Japanese word. |
+| SI-023 | Domžale |  |  | ドムジャレ市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/itpr_ja/11_000001_00497.html) uses this name for its Sakura project partner municipality. |
+| SI-029 | Gornja Radgona |  |  | ゴルニャ・ラドゴナ市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/100348845.pdf#page=6) uses this name for the host of the AGRA fair. |
+| SI-036 | Idrija |  |  | イドリヤ市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/website_jp/Slovenia%20related%20materials/general/Summary%20informaton%20about%20Slovenia%20201611.pdf#page=7) uses this name for the municipality in its account of exchanges with Minamata. |
+| SI-050 | Koper |  |  | コペル市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/website_jp/doc/conversation%20topics%20about%20Slovenia.pdf#page=17) uses this name for the municipality. |
+| SI-061 | Ljubljana |  |  | リュブリャナ市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/100872198.pdf#page=1) uses this name in its report on the mayor. |
+| SI-142 | Zagorje ob Savi |  |  | ザゴリエ・オブ・サビ市 | [Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/000522442.pdf#page=2) uses this name in its report on the municipal administration director. |
 | TW-CYI | Chiayi City | 嘉義県 | 嘉義市 | 嘉義市 | ISO's TW-CYI is Chiayi City; CLDR has the city's and the county's names the wrong way round. |
 | TW-CYQ | Chiayi County | 嘉義市 | 嘉義県 | 嘉義県 | ISO's TW-CYQ is Chiayi County; CLDR has the city's and the county's names the wrong way round. |
 | UA-30 | Kyiv | キエフ | キーウ | キーウ | Japan's government adopted the Ukrainian form Kyiv (キーウ) in 2022. |
@@ -71,6 +84,8 @@ A reviewer found these CLDR names wrong, out of date or naming another place. `J
 | UA-51 | Odesa Oblast | オデッサ州 | オデーサ州 | オデーサ州 | Japan's government adopted the Ukrainian form Odesa (オデーサ) in 2022. |
 | VC-02 | Saint Andrew | セント・アンドリューズ | セント・アンドリューズ | セント・アンドリュー教区 | A parish (教区), as the neighbouring islands' parishes are written; CLDR has セント・アンドリューズ. |
 | VC-03 | Saint David | セント・デイヴィッド郡 (ドミニカ国) | セント・デイヴィッド郡 | セント・デイヴィッド教区 | A parish (教区), as the neighbouring islands' parishes are written; CLDR calls it a 郡 (county). |
+| VN-43 | Bà Rịa–Vũng Tàu |  |  | バリア・ブンタウ省 | [Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/annai/zaigai/list/kankatsu.html) names the province in its consular district list. See /subdivision-reforms for the 2025 merger. |
+| ZW-BU | Bulawayo |  |  | ブラワヨ州 | [Embassy of Japan in Zimbabwe](https://www.zw.emb-japan.go.jp/files/100963975.pdf#page=4) uses this name for the province in its December 2025 report. |
 
 ## English names corrected, 59
 

@@ -94,12 +94,12 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 
 - **Every country.** The 249 ISO 3166-1 codes and Kosovo (XK, user-assigned), each with alpha-2, alpha-3 and numeric codes, its flag, continent, UN M49 subregion, calling code, currencies, top-level domain, capital, time zones and languages.
 - **Every subdivision.** 5,050 ISO 3166-2 codes in 200 countries: 3,594 at the first level and 1,456 below it (France's departments in its regions, England's councils in England), each with its level and parent.
-- **English and Japanese names** from Unicode CLDR 48.2, with CLDR's short forms (UK, アメリカ) and variants (Ivory Coast, 象牙海岸). Japanese names for 3,527 of the 3,594 first-level subdivisions, and `null` for the rest, never a guess.
+- **English and Japanese names** from Unicode CLDR 48.2, with CLDR's short forms (UK, アメリカ) and variants (Ivory Coast, 象牙海岸). Japanese names for 3,542 of the 3,594 first-level subdivisions, with `null` where a name is unavailable.
 - **Country names in nine more languages** (`/names/<language>`): French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic and Russian, from CLDR, each its own small entry (about 4 kB gzip). [Country names in more languages](./docs/guides/country-names-in-more-languages.md).
 - **Subdivision names in four more languages** (`/subdivision-names/<language>`): Spanish, German, Simplified and Traditional Chinese, from Unicode CLDR and Wikidata labels, each its own entry, each name saying where it came from. A name neither source has is `null`: no machine translation. [Subdivision names in more languages](./docs/guides/subdivision-names-in-more-languages.md).
 - **Found by what somebody typed.** Case, accents, full-width letters, half-width kana and hiragana or katakana are folded away, and the aliases people use (Holland, UK, Burma, 米国) are known.
 - **Kinds of place**: prefecture, state, province, region and some thirty more, read from Wikidata, with the Japanese word for each (県, 州, 省) where a country's names agree on one.
-- **Capitals.** English and Japanese names for 245 country capitals (東京, キーウ) and capital records for 4,191 subdivisions. The subdivision records include 3,756 Japanese names and 46 kana readings. [Subdivision facts](./docs/subdivision-facts.md).
+- **Capitals.** English and Japanese names for 245 country capitals (東京, キーウ) and capital records for 4,193 subdivisions. The subdivision records include 3,758 Japanese names and 46 kana readings. [Subdivision facts](./docs/subdivision-facts.md).
 - **Facts with their dates** (`/facts`): population and area with their years where available, coordinates of the country and its capital, land borders (confirmed by Natural Earth's outlines, so islands have none), the side of the road it drives on, and CLDR's first day of the week, measurement system, paper size and clock. `distanceKm` between two points.
 - **Trivia** (`/trivia`): when each country began as Wikidata has it, the languages that are official there and its largest city by the people of the city itself, not its urban area (Sydney, Toronto; Rome, not Milan). [docs/trivia.md](docs/trivia.md) lists what is missing.
 - **Facts about subdivisions** (`/subdivision-facts`): each one's capital, population, area and coordinates, one country at a time; complete for Japan's 47 prefectures.
@@ -560,15 +560,15 @@ The data and lookup entries leave styling to the host page. The optional `<kuni-
 | --- | --- | --- |
 | Countries | 250: the 249 ISO 3166-1 codes and XK | `COUNTRY_CODES` |
 | Subdivisions | 5,050 in 200 countries; 3,594 at level 1, 1,456 at level 2, none at level 3 | `allSubdivisions` |
-| Japanese names of subdivisions | 3,527 of 3,594 at level 1 (3,376 from CLDR, 50 written by hand, 101 from Wikidata); 4,751 of all 5,050 | `name.ja`, [docs/ja-gaps.md](./docs/ja-gaps.md) |
+| Japanese names of subdivisions | 3,542 of 3,594 at level 1 (3,376 from CLDR, 65 overrides, 101 from Wikidata); 4,766 of all 5,050 | `name.ja`, [docs/ja-gaps.md](./docs/ja-gaps.md) |
 | Kinds of place | known for 4,745 of 5,050; the rest are `null` | `type` |
 | Readings in kana | Japan's 47 prefectures, and the 53 country names written with kanji | `reading` |
-| Capitals | 245 of 250 countries, each in English and Japanese; 4,191 of 5,050 subdivisions (3,079 of 3,594 at the first level), 46 with kana readings | `capital`, `SubdivisionFacts.capital` |
+| Capitals | 245 of 250 countries, each in English and Japanese. 4,193 of 5,050 subdivisions (3,080 of 3,594 at the first level), 46 with kana readings | `capital`, `SubdivisionFacts.capital` |
 | Population | 249 of 250 countries, 247 with a year; 4,293 of 5,050 subdivisions | `/facts`, `/subdivision-facts` |
 | Area | 250 of 250 countries; 4,403 of 5,050 subdivisions | `areaKm2` |
 | Coordinates | 250 of 250 countries, 245 capitals; 4,810 of 5,050 subdivisions | `point`, `capitalPoint` |
 | Land borders | 327 pairs; 166 countries have one or more, 84 (islands, and Antarctica) none | `borders` |
-| Trivia | inception 224 of 250, official languages 246, largest city 235 | `/trivia` |
+| Trivia | inception 224 of 250, official languages 246, largest city 236 | `/trivia` |
 | Olympic codes | 209 of 250 countries | `ioc` |
 | Withdrawn countries | the 31 of ISO 3166-3, each with a successor | `/withdrawn` |
 | Places outside ISO 3166-1 | 14, 12 with a parent | `/reserved` |
@@ -594,14 +594,14 @@ The package is data and plain functions, so it runs anywhere JavaScript does: an
 
 ## Languages
 
-Every country is named in English and Japanese. Subdivision and city records include Japanese names where available. The country names, the subdivision names and the kinds of place in Japanese come from Unicode CLDR and Wikidata. A few strings are written for this package: the aliases (米国, 英国, 豪州), the readings of the 53 country names written with kanji and of two prefectures, the Japanese type words the build looks for, and the demo's own words. The subdivision names have been read through by a strong, but not a native, reader of Japanese, who corrected 56 of them (listed in [docs/disagreements.md](./docs/disagreements.md), with four questions left open). **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/kuni/issues/new?template=fix-a-translation.md) for fixing a name or a line.
+Every country is named in English and Japanese. Subdivision and city records include Japanese names where available. The country names, the subdivision names and the kinds of place in Japanese come from Unicode CLDR and Wikidata. A few strings are written for this package: the aliases (米国, 英国, 豪州), the readings of the 53 country names written with kanji and of two prefectures, the Japanese type words the build looks for, and the demo's own words. The subdivision names have been read through by a strong, but not a native, reader of Japanese, who corrected 56 of them. A further 15 names come from Japan's Ministry of Foreign Affairs and its embassies. The sources and four open questions are in [docs/disagreements.md](./docs/disagreements.md). **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/kuni/issues/new?template=fix-a-translation.md) for fixing a name or a line.
 
 ## Roadmap
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/kuni/issues):
 
 - Each subdivision's name in its own language and script (Wikidata P1705).
-- The Japanese names CLDR and Wikidata both lack (listed in [docs/ja-gaps.md](./docs/ja-gaps.md)), when a source has them.
+- The remaining Japanese subdivision names, when a source identifies the same administrative unit. [Coverage report](./docs/ja-gaps.md).
 
 [Chizu](https://github.com/johnmorrisdotca/chizu) provides geometry. For SVG flags, pass the same alpha-2 or subdivision code to [Hata](https://johnmorrisdotca.github.io/hata/).
 

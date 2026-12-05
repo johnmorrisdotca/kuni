@@ -2,7 +2,7 @@
 // The trivia about every country (250), one row each; src/trivia.ts says what the columns are.
 // Source: Wikidata (CC0), the snapshot data-sources/wikidata-trivia-2026-11-17.json: when each began
 // Source: Unicode CLDR 48.2.0 (Unicode-3.0), cldr-localenames-full and cldr-core 48.2.0 on npm: official languages (territoryInfo)
-// Source: The cities of /cities, by the people of the city itself, with the census figures of scripts/largest-city.ts: the largest city
+// Source: The cities of /cities, by the people of the city itself, with the official figures of scripts/largest-city.ts: the largest city
 
 import type { TriviaRow } from "../rows";
 
@@ -135,7 +135,7 @@ const TRIVIA_ROWS: readonly TriviaRow[] = [
   ["LA",1949,null,"lo","Q9326","Vientiane","ヴィエンチャン"],
   ["LB",1943,"1943-11-22","ar","Q3820","Beirut","ベイルート"],
   ["LC",null,null,"en","Q41699","Castries","カストリーズ"],
-  ["LI",1806,"1806-07-12","de gsw"],
+  ["LI",1806,"1806-07-12","de gsw","Q33714985","Schaan"],
   ["LK",1972,"1972-05-22","si ta","Q35381","Colombo","コロンボ"],
   ["LR",1822,"1822-01-07","en","Q3748","Monrovia","モンロビア"],
   ["LS",1966,null,"st en","Q3909","Maseru","マセル"],

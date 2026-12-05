@@ -31,20 +31,20 @@ const SI: SubdivisionTable = {
 020|Dobrepolje|ドブレポリェ|0
 021|Dobrova–Polhov Gradec|ドブロヴァ＝ポルホフ・グラデツ|0
 022|Dol pri Ljubljani|ドル・プリ・リュブリャニ|0
-023|Domžale||0
+023|Domžale|ドムジャレ市|0
 024|Dornava|ドルナヴァ|0
 025|Dravograd|ドラボグラード|0
 026|Duplek|ドゥプレク|0
 027|Gorenja Vas–Poljane|ゴレニャ・ヴァス＝ポリャネ|0
 028|Gorišnica|ゴリシュニツァ|0
-029|Gornja Radgona||0
+029|Gornja Radgona|ゴルニャ・ラドゴナ市|0
 030|Gornji Grad|ゴルニ・グラード|0
 031|Gornji Petrovci|ゴルニ・ペトロフツィ|0
 032|Grosuplje|グロースプリェ|0
 033|Šalovci|シャロフツィ|0
 034|Hrastnik|フラストニク|0
 035|Hrpelje–Kozina|フルペリェ＝コジナ|0
-036|Idrija||0
+036|Idrija|イドリヤ市|0
 037|Ig|イグ|0
 038|Ilirska Bistrica||0
 039|Ivančna Gorica|イヴァンチュナ・ゴリツァ|0
@@ -58,7 +58,7 @@ const SI: SubdivisionTable = {
 047|Kobilje|コビリェ|0
 048|Kočevje|コチェーヴィエ|0
 049|Komen|コメン|0
-050|Koper||0
+050|Koper|コペル市|0
 051|Kozje|コジエ|0
 052|Kranj|クラーニ|0
 053|Kranjska Gora|クランスカ・ゴーラ|0
@@ -69,7 +69,7 @@ const SI: SubdivisionTable = {
 058|Lenart|レナルト|0
 059|Lendava|レンダヴァ|0
 060|Litija|リティヤ|0
-061|Ljubljana||0
+061|Ljubljana|リュブリャナ市|0
 062|Ljubno|リュブノ|0
 063|Ljutomer|リュトメル|0
 064|Logatec|ロガテツ|0
@@ -150,7 +150,7 @@ const SI: SubdivisionTable = {
 139|Vojnik|ヴォイニク|0
 140|Vrhnika|ブルフニカ|0
 141|Vuzenica|ヴゼニツァ|0
-142|Zagorje ob Savi||0
+142|Zagorje ob Savi|ザゴリエ・オブ・サビ市|0
 143|Zavrč|ザヴルチ|0
 144|Zreče|ズレチェ|0
 146|Železniki|ジェレズニキ|0

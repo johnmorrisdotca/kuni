@@ -13,7 +13,7 @@ const KE: SubdivisionTable = {
 02|Bomet|ボメット|0
 03|Bungoma|ブンゴマ|0
 04|Busia|ブシア|0
-05|Elgeyo-Marakwet||0
+05|Elgeyo-Marakwet|エルゲヨ・マラクウェト郡|0
 06|Embu|エンブ|0
 07|Garissa|ガリッサ|0
 08|Homa Bay|ホマ・ベイ|0
@@ -47,9 +47,9 @@ const KE: SubdivisionTable = {
 36|Nyeri|ニエリ|0
 37|Samburu|サンブル|0
 38|Siaya|シアヤ|0
-39|Taita-Taveta||0
+39|Taita-Taveta|タイタ・タベタ郡|0
 40|Tana River|タナ・リバー|0
-41|Tharaka-Nithi||0
+41|Tharaka-Nithi|タラカ・ニティ郡|0
 42|Trans Nzoia|トランス・ンゾイア|0
 43|Turkana|トゥルカナ|0
 44|Uasin Gishu|ウアシン・ギシュ|0

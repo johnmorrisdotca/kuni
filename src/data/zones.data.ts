@@ -762,7 +762,7 @@ const SUBDIVISION_ZONE_ROWS: readonly (readonly [string, string, 0 | 1, number |
   ["NZ-OTA","Pacific/Auckland",0,-45.87,170.5,-45.88,170.5],
   ["NZ-STL","Pacific/Auckland",1,-46.43,168.36,-45.7,168.1],
   ["NZ-TAS","Pacific/Auckland",1,-41.33,173.18,-41.5,172.8],
-  ["NZ-TKI","Pacific/Auckland",1,-39.3,174.13,-39.3,174.13],
+  ["NZ-TKI","Pacific/Auckland",1,-39.34,174.28,-39.3,174.13],
   ["NZ-WGN","Pacific/Auckland",1,-41.29,174.78,-41.28,174.77],
   ["NZ-WKO","Pacific/Auckland",1,-37.78,175.28,-37.8,175.4],
   ["NZ-WTC","Pacific/Auckland",1,-42.45,171.21,-42.6,171.4],

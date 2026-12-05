@@ -2,11 +2,11 @@
 
 Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The rules are at the top of
 `scripts/subdivision-facts.ts`. Every figure is Wikidata's (CC0), from the snapshot
-`wikidata-facts-2026-11-17.json`; a fact Wikidata does not give, or gives two ways, is `null`, never a guess.
+`wikidata-facts-2026-11-17.json`. The overrides below identify the seat of government among ambiguous capital entries. A missing or unresolved fact is `null`.
 
 | Fact | Level 1 | All levels | Why the rest are null |
 | --- | --- | --- | --- |
-| capital | 3079 of 3594 | 4191 of 5050 | 606 none, 157 no item, 53 items disagree, 43 two capitals |
+| capital | 3080 of 3594 | 4193 of 5050 | 606 none, 157 no item, 53 items disagree, 41 two capitals |
 | population | 3148 of 3594 | 4293 of 5050 | 541 none, 157 no item, 59 items disagree |
 | area | 3206 of 3594 | 4403 of 5050 | 347 none, 157 no item, 143 items disagree |
 | point | 3497 of 3594 | 4810 of 5050 | 22 none, 157 no item, 61 items disagree |
@@ -15,11 +15,13 @@ Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The rules a
 two items hold the code (a city and the district of the same name) and give different values. *two capitals*:
 Wikidata names two current capitals.
 
-Capitals with a Japanese name: 3756; with a reading in kana: 46.
+Capitals with a Japanese name: 3758; with a reading in kana: 46.
 
 ## Capitals named by hand
 
+- **GB-EAL**, Q83726: [Ealing Council](https://www.ealing.gov.uk/download/downloads/id/20982/ealing_council_matter_9_q10.pdf#page=61) identifies Perceval House as its civic centre and main offices. The council's [address](https://www.ealing.gov.uk/site/scripts/location.php) places it in Ealing, within the borough of the same name. Read 2026-12-05.
 - **JP-13**, Q179645: Tokyo's government sits in Shinjuku; Wikidata also names the former City of Tokyo (東京市).
+- **NZ-TKI**, Q1972491: [Taranaki Regional Council](https://www.trc.govt.nz/assets/Documents/Core-documents/Annual-Report/2024-2025-Annual-Report-FINAL-Web-2025-09-25.pdf#page=135) lists its offices in Stratford, where it [holds council meetings](https://www.trc.govt.nz/council/news-and-events/council-news/watch-the-big-decisions-being-made-as-meetings-livestreamed). Read 2026-12-05.
 
 ## By country, level 1
 
@@ -160,7 +162,7 @@ Capitals with a Japanese name: 3756; with a reading in kana: 46.
 | NO | 17 | 13 | 17 | 10 | 17 |
 | NP | 7 | 5 | 6 | 6 | 6 |
 | NR | 14 | 2 | 9 | 14 | 14 |
-| NZ | 17 | 15 | 17 | 17 | 17 |
+| NZ | 17 | 16 | 17 | 17 | 17 |
 | OM | 11 | 10 | 11 | 11 | 11 |
 | PA | 14 | 14 | 13 | 13 | 14 |
 | PE | 26 | 26 | 26 | 26 | 25 |

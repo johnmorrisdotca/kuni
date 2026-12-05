@@ -8,8 +8,8 @@ import type { SubdivisionTable } from "../../rows";
 const ZW: SubdivisionTable = {
   country: "ZW",
   types: ["province"],
-  typesJa: [null],
-  rows: `BU|Bulawayo||0
+  typesJa: ["州"],
+  rows: `BU|Bulawayo|ブラワヨ州|0
 HA|Harare|ハラレ州|0
 MA|Manicaland|マニカランド州|0
 MC|Mashonaland Central|中央マショナランド州|0

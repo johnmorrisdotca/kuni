@@ -60,6 +60,13 @@ describe("the facts about subdivisions", () => {
     expect(await loadSubdivisionFacts("jp")).toBe(japan);
   });
 
+  it("uses the confirmed seats of government for Ealing and Taranaki", async () => {
+    const britain = await loadSubdivisionFacts("GB");
+    const newZealand = await loadSubdivisionFacts("NZ");
+    expect(britain?.find(({ code }) => code === "GB-EAL")?.capital).toEqual({ en: "Ealing", ja: "イーリング" });
+    expect(newZealand?.find(({ code }) => code === "NZ-TKI")?.capital).toEqual({ en: "Stratford", ja: "ストラトフォード" });
+  });
+
   it("are frozen", () => {
     expect(Object.isFrozen(japan)).toBe(true);
     expect(Object.isFrozen(japan[0])).toBe(true);

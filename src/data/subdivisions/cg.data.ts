@@ -8,13 +8,13 @@ import type { SubdivisionTable } from "../../rows";
 const CG: SubdivisionTable = {
   country: "CG",
   types: ["department","district"],
-  typesJa: ["地方",null],
+  typesJa: ["地方","県"],
   rows: `11|Bouenza|ブエンザ地方|0
 12|Pool|プール地方|0
 13|Sangha|サンガ地方|0
 14|Plateaux|プラトー地方|0
 15|Cuvette-Ouest|西キュヴェト地方|0
-16|Pointe-Noire||1
+16|Pointe-Noire|ポワント・ノワール県|1
 2|Lékoumou|レクム地方|0
 5|Kouilou|クイル地方|0
 7|Likouala|リクアラ地方|0

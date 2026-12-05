@@ -154,11 +154,25 @@ const JA_BRACKET_COUNTRY_NAMES: string[] = ["エル・サルバドル", "マケ�
 
 const JA_BRACKET_WORDS: string[] = ["北", "南", "市", "カウンティ", "カントン", "バラ", "マージーサイド"];
 
-// Japanese names written by hand where CLDR's is wrong, out of date or names another place, applied after CLDR
-// (and the bracket rule) and before Wikidata fills a gap. Each says why, so that a reader can check it. These
-// are the findings of a strong, not a native, reader of Japanese: see "For a native reader" in
-// docs/disagreements.md for what is still to be confirmed.
+// Japanese names supplied where CLDR's is wrong, out of date, names another place or has a gap.
+// The notes give the reason or source. See "For a native reader" in docs/disagreements.md for open questions.
 const JA_NAME_OVERRIDES: Record<string, { ja: string; why: string }> = {
+  // Japanese government usage for the named administrative units, read 2026-12-05.
+  "CG-16": { ja: "ポワント・ノワール県", why: "[Embassy of Japan in the Democratic Republic of the Congo](https://www.rdc.emb-japan.go.jp/files/000187553.pdf#page=3) names the department separately from the city." },
+  "IQ-KR": { ja: "クルディスタン地域", why: "[Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/area/iraq/data.html) uses this name for Iraq's Kurdistan Region." },
+  "KE-05": { ja: "エルゲヨ・マラクウェト郡", why: "[Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/j-activities.html) uses this name for the county in its report on the governor's visit." },
+  "KE-39": { ja: "タイタ・タベタ郡", why: "[Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/j-activities.html) uses this name for the county in its report on a school grant." },
+  "KE-41": { ja: "タラカ・ニティ郡", why: "[Embassy of Japan in Kenya](https://www.ke.emb-japan.go.jp/itpr_ja/kusanone2024-2020.html) gives this name alongside Tharaka Nithi County in its grant list." },
+  "MV-08": { ja: "ター環礁", why: "[Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/gaiko/oda/shiryo/hyouka/kunibetu/gai/suisan/pdfs/sk11_03_01.pdf#page=12) uses this name for the atoll containing Gaadhiffushi, which the [Maldives government register](https://www.atollsofmaldives.gov.mv/atolls/Kolhumadulu-%28Thaa-Atoll%29/Gaadhiffushi-%28I%29/288) places in Thaa Atoll." },
+  "NP-P4": { ja: "ガンダキ州", why: "[Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/gaiko/oda/region/s_asia/nepal/exchange.html) uses this name for Gandaki Province in its ODA records." },
+  "SI-023": { ja: "ドムジャレ市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/itpr_ja/11_000001_00497.html) uses this name for its Sakura project partner municipality." },
+  "SI-029": { ja: "ゴルニャ・ラドゴナ市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/100348845.pdf#page=6) uses this name for the host of the AGRA fair." },
+  "SI-036": { ja: "イドリヤ市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/website_jp/Slovenia%20related%20materials/general/Summary%20informaton%20about%20Slovenia%20201611.pdf#page=7) uses this name for the municipality in its account of exchanges with Minamata." },
+  "SI-050": { ja: "コペル市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/website_jp/doc/conversation%20topics%20about%20Slovenia.pdf#page=17) uses this name for the municipality." },
+  "SI-061": { ja: "リュブリャナ市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/100872198.pdf#page=1) uses this name in its report on the mayor." },
+  "SI-142": { ja: "ザゴリエ・オブ・サビ市", why: "[Embassy of Japan in Slovenia](https://www.si.emb-japan.go.jp/files/000522442.pdf#page=2) uses this name in its report on the municipal administration director." },
+  "VN-43": { ja: "バリア・ブンタウ省", why: "[Japan's Ministry of Foreign Affairs](https://www.mofa.go.jp/mofaj/annai/zaigai/list/kankatsu.html) names the province in its consular district list. See /subdivision-reforms for the 2025 merger." },
+  "ZW-BU": { ja: "ブラワヨ州", why: "[Embassy of Japan in Zimbabwe](https://www.zw.emb-japan.go.jp/files/100963975.pdf#page=4) uses this name for the province in its December 2025 report." },
   "MA-04": { ja: "ラバト＝サレ＝ケニトラ地方", why: "ISO gave MA-04 to Rabat-Salé-Kénitra in 2019; CLDR's name is the old Oriental region's, as Wikidata names the new one." },
   "MA-05": { ja: "ベニ・メラル＝ヘニフラ地方", why: "ISO gave MA-05 to Béni Mellal-Khénifra in 2019; CLDR's name is the old Fès-Boulemane region's." },
   "MA-08": { ja: "ドラア＝タフィラルト地方", why: "ISO gave MA-08 to Drâa-Tafilalet in 2019; CLDR's name is the old Grand Casablanca region's." },

@@ -47,8 +47,9 @@ describe("the trivia", () => {
   it("names the largest city in both languages", () => {
     expect(trivia("AU")?.largestCity).toEqual({ id: "Q3130", name: { en: "Sydney", ja: "シドニー" } });
     expect(trivia("IT")?.largestCity).toEqual({ id: "Q220", name: { en: "Rome", ja: "ローマ" } });
+    expect(trivia("LI")?.largestCity).toMatchObject({ id: "Q33714985", name: { en: "Schaan" } });
     expect(trivia("AQ")?.largestCity).toBeNull();
-    expect(allTrivia().filter((one) => one.largestCity !== null)).toHaveLength(235);
+    expect(allTrivia().filter((one) => one.largestCity !== null)).toHaveLength(236);
   });
 
   // The city proper, not the urban area (docs/trivia.md): the capitals people take for the largest city, the cities an
@@ -74,8 +75,8 @@ describe("the trivia", () => {
   });
 
   it("names none rather than a wrong city where kuni lacks the largest place", () => {
-    // Liechtenstein's Schaan (kuni has no figure for it), San Marino's Dogana.
-    for (const code of ["LI", "SM", "AS"]) expect(trivia(code)?.largestCity, code).toBeNull();
+    // San Marino's Dogana and American Samoa's Tafuna are below the coverage threshold.
+    for (const code of ["SM", "AS"]) expect(trivia(code)?.largestCity, code).toBeNull();
     const wrong = new Set(["Q24697413", "Q2200458", "Q101418", "Q2486", "Q3116994", "Q30988", "Q1844", "Q1848"]); // Dagbon, Banikoara, Lobamba, Tarawa, Gros Islet, Hagåtña, Vaduz, San Marino
     for (const one of allTrivia()) expect(wrong.has(one.largestCity?.id ?? ""), one.alpha2).toBe(false);
   });

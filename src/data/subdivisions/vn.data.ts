@@ -41,7 +41,7 @@ const VN: SubdivisionTable = {
 39|Đồng Nai|ドンナイ省|0
 40|Bình Thuận|ビントゥアン省
 41|Long An|ロンアン省
-43|Bà Rịa–Vũng Tàu
+43|Bà Rịa–Vũng Tàu|バリア・ブンタウ省
 44|An Giang|アンザン省|1
 45|Đồng Tháp|ドンタップ省|1
 46|Tiền Giang|ティエンザン省

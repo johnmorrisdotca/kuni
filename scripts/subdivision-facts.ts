@@ -47,7 +47,9 @@ const HAN = /\p{Script=Han}/u;
 
 // Capitals named by hand where Wikidata names two, each with its reason.
 const SUBDIVISION_CAPITALS: Record<string, { item: string; why: string }> = {
+  "GB-EAL": { item: "Q83726", why: "[Ealing Council](https://www.ealing.gov.uk/download/downloads/id/20982/ealing_council_matter_9_q10.pdf#page=61) identifies Perceval House as its civic centre and main offices. The council's [address](https://www.ealing.gov.uk/site/scripts/location.php) places it in Ealing, within the borough of the same name. Read 2026-12-05." },
   "JP-13": { item: "Q179645", why: "Tokyo's government sits in Shinjuku; Wikidata also names the former City of Tokyo (東京市)." },
+  "NZ-TKI": { item: "Q1972491", why: "[Taranaki Regional Council](https://www.trc.govt.nz/assets/Documents/Core-documents/Annual-Report/2024-2025-Annual-Report-FINAL-Web-2025-09-25.pdf#page=135) lists its offices in Stratford, where it [holds council meetings](https://www.trc.govt.nz/council/news-and-events/council-news/watch-the-big-decisions-being-made-as-meetings-livestreamed). Read 2026-12-05." },
 };
 
 const round = (value: number): number => Number(value.toFixed(2));
