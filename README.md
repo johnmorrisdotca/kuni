@@ -605,6 +605,8 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 
 [Chizu](https://github.com/johnmorrisdotca/chizu) provides geometry. For SVG flags, pass the same alpha-2 or subdivision code to [Hata](https://johnmorrisdotca.github.io/hata/).
 
+Left out on purpose: geometry (see Chizu above), and any data under a share-alike or GPL licence.
+
 ## Architecture
 
 The [architecture guide](docs/guides/architecture.md) retains the complete original source tree and explanation of data generation, lazy loading and public boundaries. Each native country resource keeps its existing file and runtime data.
