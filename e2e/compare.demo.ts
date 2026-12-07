@@ -2,12 +2,12 @@
 // the person who sent it saw.
 import { Buffer } from "node:buffer";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, open } from "./demo.mjs";
+import { at, noSidewaysScroll, open } from "./demo.ts";
 
 /** Open Compare at an address and wait for both outlines to be drawn. */
-async function compare(page, address = "compare/JP/GB") {
+async function compare(page: Page, address = "compare/JP/GB") {
   const errors = await open(page, `?lang=en&help=off#/${address}`);
   await page.waitForSelector('main[data-view-ready="true"]');
   for (const side of [0, 1]) await expect(page.locator(at(`compare-outline-${side}`)).locator("svg")).toBeAttached();
@@ -15,7 +15,7 @@ async function compare(page, address = "compare/JP/GB") {
 }
 
 /** What colour an outline is filled with, as the browser computes it. */
-const fill = (page, side) => page.locator(at(`compare-outline-${side}`)).locator("path").first().evaluate((path) => getComputedStyle(path).fill);
+const fill = (page: Page, side: number) => page.locator(at(`compare-outline-${side}`)).locator("path").first().evaluate((path) => getComputedStyle(path).fill);
 
 test("the two outlines are different colours at first, each with a dot on its capital", async ({ page }) => {
   const errors = await compare(page);
@@ -93,9 +93,9 @@ test("swapping the countries takes each one's colour with it, and a bad colour i
 
 test("the Markdown and SQL downloads of a compared pair hold both countries", async ({ page }) => {
   await compare(page);
-  const take = async (kind) => {
+  const take = async (kind: string) => {
     const [file] = await Promise.all([page.waitForEvent("download"), page.locator(at("compare-downloads")).locator(`[data-kind="${kind}"]`).click()]);
-    const chunks = [];
+    const chunks: Buffer[] = [];
     for await (const chunk of await file.createReadStream()) chunks.push(chunk);
     return { name: file.suggestedFilename(), text: Buffer.concat(chunks).toString("utf8") };
   };

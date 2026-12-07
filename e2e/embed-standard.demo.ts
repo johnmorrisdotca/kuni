@@ -1,11 +1,18 @@
 import { expect, test } from "@playwright/test";
-import { cardDrawn, serve } from "./demo.mjs";
-import { artwork } from "./artwork.mjs";
+import { cardDrawn, serve } from "./demo.ts";
+import { artwork } from "./artwork.ts";
+import type { KuniCard } from "../src/element.ts";
 
-
+declare global {
+  interface Window {
+    sameClass: boolean;
+    messages: { type: string; detail: unknown }[];
+    finishOldFlag: (svg: string) => void;
+  }
+}
 
 test("the shared card builder composes Hata and Chizu and writes every host format", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page); const requests = await artwork(page);
   await page.goto("http://kuni.test/builder.html?lang=en");
@@ -35,7 +42,7 @@ test("subdivision cards use their own dated facts and map while marking country 
   await expect(card.locator('[data-field="population"] dd')).toContainText("2022");
   await expect(card.locator('[data-field="currency"] dt')).toHaveText("通貨（国）");
   await expect(card.locator('.map .cz-region[data-code="13"]').first()).toHaveAttribute("data-tone", "selected");
-  expect(await card.evaluate((element) => element.style.colorScheme)).toBe("dark");
+  expect(await card.evaluate((element) => (element as HTMLElement).style.colorScheme)).toBe("dark");
 });
 
 test("plain facts need no artwork request, query values are validated and labels remain text", async ({ page }) => {
@@ -49,10 +56,11 @@ test("plain facts need no artwork request, query values are validated and labels
   await expect(card).not.toHaveAttribute("width", /.*/); await expect(card).not.toHaveAttribute("theme", /.*/);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   await card.evaluate(async (element) => {
-    const { KuniCard, defineCard } = await import("../dist/element.js");
+    const { KuniCard, defineCard } = await import("../dist/element.js" as string) as typeof import("../src/element.ts");
     defineCard("article-card"); defineCard("article-card");
     window.sameClass = element instanceof KuniCard;
-    element.code = "CA"; element.fields = ["name", "codes"]; element.width = 240;
+    const card = element as KuniCard;
+    card.code = "CA"; card.fields = ["name", "codes"]; card.width = 240;
   });
   await expect(card.locator('[data-field="name"]')).toHaveText("Canada");
   expect(await page.evaluate(() => window.sameClass)).toBe(true);
@@ -69,7 +77,7 @@ test("load events forward the same JSON-safe detail and unavailable artwork pres
   await expect(card.locator('[data-field="capital"] dd')).toHaveText("Tokyo");
   await expect.poll(() => page.evaluate(() => window.messages.some((message) => message.type === "kuni-load"))).toBe(true);
   const message = await page.evaluate(() => window.messages.find((made) => made.type === "kuni-load"));
-  expect(message.detail).toEqual({ code: "JP", country: "JP", fields: ["name", "flag", "capital"] });
+  expect(message!.detail).toEqual({ code: "JP", country: "JP", fields: ["name", "flag", "capital"] });
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
 });
 
@@ -78,11 +86,12 @@ test("a late artwork response cannot replace a new card, and host SVGs discard a
   await page.goto("http://kuni.test/embed/?fields=name+codes");
   const card = page.locator("kuni-card"); await cardDrawn(card);
   await card.evaluate((element) => {
-    element.options = { flag: (code) => code === "JP" ? new Promise((resolve) => { window.finishOldFlag = resolve; }) : Promise.resolve('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" onload="bad"><script>bad</script><rect width="10" height="10"/></svg>') };
-    element.fields = "name flag";
+    const card = element as KuniCard;
+    card.options = { flag: (code) => code === "JP" ? new Promise((resolve) => { window.finishOldFlag = resolve; }) : Promise.resolve('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" onload="bad"><script>bad</script><rect width="10" height="10"/></svg>') };
+    card.fields = "name flag";
   });
   await expect.poll(() => page.evaluate(() => typeof window.finishOldFlag)).toBe("function");
-  await card.evaluate((element) => { element.code = "CA"; });
+  await card.evaluate((element) => { (element as KuniCard).code = "CA"; });
   await cardDrawn(card);
   await page.evaluate(() => window.finishOldFlag('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle r="2"/></svg>'));
   await expect(card.locator('[data-field="name"]')).toHaveText("Canada");
@@ -97,12 +106,12 @@ test("copied iframe code fits a narrow article without inner scrolling", async (
   await page.goto("http://kuni.test/builder.html?lang=en");
   await cardDrawn(page.locator("#bld-stage kuni-card"));
   await page.locator('[data-testid="bld-embed"] button[data-kind="iframe"]').click();
-  const code = (await page.locator('[data-testid="bld-embed"] [part="code"]').textContent()).replaceAll("https://johnmorrisdotca.github.io/kuni/", "http://kuni.test/").replace('loading="lazy"', '');
+  const code = (await page.locator('[data-testid="bld-embed"] [part="code"]').textContent())!.replaceAll("https://johnmorrisdotca.github.io/kuni/", "http://kuni.test/").replace('loading="lazy"', '');
   await page.route("http://article.test/", (route) => route.fulfill({ contentType: "text/html", body: `<style>body{margin:0;width:320px}</style>${code}` }));
   await page.goto("http://article.test/");
   await cardDrawn(page.frameLocator("iframe").locator("kuni-card"));
   const child = page.frames().find((frame) => frame.url().startsWith("http://kuni.test/embed/"));
-  expect(await child.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight && document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await child!.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight && document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test("native IOC codes display without adding withdrawn countries to current cards", async ({ page }) => {
@@ -138,13 +147,13 @@ test("card colours and capital markers restore from builder links and frame code
   await expect(page.locator("#opt-colors")).toHaveValue("JP:#2f6b4f");
   await expect(page.locator("#opt-capital")).toHaveAttribute("aria-pressed", "false");
   await page.locator('[data-testid="bld-embed"] button[data-kind="url"]').click();
-  const frame = (await page.locator('[data-testid="bld-embed"] [part="code"]').textContent()).replace("https://johnmorrisdotca.github.io/kuni/", "http://kuni.test/");
+  const frame = (await page.locator('[data-testid="bld-embed"] [part="code"]').textContent())!.replace("https://johnmorrisdotca.github.io/kuni/", "http://kuni.test/");
   await page.goto(frame);
   const embedded = page.locator("kuni-card");
   await cardDrawn(embedded);
   await expect(embedded.locator('.map .cz-region[data-code="JP"]').first()).toHaveAttribute("data-color", "#2f6b4f");
   await expect(embedded.locator('[data-group="capitals"]')).toHaveCount(0);
-  await embedded.evaluate((element) => { element.capital = true; });
+  await embedded.evaluate((element) => { (element as KuniCard).capital = true; });
   await expect(embedded.locator('[data-group="capitals"]').first()).toBeVisible();
   await page.goto("http://kuni.test/embed/?colors=JP:url(evil)&capital=invalid&fields=name");
   await expect(page.locator("kuni-card")).not.toHaveAttribute("colors", /.*/);

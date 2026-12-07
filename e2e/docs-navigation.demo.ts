@@ -1,6 +1,6 @@
 import { expect,test } from "@playwright/test";
-import { artwork } from "./artwork.mjs";
-import { serve } from "./demo.mjs";
+import { artwork } from "./artwork.ts";
+import { serve } from "./demo.ts";
 for(const file of ["index.html","builder.html"]){
  test(`Docs follows initial and live language on ${file}`,async({page})=>{
   await serve(page);await artwork(page);await page.goto(`http://kuni.test/${file}?lang=ja`);

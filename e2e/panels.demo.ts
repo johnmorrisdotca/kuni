@@ -1,10 +1,10 @@
 // The three panels: type in each and read the answer, press an example, pick a country, and read it in Japanese.
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, open, tap, type } from "./demo.mjs";
+import { at, open, tap, type } from "./demo.ts";
 
-const answer = (page, name) => page.locator(at(`${name}-answer`));
-const call = (page, name) => page.locator(at(`${name}-call`));
+const answer = (page: Page, name: string) => page.locator(at(`${name}-answer`));
+const call = (page: Page, name: string) => page.locator(at(`${name}-call`));
 
 test("find a country: a name in either language, in kana, an alias or a code finds it, and a non-country says so", async ({ page }) => {
   const errors = await open(page, "?lang=en");

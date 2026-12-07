@@ -1,9 +1,9 @@
 // The builder's code section is kazoku-ui's <kazoku-embed-panel>, and it holds everything the code section held before:
 // the nine ways a page is made, Copy, "Copy a link to this card" and "Start again", and adds the embed
 // page, the guide and the credit. The builder's preview and its choices stay the package's, so the panel shows neither.
-import { expect, test } from "@playwright/test";
-import { artwork } from "./artwork.mjs";
-import { cardDrawn, serve } from "./demo.mjs";
+import { expect, test, type Page } from "@playwright/test";
+import { artwork } from "./artwork.ts";
+import { cardDrawn, serve } from "./demo.ts";
 
 const TABS = [
   "Custom element",
@@ -16,12 +16,12 @@ const TABS = [
   "Plain HTML",
   "iframe URL",
 ];
-const panel = (page) => page.getByTestId("bld-embed");
+const panel = (page: Page) => page.getByTestId("bld-embed");
 
 test("the code section is the embed panel, with every item it had and the guide, the embed page and the credit", async ({
   page,
 }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
   await artwork(page);

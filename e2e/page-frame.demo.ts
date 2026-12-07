@@ -6,14 +6,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { expect, test } from "@playwright/test";
 import { FRAME_TEXTS, NOTICE } from "../scripts/page-frame.ts";
-import { artwork } from "./artwork.mjs";
-import { serve } from "./demo.mjs";
+import { artwork } from "./artwork.ts";
+import { serve } from "./demo.ts";
 
 /** Each page, and what says it has finished drawing its map. */
 const PAGES = [
   { path: "index.html", ready: "kazoku-page-header" },
   { path: "builder.html", ready: '#bld-stage kuni-card[data-ready="true"]' },
-];
+] as const;
 const EMBEDS = ["embed/"];
 
 test("every page the build wrote has a title, a description, the header and the credit line", () => {
@@ -24,7 +24,7 @@ test("every page the build wrote has a title, a description, the header and the 
     expect(pageProblems(readFileSync(`site/${path}index.html`, "utf8"), { embed: true }), path).toEqual([]);
 });
 
-for (const lang of ["en", "ja"]) {
+for (const lang of ["en", "ja"] as const) {
   for (const { path, ready } of PAGES) {
     test(`${path} in ${lang} says what it is, links home, and shows its credits`, async ({ page }) => {
       await serve(page);
