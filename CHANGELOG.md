@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuilt Wikidata names and classifications from the 11 November 2026 truthy dump and IOC and withdrawn-code inputs from the 1 November 2026 indexed dump. The dated comparisons include the facts changes from the 17 November 2026 JSON dump (MODULES-1599). / 2026年11月11日の Wikidata ダンプから名称と種別を、11月1日の索引付きダンプから IOC コードと廃止コードの資料を再生成しました。比較表には、11月17日の JSON ダンプによる統計・地理データの変更も記載しています。
+
 ## [1.20.0] - 2026-12-06
 
 ### Added

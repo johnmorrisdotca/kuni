@@ -1163,8 +1163,8 @@ const writeWithdrawn = (): void => {
   writeDocumentedFile(
     join(OUT_DATA, "withdrawn.data.ts"),
     header(`The ${records.length} withdrawn countries of ISO 3166-3, one object each.`, [
-      `Wikidata (CC0), the snapshot data-sources/${codesFile.path}: the codes, names, years and successors`,
-      "scripts/withdrawn-config.ts (MIT): the few codes, years, names and successors Wikidata does not give, with the reasons",
+      `Wikidata (CC0), the snapshot data-sources/${codesFile.path}: the English and Japanese names`,
+      "ISO 3166-3, transcribed in scripts/withdrawn-config.ts: the codes, years and successors; name overrides are recorded there too",
     ]) +
       'import type { WithdrawnRow } from "../rows";\n\n' +
       `const WITHDRAWN_ROWS: readonly WithdrawnRow[] = [\n${rows.map((row) => `  ${literal(row)},`).join("\n")}\n];\n\n` +

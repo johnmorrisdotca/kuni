@@ -13,7 +13,7 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kuni/docs/api/main/index.html"><img alt="22.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-22.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kuni/docs/api/main/index.html"><img alt="22.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-22.9%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kuni#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -109,7 +109,7 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 - **Cities** (`/cities`): load capitals (`/cities/capitals`), cities of at least a million people (`/cities/1m`), cities of 100,000 to under a million (`/cities/100k`), or cities of 15,000 to under 100,000 (`loadCities("15k")`). Use `/cities/<code>` for one country's cities. Each record has an ID, names, coordinates and available facts such as population, time zone and elevation. `citySet` finds a city by ID or by its distance from a point. [City coverage](./docs/cities.md).
 - **Olympic codes**: `country(code).ioc` is the International Olympic Committee's three-letter code ("JPN", "GER" for Germany, "SUI" for Switzerland) for the 209 countries that have one.
 - **Groupings** (`/groupings`): the seven continents, the 30 UN M49 areas, 24 international bodies (the UN, the EU, the euro area, Schengen, NATO, ASEAN, the Francophonie and more) with the days members joined and left, 16 informal groupings (the Middle East, the Balkans, the Sahel) each with its definition, and regions inside a country (Japan's 地方, the US Census regions).
-- **Small where it matters.** The countries and lookups are 22.7 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
+- **Small where it matters.** The countries and lookups are 22.9 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
 - **Typed, frozen, pure and the same everywhere.** ESM and CommonJS, types for both, no dependencies, no network and no `Intl`. Every export carries a doc comment with a runnable example, which an editor shows on hover and the tests run.
 - **A demo to use, not just to read.** A page for each country, two countries compared, every country in a sortable table, the groupings explorer, fourteen seeded quizzes, a country and region form widget with its code to copy, and the data's quality in the open, each at an address of its own and downloadable as CSV, JSON, text, a Markdown table or SQL: [the demo](https://johnmorrisdotca.github.io/kuni/).
 - **Never a guess.** A value no source gives is `null`, with the reason written down (`docs/facts.md`, `docs/subdivision-facts.md`, `docs/ja-gaps.md`), never a plausible filler.
@@ -143,9 +143,9 @@ It ships ES modules and CommonJS, with types for both and `sideEffects: false`. 
 
 | Entry | What it carries | Size (minified + gzip) |
 | --- | --- | --- |
-| `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 22.7 kB min+gzip |
-| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 290.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 290.5 kB min+gzip |
+| `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 22.9 kB min+gzip |
+| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 298.0 kB min+gzip |
+| `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 298.0 kB min+gzip |
 | `@johnmorrisdotca/kuni/codes` | The 250 codes and `isCountryCode`, nothing else | 0.6 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivisions/<code>` | One country's subdivisions, every level (`/subdivisions/jp`, `/subdivisions/us`, lower case) | 0.4–5.0 kB; Japan 1.5 kB |
 | `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`, one dynamic import per country | 97.6 kB min+gzip |
@@ -222,7 +222,7 @@ japan.borders;        // [], an island
 japan.drivingSide;    // "left"
 japan.weekStart;      // "sun"
 Math.round(distanceKm(japan.capitalPoint!, facts("GB")!.capitalPoint!)); // 9558
-FACTS_READ;           // "2026-10-09", the day Wikidata was read
+FACTS_READ;           // "2026-11-17", the date of the Wikidata dump
 ```
 
 Every population is the World Bank's Population, total (SP.POP.TOTL, CC BY 4.0) for 2025, so countries compare (India is ahead of China). `populationSource` says which. Kosovo, the Palestinian Territories, Taiwan, Western Sahara and a country the series does not give keep Wikidata's figure and year. Every other figure is Wikidata's, as it stood on the day in `FACTS_READ`. Antarctica has `population: null`, and an island `borders: []`; `docs/facts.md` lists every gap.
@@ -617,15 +617,15 @@ The [architecture guide](docs/guides/architecture.md) retains the complete origi
 | --- | --- | --- |
 | Country names, short and variant forms, codes, currencies, continents (UN M49) and subregions | Unicode CLDR 48.2 (`cldr-core`, `cldr-localenames-full`) | Unicode-3.0 |
 | Subdivision codes, names, levels and parents | Unicode CLDR 48.2 (`common/subdivisions`, validity and containment) | Unicode-3.0 |
-| Japanese names CLDR lacks, prefecture readings, calling codes, kinds of place | Wikidata, a snapshot of 2026-10-09 | CC0 |
+| Japanese names CLDR lacks, prefecture readings, calling codes, kinds of place | Wikidata, [truthy dump of 2026-11-11](docs/wikidata-dump-diff.md) | CC0 |
 | Own names, capitals, languages | countries-list 3.4.1 | MIT |
 | Time zones and top-level domains | IANA tzdb 2026e `zone.tab`, IANA's TLD list | Public domain; a list of facts |
 | Population, one year (2025); four disputed rows and the gaps stay Wikidata's | World Bank, World Development Indicators, SP.POP.TOTL, read 2026-11-23 | CC BY 4.0 |
-| Capitals in Japanese, coordinates, area, driving side, borders, subdivisions' capitals and figures, and the dates members joined bodies | Wikidata, the dump of 2026-11-17 (`data-sources/wikidata-facts-2026-11-17.json`) | CC0 |
+| Capitals in Japanese, coordinates, area, driving side, borders, subdivisions' capitals and figures, and the dates members joined bodies | Wikidata, [JSON dump of 2026-11-17](docs/wikidata-facts-dump-diff.md) (`wikidata-facts-2026-11-17.json`) | CC0 |
 | Land borders, confirmed | Natural Earth 5.1.2 admin-0 at 1:50m, as drawn by Chizu 1.0.2 (a development dependency of the build, never of the package) | Public domain (Natural Earth); MIT (Chizu) |
 | First day of the week, measurement system, paper size, clock; UN M49; the UN's members | Unicode CLDR 48.2 (`cldr-core`) | Unicode-3.0 |
 | The bodies' members, the informal groupings and the regions inside a country | written for this package from each body's own list, with reading dates (`scripts/groupings-config.ts`) | MIT; lists of facts |
-| IOC codes, and the withdrawn countries' names | Wikidata, a snapshot of 2026-10-10 (`data-sources/wikidata-codes-2026-10-10.json`) | CC0 |
+| IOC codes, and the withdrawn countries' names | Wikidata, [indexed multistream dump of 2026-11-01](docs/wikidata-codes-dump-diff.md) | CC0 |
 | The places outside ISO 3166-1 | IANA's Language Subtag Registry, Unicode CLDR 48.2, Wikidata (2026-11-17) and country-flag-icons 1.6.20 | A list of facts; Unicode-3.0; CC0; MIT |
 | The cities: names, coordinates, populations with dates, countries, subdivisions, capitals | Wikidata, a snapshot of 2026-11-11 (`data-sources/wikidata-cities-2026-11-11.json`) | CC0 |
 | The cities: a Japanese name, a population or a point Wikidata lacks, capital classes, and the places Wikidata has no item for | Natural Earth 5.1.2 10m Populated Places, from its own release (`data-sources/natural-earth-populated-places-5.1.2.json`) | Public domain |

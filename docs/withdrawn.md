@@ -11,7 +11,7 @@ The IOC code of 209 of the 250 countries (`country(code).ioc`, "JPN", "GER", "SU
 - ES: ESP. Wikidata also lists SPA, the code Spain's Olympic committee used until 1992; ESP is the one in use.
 - NL: NED. Wikidata holds NL on the Kingdom of the Netherlands (Q29999) and the IOC code NED on the Netherlands (Q55), the country that competes.
 
-Both come from Wikidata (CC0), the snapshot `data-sources/wikidata-codes-2026-10-10.json`, read on 2026-10-10, with the choices in `scripts/withdrawn-config.ts`.
+Both come from Wikidata (CC0), the snapshot `data-sources/wikidata-codes-2026-11-01.json`, read on 2026-11-01, with the choices in `scripts/withdrawn-config.ts`.
 
 ## How a record is made
 

@@ -12,9 +12,9 @@ bytes are not the recorded ones.
 | `cldr/release-48-2/validity-subdivision.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/validity/subdivision.xml | 2026-10-09 | Unicode-3.0 |
 | `iana/tzdb-2026e/zone.tab` | https://data.iana.org/time-zones/tzdb-2026e/zone.tab | 2026-10-09 | Public domain |
 | `iana/tlds-alpha-by-domain.txt` | https://data.iana.org/TLD/tlds-alpha-by-domain.txt (version 2026100900) | 2026-10-09 | IANA, a list of facts |
-| `wikidata-2026-10-09.json` | https://query.wikidata.org/sparql, the two queries written in the file | 2026-10-09 | CC0 |
+| `wikidata-2026-11-11.json` | [Wikimedia truthy bulk dump](https://dumps.wikimedia.org/wikidatawiki/entities/), [dated changes](../docs/wikidata-dump-diff.md) | 2026-11-11 | CC0 |
 | `wikidata-facts-2026-11-17.json` | https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2, read from the dump, not the query service | 2026-11-17 | CC0 |
-| `wikidata-codes-2026-10-10.json` | https://query.wikidata.org/sparql, the queries written in the file | 2026-10-10 | CC0 |
+| `wikidata-codes-2026-11-01.json` | [Wikimedia indexed multistream dump](https://dumps.wikimedia.org/wikidatawiki/20261101/), [dated changes](../docs/wikidata-codes-dump-diff.md) | 2026-11-01 | CC0 |
 | `wikidata-status-2026-11-17.json` | https://query.wikidata.org/sparql, the queries written in the file (`pnpm data:status`): what each ISO 3166-1 code's item is an instance of (P31), the country it is in (P17) and who claims it (P1336) | 2026-11-17 | CC0 |
 | `iana/language-subtag-regions.json` | https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry (File-Date 2026-09-17), cut down to its two-letter region subtags: subtag, description, added, deprecated (`pnpm data:reserved`) | 2026-11-17 | IANA, a registry of facts |
 | `wikidata-reserved-2026-11-17.json` | https://query.wikidata.org/sparql, the queries written in the file (`pnpm data:reserved`): the places of the `/reserved` entry | 2026-11-17 | CC0 |
@@ -42,9 +42,9 @@ release 2026e. The TLD list has no release: IANA keeps one current file, and its
 
 ```sh
 pnpm data:fetch       # the CLDR and IANA files, again, and their lines in sources.json
-pnpm data:wikidata    # a new Wikidata snapshot of the names, named for the day; the old one is removed
-pnpm data:facts       # a new Wikidata snapshot of the facts, named for the day; the old one is removed
-pnpm data:codes       # a new Wikidata snapshot of the IOC and withdrawn codes, named for the day; the old one is removed
+pnpm data:wikidata <day>  # rebuild names from a completed local dump subset
+pnpm data:facts <file>   # rebuild facts from a dated local bulk-dump extract
+pnpm data:codes <file>   # rebuild IOC and withdrawn codes from a dated local bulk-dump extract
 pnpm data:status      # a new Wikidata snapshot of what each country code is and whose, named for the day; the old one is removed
 pnpm data:reserved    # IANA's region subtags again and a new Wikidata snapshot of the places outside ISO 3166-1, named for the day; the old one is removed
 pnpm data:trivia      # rebuilds /trivia from the snapshot already in the repository; it does not ask Wikidata
@@ -60,22 +60,36 @@ two CLDR versions in `package.json` together.
 
 ## The Wikidata snapshot
 
-`wikidata-<day>.json` holds the answer to two SPARQL queries over query.wikidata.org, grouped by code and
-sorted so that two snapshots compare line by line:
+`wikidata-<day>.json` holds these fields from Wikimedia's truthy bulk dump, grouped by code:
 
 - for every ISO 3166-2 code (P300, deprecated statements left out): the item, its Japanese label, its name in
   kana (P1814) and the classes it is an instance of (P31) with their English labels;
 - for every ISO 3166-1 alpha-2 code (P297): the item, its Japanese label, its name in kana and its calling
   code (P474).
 
+Run `node scripts/extract-dump-subset.ts --day <day>` first to stream the dump and keep only the item IDs already present in the package's snapshots. Use the same cache directory (`KUNI_DATA_CACHE`) and subset name when running `pnpm data:wikidata <day>`. The names snapshot and [change report](../docs/wikidata-dump-diff.md) use the date recorded inside the dump. If the dump lacks an item or does not confirm its code at best rank, the previous row is kept and listed in the report.
+
+公開ダンプから既存の項目 ID のデータを抽出し、ダンプの日付と変更された値を比較表に記録します。ダンプでコードを確認できない項目には、以前の値を引き継ぎます。
+
 Wikidata's structured data is CC0 (https://www.wikidata.org/wiki/Wikidata:Licensing).
 
 ## The Wikidata codes snapshot
 
-`wikidata-codes-<day>.json` (`scripts/fetch-wikidata-codes.ts`) holds the answers to the four queries written in it:
+`wikidata-codes-<day>.json` holds these fields for the pinned items:
 
 - for every ISO 3166-1 alpha-2 code (P297, deprecated statements left out): the International Olympic Committee country code (P984);
 - for every item with an ISO 3166-3 code (P773): its English and Japanese labels (used for the names), and, kept in the snapshot but not used to make records, when it began (P571) and ended (P576), every alpha-2 (P297), alpha-3 (P298) and numeric (P299) code it held with the rank, start and end of each statement, and the items that replaced it (P1366) or followed it (P156).
+
+To refresh the file, choose a date whose indexed multistream dump is complete on [Wikimedia's dump site](https://dumps.wikimedia.org/wikidatawiki/). The extractor reads the index as a stream and requests only compressed blocks containing the pinned items. It emits only the matching structured data. The writer records the dump date and every changed field in `docs/wikidata-codes-dump-diff.md`.
+
+```sh
+mkdir -p .cities-cache
+pnpm --silent data:codes --ids > .cities-cache/code-ids.json
+python3 scripts/extract-wikidata-code-items.py YYYY-MM-DD .cities-cache/code-ids.json > .cities-cache/code-items.json
+pnpm data:codes .cities-cache/code-items.json
+```
+
+IOC コードと廃止コードの更新には、Wikimedia の日付付きマルチストリームダンプを使います。索引で対象の項目を含む範囲を選び、変更された値とダンプの日付を比較表に記録します。
 
 `scripts/withdrawn.ts` turns them into the `/withdrawn` entry and the `ioc` field and stops with every problem listed when a record cannot be stood behind; `scripts/withdrawn-config.ts` holds ISO 3166-3's table (the withdrawn countries' codes, years and successors, which are not Wikidata's) and the few name fixes, each with its reason, and `docs/withdrawn.md` lists them.
 
@@ -88,8 +102,7 @@ Wikidata's structured data is CC0 (https://www.wikidata.org/wiki/Wikidata:Licens
 
 ## The Wikidata facts snapshot
 
-`wikidata-facts-<day>.json` (`scripts/fetch-wikidata-facts.ts`) holds the answers to the queries written in it,
-grouped by code, one line a code, each row's columns named in its `columns`:
+`wikidata-facts-<day>.json` holds these fields grouped by code, with each row's fields named in `columns`:
 
 - for every ISO 3166-1 code: the items holding it and whether each was dissolved; the capital (P36) with its labels
   and coordinates; the best-ranked population (P1082) and area (P2046) with their dates and parts; the coordinates
@@ -101,6 +114,10 @@ grouped by code, one line a code, each row's columns named in its `columns`:
 
 It also needs the land outlines of `@johnmorrisdotca/chizu` (an npm development dependency, pinned to 1.0.2, read
 from `node_modules` as CLDR is) to tell a land border from one at sea.
+
+To rebuild, list the pinned IDs with `pnpm --silent data:facts --ids` and pass that JSON list to the same multistream extractor with `--facts`. If the writer reports newly referenced capitals or neighbours, run `pnpm --silent data:facts --ids <file>` to include them in the next extract. The writer records its [dated changes](../docs/wikidata-facts-dump-diff.md), and `pnpm data` applies Kuni's existing fact-selection rules.
+
+統計・地理データの更新でも、ダンプから既存の項目 ID と関連する首都・隣国のデータを抽出し、ダンプの日付と変更された値を比較表に記録します。
 
 ## The cities snapshot
 

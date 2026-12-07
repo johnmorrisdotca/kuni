@@ -12,7 +12,7 @@
 // Resuming: a partial file (curl's own, from an earlier run) is fed first and the rest is asked for with a Range request.
 
 import { spawn } from "node:child_process";
-import { appendFileSync, createReadStream, createWriteStream, existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -48,6 +48,9 @@ const main = async (): Promise<void> => {
   console.log(`${ids.size} items held in data-sources`);
   if (args.includes("--only-ids")) return;
 
+  mkdirSync(CACHE_DIR, { recursive: true });
+  // A failed reread must not leave an older completion marker beside partial data.
+  if (existsSync(metaFile)) unlinkSync(metaFile);
   const prefix = Buffer.from("<http://www.wikidata.org/entity/Q");
   const out = createWriteStream(subsetFile);
   const bzip = spawn("bzip2", ["-dc"], { stdio: ["pipe", "pipe", "ignore"] });

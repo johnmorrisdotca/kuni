@@ -91,8 +91,8 @@ pnpm data             # rebuild src/data/ from data-sources/ and node_modules (n
 pnpm data:names     # rebuild src/names/ and src/data/names/ alone, from node_modules (no network; `pnpm data` runs it too)
 pnpm data:report      # the coverage, and docs/ja-gaps.md
 pnpm data:fetch       # download the CLDR and IANA inputs again (network)
-pnpm data:wikidata    # take a new Wikidata snapshot of the names (network)
-pnpm data:facts       # take a new Wikidata snapshot of the facts and the bodies' dates (network)
+pnpm data:wikidata <day>  # rebuild names from a completed local Wikimedia dump subset
+pnpm data:facts <file>   # rebuild facts and membership dates from a local Wikimedia dump extract
 pnpm data:cities      # take a new Wikidata snapshot of the cities, and Natural Earth's populated places (network; by hand, one query at a time, about half an hour)
 pnpm data:record-ids  # at a release: record every city id the release has, in data-sources/city-ids.json (commit it); the build then refuses a release that loses one without an alias in data-sources/city-id-aliases.json
 pnpm docs:make        # rewrite docs/strings-ja.md after changing a word of the demo

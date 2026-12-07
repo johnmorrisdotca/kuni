@@ -3,22 +3,22 @@
   "entries": {
     ".": {
       "minified": 71187,
-      "gzip": 22710
+      "gzip": 22904
     },
     "./codes": {
       "minified": 1356,
       "gzip": 631
     },
     "./subdivisions": {
-      "minified": 304035,
-      "gzip": 89550
+      "minified": 304071,
+      "gzip": 89552
     },
     "./subdivision-reforms": {
       "minified": 3219,
       "gzip": 1353
     },
     "./load": {
-      "minified": 336935,
+      "minified": 336971,
       "gzip": 98412
     },
     "./facts": {
@@ -43,7 +43,7 @@
     },
     "./withdrawn": {
       "minified": 6620,
-      "gzip": 2126
+      "gzip": 2125
     },
     "./capitals": {
       "minified": 2307,
@@ -75,63 +75,63 @@
     },
     "./names/fr": {
       "minified": 10445,
-      "gzip": 3744
+      "gzip": 3916
     },
     "./names/es": {
       "minified": 10194,
-      "gzip": 3648
+      "gzip": 3816
     },
     "./names/de": {
       "minified": 10198,
-      "gzip": 3688
+      "gzip": 3859
     },
     "./names/zh-Hans": {
       "minified": 13385,
-      "gzip": 4143
+      "gzip": 4305
     },
     "./names/zh-Hant": {
       "minified": 13289,
-      "gzip": 4122
+      "gzip": 4284
     },
     "./subdivision-names/es": {
       "minified": 110690,
-      "gzip": 43531
+      "gzip": 43712
     },
     "./subdivision-names/de": {
       "minified": 103236,
-      "gzip": 44262
+      "gzip": 44445
     },
     "./subdivision-names/zh-Hans": {
       "minified": 151089,
-      "gzip": 44209
+      "gzip": 44393
     },
     "./subdivision-names/zh-Hant": {
       "minified": 110849,
-      "gzip": 32421
+      "gzip": 32585
     },
     "./names/ko": {
       "minified": 14175,
-      "gzip": 4103
+      "gzip": 4270
     },
     "./names/pt": {
       "minified": 10427,
-      "gzip": 3684
+      "gzip": 3855
     },
     "./names/ar": {
       "minified": 21479,
-      "gzip": 4098
+      "gzip": 4270
     },
     "./names/ru": {
       "minified": 22195,
-      "gzip": 4282
+      "gzip": 4454
     },
     "./element": {
-      "minified": 864911,
-      "gzip": 298030
+      "minified": 864947,
+      "gzip": 298031
     },
     "./element/define": {
-      "minified": 864914,
-      "gzip": 298037
+      "minified": 864950,
+      "gzip": 298038
     },
     "./subdivisions/ad": {
       "minified": 1220,
@@ -306,8 +306,8 @@
       "gzip": 566
     },
     "./subdivisions/cz": {
-      "minified": 4804,
-      "gzip": 1990
+      "minified": 4834,
+      "gzip": 1994
     },
     "./subdivisions/de": {
       "minified": 1874,
@@ -402,8 +402,8 @@
       "gzip": 585
     },
     "./subdivisions/gn": {
-      "minified": 2514,
-      "gzip": 1095
+      "minified": 2518,
+      "gzip": 1093
     },
     "./subdivisions/gq": {
       "minified": 1140,
@@ -726,8 +726,8 @@
       "gzip": 667
     },
     "./subdivisions/ro": {
-      "minified": 2818,
-      "gzip": 1191
+      "minified": 2824,
+      "gzip": 1196
     },
     "./subdivisions/rs": {
       "minified": 2254,
@@ -902,8 +902,8 @@
       "gzip": 940
     },
     "./subdivisions/vn": {
-      "minified": 4062,
-      "gzip": 1525
+      "minified": 4058,
+      "gzip": 1521
     },
     "./subdivisions/vu": {
       "minified": 874,

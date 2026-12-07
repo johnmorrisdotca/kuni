@@ -6,14 +6,14 @@ Written by `pnpm data:report`; do not edit by hand.
 - Countries with subdivisions: 200
 - Subdivisions: 5050 (level 1: 3594, level 2: 1456, level 3: 0)
 - Japanese names, level 1: 3542 of 3594 (CLDR 3376, overrides 65, Wikidata 101)
-- Japanese names, all levels: 4766 of 5050 (CLDR 4544, overrides 71, Wikidata 151)
+- Japanese names, all levels: 4767 of 5050 (CLDR 4544, overrides 71, Wikidata 152)
 - Kinds of place known: 4745 of 5050
 - Country readings: 53; kanji names without one: none
 - Regular CLDR codes not reached through the containment tree: 0
 
 These have `name.ja` set to `null` because the pinned sources give no usable Japanese name and no override supplies one.
 
-## Czechia (CZ), 49
+## Czechia (CZ), 48
 
 - CZ-203 Kladno (level 2)
 - CZ-204 Kolín (level 2)
@@ -43,7 +43,6 @@ These have `name.ja` set to `null` because the pinned sources give no usable Jap
 - CZ-427 Ústí nad Labem (level 2)
 - CZ-511 Česká Lípa (level 2)
 - CZ-512 Jablonec nad Nisou (level 2)
-- CZ-513 Liberec (level 2)
 - CZ-514 Semily (level 2)
 - CZ-522 Jičín (level 2)
 - CZ-525 Trutnov (level 2)

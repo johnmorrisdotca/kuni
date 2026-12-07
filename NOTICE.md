@@ -10,7 +10,7 @@ address, the day it was read and its SHA-256.
 | Country names in English and Japanese, their short and variant forms, alpha-3 and numeric codes, currencies, UN M49 continents and subregions | Unicode CLDR 48.2 (`cldr-localenames-full` and `cldr-core` 48.2.0 on npm) | Unicode-3.0, below |
 | Country names in French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic and Russian, with their short and variant forms (`/names/<language>`) | Unicode CLDR 48.2 (`cldr-localenames-full` 48.2.0 on npm, `main/<language>/territories.json`); a few search aliases are written by hand in `scripts/names-config.ts` | Unicode-3.0, below |
 | Subdivision codes, the codes CLDR has retired for them (`subdivisionAlias`), English and Japanese names, the levels they are at and what they are inside | Unicode CLDR 48.2 (`common/subdivisions/en.xml`, `ja.xml`, `common/validity/subdivision.xml` at the tag `release-48-2`, and `cldr-core`'s `subdivisionContainment.json` and `aliases.json`) | Unicode-3.0, below |
-| Japanese names of the subdivisions CLDR has none for, the kana readings of Japan's prefectures, calling codes, and what kind of place each subdivision is | Wikidata, the snapshot `data-sources/wikidata-2026-10-09.json` | CC0, below |
+| Japanese names of the subdivisions CLDR has none for, the kana readings of Japan's prefectures, calling codes, and what kind of place each subdivision is | Wikidata, the truthy dump of 2026-11-11 (`data-sources/wikidata-2026-11-11.json`) | CC0, below |
 | Fifteen Japanese subdivision names missing from the pinned datasets | Japan's Ministry of Foreign Affairs and its embassies. The individual pages are linked in `scripts/data-config.ts` and [docs/disagreements.md](docs/disagreements.md). Read 2026-12-05. | Place names. [Ministry reuse terms](https://www.mofa.go.jp/about/legalmatters.html) (PDL 1.0). |
 | Which calling code a country has where Wikidata's item gives several (`CALLING_CODE_OVERRIDES` in `scripts/data-config.ts`: Türkiye, Saint Helena) | The ITU's "List of Recommendation ITU-T E.164 assigned country codes", Annex to ITU Operational Bulletin No. 1114 (15 December 2016), read; the list is not copied or shipped | ITU, below |
 | Each country's own name, capital and languages, and the calling code where Wikidata has none | countries-list 3.4.1 by Annexare Studio | MIT, below |
@@ -27,7 +27,7 @@ address, the day it was read and its SHA-256.
 | The trivia (`/trivia`): when each country began (P571); the languages official in each; its largest city | Wikidata, the snapshot `data-sources/wikidata-trivia-2026-11-17.json`; Unicode CLDR 48.2 (`cldr-core`: territoryInfo, the languages with the status official or de_facto_official); the cities of `/cities`, whose sources are listed above, and for fourteen cities the census figures typed in `scripts/largest-city.ts`, each with its source (the national censuses of Benin, Ghana, Sudan, Eswatini and Equatorial Guinea) | CC0, below; Unicode-3.0 |
 | Population comparison for Schaan and Vaduz in `/trivia` | Amt für Statistik Liechtenstein, [Statistisches Jahrbuch 2026, table T_2.1_02](https://www.statistikportal.li/statistikportal/publications/101-statistisches-jahrbuch/2026/01/1/101.2026.01.1_01_statistisches-jahrbuch-2026.pdf#page=76). Two figures transcribed in `scripts/largest-city.ts`. Read 2026-12-05. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Seats of government for Ealing and Taranaki in `/subdivision-facts` | Ealing Council and Taranaki Regional Council. The individual pages are linked in `scripts/subdivision-facts.ts` and [docs/subdivision-facts.md](docs/subdivision-facts.md). Read 2026-12-05. | Facts. The selected cities and their coordinates are from the Wikidata snapshot above (CC0). |
-| The International Olympic Committee's country codes; the names in English and Japanese of the countries ISO 3166-3 lists as withdrawn | Wikidata, the snapshot `data-sources/wikidata-codes-2026-10-10.json` | CC0, below |
+| The International Olympic Committee's country codes; the names in English and Japanese of the countries ISO 3166-3 lists as withdrawn | Wikidata, the indexed multistream dump of 2026-11-01 (`data-sources/wikidata-codes-2026-11-01.json`, from the Umeå University mirror with the index checked against Wikimedia's checksum) | CC0, below |
 | The withdrawn countries' four-letter codes, alpha-3 and numeric codes, the years each code was in force and the codes that replaced them | ISO 3166-3's published list (ISO's Online Browsing Platform), transcribed once in `scripts/withdrawn-config.ts` and pinned whole by `src/withdrawn.test.ts` | A list of facts |
 | The IOC code of the Netherlands, and a few of the withdrawn countries' names | Written for this package, in `scripts/withdrawn-config.ts`, each with its reason | MIT |
 | Time zones | IANA time zone database 2026e, `zone.tab` | Public domain |
@@ -100,8 +100,11 @@ CLDR's is kept; [docs/disagreements.md](docs/disagreements.md) lists them.
 
 Wikidata's structured data is released under the Creative Commons CC0 License
 (https://www.wikidata.org/wiki/Wikidata:Licensing, read on 2026-10-09): no permission is needed and no credit is
-required. It is credited here anyway. The two queries are written in the snapshot file itself. A Japanese label
-is used only when CLDR has no Japanese name, when every current item for the code agrees on it, and when it is
+required. The names snapshot was rebuilt from [Wikimedia's truthy bulk dump](https://dumps.wikimedia.org/wikidatawiki/entities/) of 2026-11-11 with the same code/item pairs. The [dated comparison](docs/wikidata-dump-diff.md) lists every changed value and the pairs carried forward from October when the dump gave no best-ranked matching code.
+
+名称のスナップショットは、2026-11-11 の Wikidata の公開ダンプから、同じコードと項目 ID の組み合わせで再生成しました。[比較表](docs/wikidata-dump-diff.md)には、変更された値と、ダンプでコードを確認できず10月の値を引き継いだ項目を記載しています。
+
+A Japanese label is used only when CLDR has no Japanese name, when every current item for the code agrees on it, and when it is
 written in Japanese with no bracketed explanation; a reading only when Wikidata gives exactly one for the same
 name. Kinds of place are read from the English labels of the classes an item is an instance of.
 
@@ -110,7 +113,7 @@ for every country and every subdivision, its capital with the capital's English 
 coordinates; its best-ranked population and area with the day each is for; its coordinates; and, for countries, the
 side of the road it drives on, the countries it shares a border with and the international bodies it is a member
 of. `scripts/facts.ts`, `scripts/subdivision-facts.ts` and `scripts/groupings.ts` say how each is chosen. Figures are
-kept as Wikidata gives them, rounded only for coordinates (two decimal places).
+kept as Wikidata gives them, rounded only for coordinates (two decimal places). The [dated facts comparison](docs/wikidata-facts-dump-diff.md) lists the changes from October. The [dated codes comparison](docs/wikidata-codes-dump-diff.md) lists the changes to the IOC and withdrawn-code snapshot.
 
 ## World Bank, for the populations
 

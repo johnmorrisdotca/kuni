@@ -1,178 +1,213 @@
-// Asks Wikidata (CC0) once for the country codes that CLDR does not carry, and keeps the answer in the
-// repository as data-sources/wikidata-codes-<day>.json, so that scripts/build-data.ts never touches the network:
-//
-//   - for every item holding an ISO 3166-1 alpha-2 code (P297): its International Olympic Committee country
-//     code (P984), the code of a National Olympic Committee ("JPN", "GER", "SUI");
-//   - for every item holding an ISO 3166-3 code (P773), the four letters that mark a country as withdrawn from
-//     ISO 3166-1: the item, its English and Japanese labels, when it began (P571) and ended (P576), every alpha-2
-//     (P297), alpha-3 (P298) and numeric (P299) code it held with the rank, start and end of each statement, and
-//     what replaced it (P1366) or followed it (P156), each with the alpha-2 code the successor holds now.
-//
-//   pnpm data:codes
-//
-// The answer is sorted and grouped by code, so a later run shows as a readable diff. A new file is a new day's
-// snapshot, and the older one is removed; build-data.ts reads the one sources.json names.
-
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+// Rebuilds the IOC and withdrawn-code snapshot from the wanted item rows
+// extracted from Wikimedia's public bulk dump by extract-wikidata-code-items.py.
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { readManifest, recordFile, sha256, SOURCES_DIR, USER_AGENT, writeManifest } from "./sources.ts";
+import { best, claims, entityId, labelOf, qualifierDays, quantity, textValue, timeDay, valued } from "./dump-claims.ts";
+import type { DumpEntity, Statement } from "./dump-claims.ts";
+import { readManifest, readSource, recordFile, ROOT, sha256, SOURCES_DIR, writeManifest } from "./sources.ts";
 
-const ENDPOINT = "https://query.wikidata.org/sparql";
-
-const QUERIES = {
-  ioc: `SELECT ?code ?item ?ioc WHERE {
-  ?item p:P297 ?statement .
-  ?statement ps:P297 ?code ; wikibase:rank ?rank .
-  FILTER(?rank != wikibase:DeprecatedRank)
-  ?item wdt:P984 ?ioc .
-}`,
-  items: `SELECT ?iso3 ?item ?en ?ja ?began ?ended WHERE {
-  ?item wdt:P773 ?iso3 .
-  OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = "en") }
-  OPTIONAL { ?item rdfs:label ?ja . FILTER(LANG(?ja) = "ja") }
-  OPTIONAL { ?item wdt:P571 ?began }
-  OPTIONAL { ?item wdt:P576 ?ended }
-}`,
-  codes: `SELECT ?iso3 ?item ?predicate ?value ?rank ?start ?end WHERE {
-  ?item wdt:P773 ?iso3 .
-  VALUES ?predicate { p:P297 p:P298 p:P299 }
-  ?item ?predicate ?statement .
-  ?statement ps:P297|ps:P298|ps:P299 ?value ; wikibase:rank ?rank .
-  OPTIONAL { ?statement pq:P580 ?start }
-  OPTIONAL { ?statement pq:P582 ?end . FILTER(DATATYPE(?end) = xsd:dateTime) }
-}`,
-  successors: `SELECT ?iso3 ?item ?successor ?alpha2 WHERE {
-  ?item wdt:P773 ?iso3 .
-  { ?item wdt:P1366 ?successor } UNION { ?item wdt:P156 ?successor }
-  OPTIONAL { ?successor wdt:P297 ?alpha2 }
-}`,
-};
-
-interface Binding {
-  [name: string]: { type: string; value: string } | undefined;
+type CodeStatement = [property: string, value: string, rank: string, start: string | null, end: string | null];
+type Successor = [id: string, alpha2: string | null];
+interface WithdrawnItem {
+  id: string;
+  en: string | null;
+  ja: string | null;
+  began: string[];
+  ended: string[];
+  codes: CodeStatement[];
+  successors: Successor[];
+}
+interface Codes {
+  ioc: Record<string, string[]>;
+  withdrawn: Record<string, WithdrawnItem[]>;
+}
+interface Names {
+  countries: Record<string, { id: string }[]>;
+}
+interface Dump {
+  source: string;
+  index: string;
+  mirror?: string;
+  read: string;
+  items: Record<string, DumpEntity | null>;
 }
 
-// Asks once, and again after a pause when the service is busy (it answers 429, 502, 503 and 504 now and then).
-const ask = async (query: string): Promise<Binding[]> => {
-  for (let attempt = 1; ; attempt += 1) {
-    const response = await fetch(`${ENDPOINT}?format=json&query=${encodeURIComponent(query)}`, {
-      headers: { accept: "application/sparql-results+json", "user-agent": USER_AGENT },
-    });
-    if (response.ok) return ((await response.json()) as { results: { bindings: Binding[] } }).results.bindings;
-    if (attempt === 4 || ![429, 502, 503, 504].includes(response.status)) {
-      throw new Error(`Wikidata answered ${response.status}: ${(await response.text()).slice(0, 400)}`);
-    }
-    await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
-  }
+const sorted = (values: string[]): string[] => [...new Set(values)].sort();
+const sortedRows = <T>(rows: T[]): T[] => sorted(rows.map((row) => JSON.stringify(row))).map((row) => JSON.parse(row) as T);
+const texts = (statements: Statement[]): string[] => sorted(statements.flatMap(({ mainsnak }) => textValue(mainsnak) ?? []));
+const dates = (statements: Statement[]): string[] => sorted(statements.flatMap(({ mainsnak }) => timeDay(mainsnak) ?? []));
+const codeValue = (statement: Statement): string | null => {
+  const text = textValue(statement.mainsnak);
+  const amount = quantity(statement.mainsnak);
+  return text ?? (amount === null ? null : String(amount.amount));
 };
 
-const qid = (uri: string): string => uri.slice(uri.lastIndexOf("/") + 1);
-const byText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
-const day = (value: string | undefined): string | null => (value === undefined ? null : value.slice(0, 10));
-const unique = <T>(list: T[]): T[] => [...new Map(list.map((one) => [JSON.stringify(one), one])).values()];
+export const codeIds = (names: Names, baseline: Codes): string[] => {
+  const held = Object.values(baseline.withdrawn).flat();
+  return sorted([
+    ...Object.values(names.countries).flat().map(({ id }) => id),
+    ...held.map(({ id }) => id),
+    ...held.flatMap(({ successors }) => successors.map(([id]) => id)),
+  ]);
+};
 
-// Every list sorted by what it holds, so that the same answer is the same file however the endpoint ordered its rows.
-const sorted = <T>(list: T[]): T[] => unique(list).sort((a, b) => byText(JSON.stringify(a), JSON.stringify(b)));
-
-const main = async (): Promise<void> => {
-  const read = new Date().toISOString().slice(0, 10);
-  const answers: Record<string, Binding[]> = {};
-  for (const [name, query] of Object.entries(QUERIES)) {
-    console.log(`Asking Wikidata for ${name} ...`);
-    answers[name] = await ask(query);
-    console.log(`${answers[name].length} rows.`);
-  }
-
-  const ioc: Record<string, string[]> = {};
-  for (const row of answers.ioc) {
-    const code = row.code?.value;
-    const value = row.ioc?.value;
-    if (code === undefined || value === undefined) continue;
-    ioc[code] = [...new Set([...(ioc[code] ?? []), value])].sort(byText);
-  }
-
-  const withdrawn: Record<string, unknown[]> = {};
-  const itemsOf = new Map<string, Record<string, unknown>>();
-  for (const row of answers.items) {
-    const iso3 = row.iso3?.value;
-    const item = row.item?.value;
-    if (iso3 === undefined || item === undefined) continue;
-    const id = qid(item);
-    const found = itemsOf.get(`${iso3}/${id}`) ?? { id, en: row.en?.value ?? null, ja: row.ja?.value ?? null, began: [], ended: [], codes: [], successors: [] };
-    itemsOf.set(`${iso3}/${id}`, found);
-    for (const [field, value] of [["began", day(row.began?.value)], ["ended", day(row.ended?.value)]] as const) {
-      if (value !== null) (found[field] as string[]).push(value);
+export const rebuildCodes = (names: Names, baseline: Codes, items: Dump["items"]): { codes: Codes; retained: string[] } => {
+  const retained: string[] = [];
+  const ioc: Codes["ioc"] = {};
+  for (const [code, rows] of Object.entries(names.countries)) {
+    const current = rows.filter(({ id }) => texts(valued(claims(items[id] ?? undefined, "P297"))).includes(code));
+    const values = sorted(current.flatMap(({ id }) => texts(best(claims(items[id] ?? undefined, "P984")))));
+    // Without an item for the pinned alpha-2 code, its previous IOC value is the only known one.
+    if (current.length === 0 && baseline.ioc[code] !== undefined) {
+      ioc[code] = baseline.ioc[code];
+      retained.push(`IOC ${code}`);
+    } else if (values.length > 0) {
+      ioc[code] = values;
     }
   }
-  for (const row of answers.codes) {
-    const found = itemsOf.get(`${row.iso3?.value}/${qid(row.item!.value)}`);
-    if (found === undefined) continue;
-    (found.codes as unknown[]).push([qid(row.predicate!.value), row.value!.value, row.rank!.value.replace(/^.*#(\w+)Rank$/, "$1").toLowerCase(), day(row.start?.value), day(row.end?.value)]);
-  }
-  for (const row of answers.successors) {
-    const found = itemsOf.get(`${row.iso3?.value}/${qid(row.item!.value)}`);
-    if (found === undefined) continue;
-    (found.successors as unknown[]).push([qid(row.successor!.value), row.alpha2?.value ?? null]);
-  }
-  for (const [path, found] of itemsOf) {
-    const iso3 = path.slice(0, path.indexOf("/"));
-    found.began = [...new Set(found.began as string[])].sort(byText);
-    found.ended = [...new Set(found.ended as string[])].sort(byText);
-    found.codes = sorted(found.codes as unknown[]);
-    found.successors = sorted(found.successors as unknown[]);
-    (withdrawn[iso3] ??= []).push(found);
-  }
-  const ordered = Object.fromEntries(
-    Object.keys(withdrawn)
-      .sort(byText)
-      .map((iso3) => [iso3, withdrawn[iso3].sort((a, b) => Number((a as { id: string }).id.slice(1)) - Number((b as { id: string }).id.slice(1)))]),
-  );
 
-  // One line per code: small diffs, and still readable.
-  const block = (record: Record<string, unknown>): string =>
-    Object.entries(record)
-      .sort(([a], [b]) => byText(a, b))
-      .map(([code, value]) => `    ${JSON.stringify(code)}: ${JSON.stringify(value)}`)
-      .join(",\n");
+  const withdrawn: Codes["withdrawn"] = {};
+  for (const [code, rows] of Object.entries(baseline.withdrawn)) {
+    withdrawn[code] = rows.map((previous) => {
+      const entity = items[previous.id] ?? undefined;
+      if (!texts(best(claims(entity, "P773"))).includes(code)) {
+        retained.push(`${code} ${previous.id}`);
+        return previous;
+      }
+      const codes: CodeStatement[] = [];
+      for (const property of ["P297", "P298", "P299"]) {
+        for (const statement of claims(entity, property)) {
+          const value = codeValue(statement);
+          if (statement.mainsnak?.snaktype !== "value" || value === null || statement.rank === undefined) continue;
+          for (const start of qualifierDays(statement, "P580")) {
+            for (const end of qualifierDays(statement, "P582")) codes.push([property, value, statement.rank, start, end]);
+          }
+        }
+      }
+      const successors: Successor[] = [];
+      for (const property of ["P1366", "P156"]) {
+        for (const { mainsnak } of best(claims(entity, property))) {
+          const id = entityId(mainsnak);
+          if (id === null) continue;
+          if (items[id] === undefined) {
+            const held = previous.successors.filter(([heldId]) => heldId === id);
+            if (held.length === 0) throw new Error(`Include successor ${id} in the bulk-dump subset for ${code}`);
+            successors.push(...held);
+            retained.push(`${code} ${previous.id} successor ${id}`);
+            continue;
+          }
+          const alpha2 = texts(best(claims(items[id] ?? undefined, "P297")));
+          for (const value of alpha2.length === 0 ? [null] : alpha2) successors.push([id, value]);
+        }
+      }
+      return {
+        id: previous.id,
+        en: labelOf(entity, "en"),
+        ja: labelOf(entity, "ja"),
+        began: dates(best(claims(entity, "P571"))),
+        ended: dates(best(claims(entity, "P576"))),
+        codes: sortedRows(codes),
+        successors: sortedRows(successors),
+      };
+    });
+  }
+  return { codes: { ioc, withdrawn }, retained };
+};
+
+const diff = (baseline: Codes, rebuilt: Codes, date: string): string[] => {
+  const changed: string[] = [];
+  const line = (key: string, left: unknown, right: unknown): void => {
+    const before = JSON.stringify(left ?? null);
+    const after = JSON.stringify(right ?? null);
+    if (before !== after) changed.push(`- ${date} ${key}: ${before} -> ${after}`);
+  };
+  for (const code of sorted([...Object.keys(baseline.ioc), ...Object.keys(rebuilt.ioc)])) {
+    line(`IOC ${code}`, baseline.ioc[code], rebuilt.ioc[code]);
+  }
+  for (const [code, rows] of Object.entries(baseline.withdrawn)) {
+    for (const [index, previous] of rows.entries()) {
+      const next = rebuilt.withdrawn[code]![index]!;
+      for (const field of ["en", "ja", "began", "ended", "codes", "successors"] as const) {
+        line(`${code} ${previous.id} ${field}`, previous[field], next[field]);
+      }
+    }
+  }
+  return changed;
+};
+
+const main = (): void => {
+  const manifest = readManifest();
+  const namesFile = manifest.files.find(({ path }) => /^wikidata-\d{4}-\d\d-\d\d\.json$/.test(path));
+  const codesFile = manifest.files.find(({ path }) => /^wikidata-codes-\d{4}-\d\d-\d\d\.json$/.test(path));
+  if (namesFile === undefined || codesFile === undefined) throw new Error("Both pinned Wikidata snapshots must be in sources.json");
+  const names = JSON.parse(readSource(manifest, namesFile.path).text) as Names;
+  const baseline = JSON.parse(readSource(manifest, codesFile.path).text) as Codes & { licence: string; columns: unknown };
+  const input = process.argv[2];
+  if (input === "--ids") {
+    console.log(JSON.stringify(codeIds(names, baseline)));
+    return;
+  }
+  if (input === undefined) throw new Error("Supply the subset JSON from scripts/extract-wikidata-code-items.py");
+  const dump = JSON.parse(readFileSync(input, "utf8")) as Dump;
+  const tag = dump.read.replaceAll("-", "");
+  const base = `https://dumps.wikimedia.org/wikidatawiki/${tag}/wikidatawiki-${tag}-pages-articles-multistream`;
+  const mirror = dump.source.replace("https://dumps.wikimedia.org/", "https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/");
+  if (!/^\d{4}-\d\d-\d\d$/.test(dump.read) || dump.source !== `${base}.xml.bz2` || dump.index !== `${base}-index.txt.bz2` ||
+      (dump.mirror !== undefined && dump.mirror !== mirror)) {
+    throw new Error("Expected a dated Wikimedia bulk dump and its matching index");
+  }
+  const missing = codeIds(names, baseline).filter((id) => !(id in dump.items));
+  if (missing.length > 0) throw new Error(`Incomplete bulk-dump subset. Missing: ${missing.join(", ")}`);
+  const { codes, retained } = rebuildCodes(names, baseline, dump.items);
+  const changed = diff(baseline, codes, dump.read);
+  const path = `wikidata-codes-${dump.read}.json`;
+  const block = (values: Record<string, unknown>): string =>
+    Object.keys(values).sort().map((key) => `    ${JSON.stringify(key)}: ${JSON.stringify(values[key])}`).join(",\n");
   const text = `{
-  "source": ${JSON.stringify(ENDPOINT)},
-  "licence": "CC0-1.0 (Wikidata's structured data, https://www.wikidata.org/wiki/Wikidata:Licensing)",
-  "read": ${JSON.stringify(read)},
-  "queries": ${JSON.stringify(QUERIES)},
-  "columns": {
-    "codes": ["property", "value", "rank", "start", "end"],
-    "successors": ["item", "alpha2 it holds now, or null"]
-  },
+  "source": ${JSON.stringify(dump.source)},
+  "licence": ${JSON.stringify(baseline.licence)},
+  "read": ${JSON.stringify(dump.read)},
+  "index": ${JSON.stringify(dump.index)},${dump.mirror === undefined ? "" : `\n  "mirror": ${JSON.stringify(dump.mirror)},`}
+  "columns": ${JSON.stringify(baseline.columns)},
   "ioc": {
-${block(ioc)}
+${block(codes.ioc)}
   },
   "withdrawn": {
-${block(ordered)}
+${block(codes.withdrawn)}
   }
 }
 `;
-  const path = `wikidata-codes-${read}.json`;
-  mkdirSync(SOURCES_DIR, { recursive: true });
-  let manifest = readManifest();
-  // One snapshot at a time: the older file goes, and sources.json names the new one.
-  for (const old of manifest.files.filter((file) => /^wikidata-codes-\d{4}-\d{2}-\d{2}\.json$/.test(file.path) && file.path !== path)) {
-    rmSync(join(SOURCES_DIR, old.path), { force: true });
-    manifest = { files: manifest.files.filter((file) => file.path !== old.path) };
+  // Keep the last meaningful comparison when the same dump is applied twice.
+  if (codesFile.path !== path || changed.length > 0) {
+    const report = [
+      "# Wikidata IOC and withdrawn-code changes",
+      "",
+      `Compared \`${codesFile.path}\` with Wikimedia's ${dump.read} [multistream dump](${dump.source}) (CC0). The original withdrawn item IDs are retained.`,
+      "",
+      `Wikidata の ${dump.read} のマルチストリームダンプ（CC0）との比較です。廃止コードの項目 ID は引き継いでいます。`,
+      "",
+      "## Changed values / 変更された値",
+      "",
+      ...(changed.length === 0 ? ["None. / なし。"] : changed),
+      "",
+      "## Values retained from the previous snapshot / 以前のスナップショットから引き継いだ値",
+      "",
+      ...(retained.length === 0 ? ["None. / なし。"] : sorted(retained).map((entry) => `- ${entry}`)),
+      "",
+    ];
+    writeFileSync(join(ROOT, "docs", "wikidata-codes-dump-diff.md"), report.join("\n"));
   }
   writeFileSync(join(SOURCES_DIR, path), text);
-  manifest = recordFile(manifest, {
+  writeManifest(recordFile({ files: manifest.files.filter((file) => file.path !== codesFile.path) }, {
     path,
-    url: ENDPOINT,
-    read,
+    url: dump.source,
+    read: dump.read,
     sha256: sha256(text),
-    note: "Wikidata SPARQL answers for IOC codes (P984) and the withdrawn ISO 3166-3 codes (P773) with their former codes and successors; the queries are in the file (CC0)",
-  });
-  writeManifest(manifest);
-  console.log(`Wrote data-sources/${path}: ${Object.keys(ioc).length} IOC codes, ${Object.keys(ordered).length} withdrawn codes.`);
+    note: `Wikidata IOC (P984) and ISO 3166-3 (P773) data, with ranks and qualifiers, read from the dated multistream dump using ${dump.index} (CC0)`,
+  }));
+  if (codesFile.path !== path) unlinkSync(join(SOURCES_DIR, codesFile.path));
+  console.log(`Wrote data-sources/${path}: ${changed.length} changed values and ${retained.length} retained entries.`);
 };
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exit(1);
-});
+if (import.meta.main) main();

@@ -2,8 +2,8 @@
 
 Written by `pnpm data` (scripts/build-data.ts); do not edit by hand.
 
-For 4313 subdivisions both Unicode CLDR 48.2.0 and Wikidata (snapshot `wikidata-2026-10-09.json`) have a Japanese
-name. For 226 of them the two are not the same name once case, width, kana and punctuation are folded away. The
+For 4313 subdivisions both Unicode CLDR 48.2.0 and Wikidata (snapshot `wikidata-2026-11-11.json`) have a Japanese
+name. For 228 of them the two are not the same name once case, width, kana and punctuation are folded away. The
 package keeps CLDR's name (after the bracket rule in [name-rules.md](name-rules.md)), except for the overridden names
 under Resolved. This list is for a reader of Japanese to judge which is right; most of the differences are a
 type word one source adds (州, 県, 地域圏) or a different spelling of a foreign name in katakana.
@@ -248,6 +248,12 @@ The names below were reviewed by a strong reader of Japanese, not a native one, 
 | DE-BY | Bavaria | バイエルン自由州 | バイエルン |
 | DE-NI | Lower Saxony | ニーダーザクセン州 | 下ザクセン州 |
 
+## Egypt (EG), 1
+
+| Code | English | CLDR (kept) | Wikidata |
+| --- | --- | --- | --- |
+| EG-DK | Dakahlia | ダカリーヤ県 | ダカフリーヤ県 |
+
 ## Spain (ES), 1
 
 | Code | English | CLDR (kept) | Wikidata |
@@ -270,10 +276,11 @@ The names below were reviewed by a strong reader of Japanese, not a native one, 
 | FR-PF | French Polynesia | 仏領ポリネシア | フランス領ポリネシア |
 | FR-TF | French Southern Territories | 仏領極南諸島 | フランス領南方・南極地域 |
 
-## United Kingdom (GB), 11
+## United Kingdom (GB), 12
 
 | Code | English | CLDR (kept) | Wikidata |
 | --- | --- | --- | --- |
+| GB-BDF | Bedford | ベッドフォード | ベッドフォード・バラ |
 | GB-BST | Bristol | ブリストル | シティ・オヴ・ブリストル |
 | GB-DND | Dundee | ダンディー | ダンディー市 |
 | GB-DUR | Durham | ダラム | カウンティ・ダラム |
