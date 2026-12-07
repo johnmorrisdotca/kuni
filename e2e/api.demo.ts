@@ -1,7 +1,7 @@
 // The preserved API anchors lead to native examples, return meanings and interface fields.
 import { expect, test } from "@playwright/test";
 
-import { noSidewaysScroll, serve } from "./demo.mjs";
+import { noSidewaysScroll, serve } from "./demo.ts";
 
 test("API anchors retain entry coverage and link to examples and fields", async ({ page }) => {
   await serve(page);

@@ -3,24 +3,24 @@
 // the page's rules: no sideways scroll at a phone's width, finger-sized controls, light and dark.
 import { Buffer } from "node:buffer";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, open, tap, type } from "./demo.mjs";
+import { at, noSidewaysScroll, open, tap, type } from "./demo.ts";
 
 const VIEWS = ["country/JP", "compare/JP/GB", "table", "groupings/eu", "quiz/capital/4242", "form/JP", "quality"];
 
 /** Open a view by its address and wait for it to be drawn. */
-async function view(page, address, lang = "en") {
+async function view(page: Page, address: string, lang = "en") {
   const errors = await open(page, `?lang=${lang}&help=off#/${address}`);
   await page.waitForSelector('main[data-view-ready="true"]');
   return errors;
 }
 
 /** Press a download button and read what the browser was handed. */
-async function download(page, box, kind) {
+async function download(page: Page, box: string, kind: string) {
   const [file] = await Promise.all([page.waitForEvent("download"), page.locator(at(box)).locator(`[data-kind="${kind}"]`).click()]);
   const stream = await file.createReadStream();
-  const chunks = [];
+  const chunks: Buffer[] = [];
   for await (const chunk of stream) chunks.push(chunk);
   return { name: file.suggestedFilename(), text: Buffer.concat(chunks).toString("utf8") };
 }
@@ -38,16 +38,16 @@ test("the tabs open each view at its own address, and the address opens the view
   expect(errors).toEqual([]);
 });
 
-for (const scheme of ["light", "dark"]) {
+for (const scheme of ["light", "dark"] as const) {
   test(`every view fits the page without a sideways scroll, in ${scheme}, and its controls are a finger tall`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     for (const address of VIEWS) {
       const errors = await view(page, address, scheme === "dark" ? "ja" : "en");
       await noSidewaysScroll(page);
       const small = await page.evaluate(() =>
-        [...document.querySelectorAll("main .view-body button, main .view-body input, main .view-body select, nav.views a")]
+        [...document.querySelectorAll<HTMLElement>("main .view-body button, main .view-body input, main .view-body select, nav.views a")]
           .filter((one) => one.offsetParent !== null)
-          .map((one) => ({ name: one.textContent.trim() || one.id, ...one.getBoundingClientRect().toJSON() }))
+          .map((one) => ({ name: one.textContent!.trim() || one.id, ...one.getBoundingClientRect().toJSON() }))
           .filter((one) => one.height < 43.5 || one.width < 43.5),
       );
       expect(small, address).toEqual([]);
@@ -142,7 +142,8 @@ test("groupings: a body's members now and on a day in the past, the candidates a
   await expect(page).toHaveURL(/#\/groupings\/middle-east$/);
   await expect(page.locator(at("grouping-note"))).toContainText("No definition is agreed");
   const file = await download(page, "grouping-downloads", "json");
-  expect(JSON.parse(file.text).map((one) => one.code)).toContain("EG");
+  const downloaded = JSON.parse(file.text) as { code: string }[];
+  expect(downloaded.map((one) => one.code)).toContain("EG");
   await page.goto("http://kuni.test/?lang=ja#/groupings/jp-kanto");
   await page.waitForSelector('main[data-view-ready="true"]');
   await expect(page.locator(at("grouping-members"))).toContainText("東京都");
@@ -152,7 +153,7 @@ test("groupings: a body's members now and on a day in the past, the candidates a
 
 test("groupings: a day lists the members whose joining day is unknown apart from the members, and none when all are known", async ({ page }) => {
   const errors = await view(page, "groupings/brics");
-  const day = async (value) => {
+  const day = async (value: string) => {
     await page.locator(at("grouping-day")).fill(value);
     await page.locator(at("grouping-day")).dispatchEvent("change");
   };
@@ -180,7 +181,7 @@ test("groupings: a day lists the members whose joining day is unknown apart from
 test("the quiz: a seed gives the same questions, a right answer adds to the streak and a wrong one ends it", async ({ page }) => {
   const errors = await view(page, "quiz/capital/4242");
   const question = page.locator(at("quiz-question"));
-  const first = await question.textContent();
+  const first = (await question.textContent())!;
   const answer = await question.getAttribute("data-answer");
   await page.locator(at("quiz-choices")).locator(`[data-code="${answer}"]`).click();
   await expect(page.locator(at("quiz-feedback"))).toHaveText("Right!");
