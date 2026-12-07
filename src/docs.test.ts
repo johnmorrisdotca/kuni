@@ -1,5 +1,4 @@
-// The documents and the demo, held to the source. Plain JavaScript, so that `pnpm docs:make` (scripts/docs.mjs)
-// can run this file with leave to write docs/strings-ja.md.
+// The documents and the demo, held to the source. `pnpm docs:make` runs this test to write docs/strings-ja.md.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
@@ -24,11 +23,11 @@ import * as subdivisionFacts from "./subdivision-facts.ts";
 import * as subdivisionReformsEntry from "./subdivision-reforms.ts";
 import * as subdivisions from "./subdivisions.ts";
 
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { name: string; version: string; exports: Record<string, unknown>; files: string[] };
 const readme = readFileSync("README.md", "utf8");
 
 // A README section's text, from its heading to the next heading of the same level.
-const section = (heading, level = "##") => {
+const section = (heading: string, level = "##") => {
   const from = readme.indexOf(`\n${level} ${heading}\n`);
   if (from < 0) throw new Error(`no "${level} ${heading}" in the README`);
   const next = readme.indexOf(`\n${level} `, from + 5);
@@ -47,8 +46,8 @@ describe("the README", () => {
 
   it("names in its API table every runtime export of every entry", () => {
     const table = section("API");
-    const rowOf = (entry) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
-    for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/codes`, codes], [`${pkg.name}/subdivisions`, subdivisions], [`${pkg.name}/subdivision-reforms`, subdivisionReformsEntry], [`${pkg.name}/reserved`, reservedEntry], [`${pkg.name}/trivia`, triviaEntry], [`${pkg.name}/load`, load], [`${pkg.name}/facts`, facts], [`${pkg.name}/subdivision-facts`, subdivisionFacts], [`${pkg.name}/groupings`, groupingsEntry], [`${pkg.name}/withdrawn`, withdrawnEntry], [`${pkg.name}/capitals`, capitalsEntry], [`${pkg.name}/cities`, citiesEntry], [`${pkg.name}/places`, placesEntry], [`${pkg.name}/cities/capitals`, capitalCitiesEntry], [`${pkg.name}/cities/1m`, cities1mEntry], [`${pkg.name}/cities/100k`, cities100kEntry]]) {
+    const rowOf = (entry: string) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
+    for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/codes`, codes], [`${pkg.name}/subdivisions`, subdivisions], [`${pkg.name}/subdivision-reforms`, subdivisionReformsEntry], [`${pkg.name}/reserved`, reservedEntry], [`${pkg.name}/trivia`, triviaEntry], [`${pkg.name}/load`, load], [`${pkg.name}/facts`, facts], [`${pkg.name}/subdivision-facts`, subdivisionFacts], [`${pkg.name}/groupings`, groupingsEntry], [`${pkg.name}/withdrawn`, withdrawnEntry], [`${pkg.name}/capitals`, capitalsEntry], [`${pkg.name}/cities`, citiesEntry], [`${pkg.name}/places`, placesEntry], [`${pkg.name}/cities/capitals`, capitalCitiesEntry], [`${pkg.name}/cities/1m`, cities1mEntry], [`${pkg.name}/cities/100k`, cities100kEntry]] as const) {
       const row = rowOf(entry);
       for (const name of Object.keys(module)) expect(row, `${name} is not in the API table's row for ${entry}`).toContain(`\`${name}\``);
     }
@@ -125,11 +124,11 @@ describe("the other documents", () => {
 describe("the demo's words", () => {
   it("are in both languages, the same keys in each", () => {
     expect(Object.keys(WORDS.ja).sort()).toEqual(Object.keys(WORDS.en).sort());
-    for (const key of Object.keys(WORDS.ja)) expect(WORDS.ja[key], key).not.toBe("");
+    for (const key of Object.keys(WORDS.ja) as (keyof typeof WORDS.ja)[]) expect(WORDS.ja[key], key).not.toBe("");
   });
 
   it("keep docs/strings-ja.md as the demo's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
+    const cell = (text: string) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
     const lines = [
       "# Kuni's demo words, in English and Japanese",
       "",
@@ -141,7 +140,7 @@ describe("the demo's words", () => {
       "| Name | English | Japanese |",
       "| --- | --- | --- |",
     ];
-    for (const key of Object.keys(WORDS.en)) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
+    for (const key of Object.keys(WORDS.en) as (keyof typeof WORDS.en)[]) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
     const made = `${lines.join("\n")}\n`;
     if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
     expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);

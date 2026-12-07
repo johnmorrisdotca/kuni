@@ -55,6 +55,6 @@ Every country and its states, provinces and prefectures, with ISO 3166 codes and
 
 - Zero runtime dependencies. The family's shared parts (`@johnmorrisdotca/kazoku-ui`) are dev dependencies used by the demo site only; Chizu is a dev dependency for the demo's country outlines.
 - `src/data` and the generated docs come from `pnpm data` and the committed inputs. Do not edit them by hand; a data change comes with its source and licence in `NOTICE.md`.
-- Shared files are copied unchanged and held to recorded hashes (`src/family.test.js`, `src/docs-site.test.js`, `src/standard.test.js`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
+- Shared files are copied unchanged and held to recorded hashes (`src/family.test.js`, `src/docs-site.test.js`, `src/standard.test.ts`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
 - The README stays under 64,000 characters (npm cuts it at 65,536); reference material goes to `docs/`.
 - First npm publication and trusted publisher setup are John's.

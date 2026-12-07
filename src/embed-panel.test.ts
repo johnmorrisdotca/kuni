@@ -11,6 +11,6 @@ describe("the embed panel", () => {
     expect(page).toMatch(/<kazoku-embed-panel\b[^>]*id="bld-embed"/);
     expect(page).not.toMatch(/id="bld-(code|formats|copy)"/);
     expect(readFileSync("demo/builder.js", "utf8")).toContain('import "./kazoku-embed-panel.js";');
-    expect(readFileSync("scripts/site.mjs", "utf8")).toContain("@johnmorrisdotca/kazoku-ui/embed-panel/define");
+    expect(readFileSync("scripts/site.ts", "utf8")).toContain("@johnmorrisdotca/kazoku-ui/embed-panel/define");
   });
 });

@@ -12,12 +12,24 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+type ExportTarget = string | { [condition: string]: ExportTarget };
+
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
+  name: string;
+  version: string;
+  main: string;
+  module: string;
+  types: string;
+  exports: Record<string, ExportTarget>;
+  files: string[];
+  dependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "kuni-package-"));
 
 // Run a command and hand back what it printed. On Windows, npm is a .cmd file, which only a shell runs.
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, { cwd, encoding: "utf8", shell });
   if (ran.status !== 0) {
@@ -28,13 +40,13 @@ function run(command, args, cwd, viaShell = false) {
   return ran.stdout;
 }
 
-function fail(message) {
+function fail(message: string) {
   console.error(`FAIL ${message}`);
   process.exit(1);
 }
 
 // 1. Pack, with npm.
-const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true));
+const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true)) as { filename: string; size: number; files: { path: string }[] }[];
 const tarball = join(scratch, packed[0].filename);
 const inTarball = new Set(packed[0].files.map((file) => file.path));
 console.log(`ok   npm pack: ${packed[0].filename}, ${packed[0].files.length} files, ${Math.round(packed[0].size / 1024)} KB packed`);
@@ -47,7 +59,7 @@ if (shipped.length > 0) fail(`the tarball holds pictures, docs or data sources: 
 console.log("ok   no picture, nothing from docs/ and nothing from data-sources/ is in the tarball");
 
 // 2. Everything package.json points at is in the tarball; a wildcard is checked through Japan's file.
-const targets = (entry) => (typeof entry === "string" ? [entry] : Object.values(entry).flatMap(targets));
+const targets = (entry: ExportTarget): string[] => (typeof entry === "string" ? [entry] : Object.values(entry).flatMap(targets));
 const pointed = [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports).flatMap(targets)].map((file) => file.replace("*", "jp"));
 for (const file of new Set(pointed)) if (!inTarball.has(file.replace(/^\.\//, ""))) fail(`package.json points at ${file}, which is not in the tarball`);
 console.log(`ok   every file package.json points at is in the tarball (${new Set(pointed).size})`);
@@ -71,8 +83,8 @@ run("npm", ["install", "--no-audit", "--no-fund", "--silent", tarball], project,
 console.log("ok   npm install of the tarball");
 
 // What the built package in this checkout answers: the installed one must answer the same.
-const local = await import(new URL("../dist/index.js", import.meta.url).href);
-const localSubdivisions = await import(new URL("../dist/subdivisions.js", import.meta.url).href);
+const local = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
+const localSubdivisions = await import(new URL("../dist/subdivisions.js", import.meta.url).href) as typeof import("../src/subdivisions.ts");
 const expected = {
   japan: local.country("JP")?.name.ja,
   germany: local.countryByName("ドイツ")?.alpha2,

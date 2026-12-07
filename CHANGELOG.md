@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Migrated the package’s build scripts and tests to TypeScript and added them to the type check. / パッケージ固有のビルドスクリプトとテストを TypeScript に移行し、型チェックの対象に追加しました。
+
 ## [1.20.0] - 2026-12-06
 
 ### Added

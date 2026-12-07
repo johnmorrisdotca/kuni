@@ -22,8 +22,8 @@ describe("the README keeps the family's standard", () => {
 describe("the standard's checks catch what they are for", () => {
   const pkg = { name: "@johnmorrisdotca/sample", version: "2.1.0", files: ["dist", "README.md"] };
   const raw = "https://raw.githubusercontent.com/johnmorrisdotca/sample/main/docs/images/";
-  const ok = (name) => ({ file: name, bytes: 1000 });
-  const faultsFor = (readme, pictures = []) => lintReadme({ readme, pkg, pictures, minSubjects: 0 });
+  const ok = (name: string) => ({ file: name, bytes: 1000 });
+  const faultsFor = (readme: string, pictures: ReturnType<typeof ok>[] = []) => lintReadme({ readme, pkg, pictures, minSubjects: 0 });
 
 
   it("uses the repository owner and published homepage for another GitHub account", () => {

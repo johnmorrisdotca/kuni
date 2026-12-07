@@ -84,6 +84,9 @@ later to build, because its data scripts are TypeScript that Node runs as it is.
 
 ### Commands
 
+Kuni’s site builder is `scripts/site.ts`. Node 24 runs the repository’s TypeScript scripts directly.
+Kuni のサイトは `scripts/site.ts` でビルドします。リポジトリの TypeScript スクリプトは Node 24 で直接実行できます。
+
 ```sh
 pnpm check            # lint, types, build, tests (sizes included) and the packed package
 pnpm test:demo        # build the demo and play it in a real browser

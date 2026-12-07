@@ -6,8 +6,8 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { API_CSS, apiPage } from "./api.mjs";
-import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.mjs";
+import { API_CSS, apiPage } from "./api.ts";
+import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.ts";
 import { FACT_GAPS } from "./facts-config.ts";
 import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
@@ -28,16 +28,24 @@ const uses = [
   `subdivisionTypeLabel("JP-13", "ja")  // "都"`,
   `await loadSubdivisions("CA")  // 13, loaded when asked`,
 ];
-const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** An option row: a label and the field, with the help line the Help switch shows in either language. */
-const row = (help, content) => `<div class="fam-row" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
-const field = (name, key, value) =>
+type Help = readonly [en: string, ja: string];
+const row = (help: Help, content: string) => `<div class="fam-row" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
+const field = (name: string, key: string, value: string) =>
   `<label class="fam-label" for="${name}" data-say="${key}"></label><input id="${name}" class="fam-field" data-testid="${name}" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="${escape(value)}" />`;
-const examples = (name, help) => `<div class="fam-seg" role="group" data-say-label="examples" id="${name}-examples" data-testid="${name}-examples" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}"></div>`;
+const examples = (name: string, help: Help) => `<div class="fam-seg" role="group" data-say-label="examples" id="${name}-examples" data-testid="${name}-examples" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}"></div>`;
 
 /** A lookup's panel: its title and import, what it does, the field, the examples, the answer and the call. */
-const panel = ({ name, entry, fields, help, exampleHelp, answer }) => `<section class="fam-panels lookup" id="${name}" aria-labelledby="${name}-title" data-testid="${name}-panel">
+const panel = ({ name, entry, fields, help, exampleHelp, answer }: {
+  name: string;
+  entry: string;
+  fields: string;
+  help: Help;
+  exampleHelp: Help;
+  answer?: string;
+}) => `<section class="fam-panels lookup" id="${name}" aria-labelledby="${name}-title" data-testid="${name}-panel">
         <div class="fam-panel">
           <h2 id="${name}-title"><span data-say="${name}_title"></span> <code>${entry}</code></h2>
           <p class="blurb" data-say="${name}_blurb"></p>
@@ -90,7 +98,7 @@ const VIEW_NAMES = ["lookup", "country", "compare", "table", "groupings", "quiz"
 const tabs = `<nav class="views" aria-label="Views" data-say-label="views" data-testid="views">
         ${VIEW_NAMES.map((name) => `<a href="#/${name}" data-view-link="${name}" data-say="tab_${name}"></a>`).join("\n        ")}
       </nav>`;
-const view = (name) => `<section class="view fam-panels" data-view="${name}" aria-labelledby="view-${name}-title" data-testid="view-${name}" hidden>
+const view = (name: string) => `<section class="view fam-panels" data-view="${name}" aria-labelledby="view-${name}-title" data-testid="view-${name}" hidden>
         <div class="fam-panel">
           <h2 id="view-${name}-title" data-say="title_${name}"></h2>
           <p class="blurb" data-say="blurb_${name}"></p>
@@ -99,7 +107,7 @@ const view = (name) => `<section class="view fam-panels" data-view="${name}" ari
       </section>`;
 
 // The page is demo/index.html; each <!-- family:key --> in it is replaced by the text below.
-const pageParts = {
+const pageParts: Record<string, string> = {
   thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
   head: familyHead({
     id,
@@ -119,12 +127,12 @@ const pageParts = {
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 // The family's page frame on each page (kazoku-ui's page-frame): one line saying what the page is, with a way home, and the
-// data's credit line above the footer; its words are scripts/page-frame.mjs.
+// data's credit line above the footer; its words are scripts/page-frame.ts.
 const FRAME_CREDITS_HTML = pageCreditsHtml(FRAME_CREDITS, { href: NOTICE });
 /** A page's <!--frame:header--> and <!--frame:credits--> filled with its frame. */
-const framed = (html, file) =>
+const framed = (html: string, file: keyof typeof FRAME_TEXTS) =>
   html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", FRAME_CREDITS_HTML);
-const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]), "index.html");
+const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: string) => pageParts[key]), "index.html");
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -161,8 +169,8 @@ cpSync("node_modules/@johnmorrisdotca/chizu/dist/data/countries", "site/chizu/co
 // The data-quality view's figures, read from the documents the data build writes: CLDR and Wikidata's disagreements,
 // the names corrected by hand and the open questions, the facts' gaps with their reasons, the subdivision facts'
 // coverage, the land borders not kept, and the bodies' cross-check.
-const doc = (name) => readFileSync(`docs/${name}`, "utf8");
-const tableRows = (text, after) => {
+const doc = (name: string) => readFileSync(`docs/${name}`, "utf8");
+const tableRows = (text: string, after: string) => {
   const start = text.indexOf(after);
   const lines = text.slice(start).split("\n");
   const first = lines.findIndex((line) => line.startsWith("|"));
@@ -208,9 +216,9 @@ await build({
   logLevel: "silent",
 });
 writeFileSync("site/family-embed-builder.js", `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`);
-const builderParts = {
+const builderParts: Record<string, string> = {
   head: familyHead({ id, title: pageTitle(FRAME_TEXTS["builder.html"].en), description: BUILDER_DESCRIPTION }),
   builderHeader: familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   unreviewed: familyUnreviewed({ id }), footer: familyFooter({ id }), script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderParts[key]), "builder.html"));
+writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: string) => builderParts[key]), "builder.html"));
