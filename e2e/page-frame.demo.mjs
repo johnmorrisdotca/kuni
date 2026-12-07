@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { expect, test } from "@playwright/test";
-import { FRAME_TEXTS, NOTICE } from "../scripts/page-frame.mjs";
+import { FRAME_TEXTS, NOTICE } from "../scripts/page-frame.ts";
 import { artwork } from "./artwork.mjs";
 import { serve } from "./demo.mjs";
 

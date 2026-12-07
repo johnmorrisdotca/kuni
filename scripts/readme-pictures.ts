@@ -9,7 +9,7 @@ const READY = 'main[data-ready="true"]';
 
 await takePictures({
   shots: [
-    ...["find","list","code","search"].map(subject=>({subject,views:["desk"],url:"/?lang=en&help=off",ready:READY,target:`[data-testid="${subject}-panel"]`})),
+    ...["find","list","code","search"].map(subject=>({subject,views:["desk" as const],url:"/?lang=en&help=off",ready:READY,target:`[data-testid="${subject}-panel"]`})),
     // From the top of the page, so the header, the language chooser, the cloth patches and the first panels show.
     // On a phone, in Japanese.
     {
@@ -38,12 +38,14 @@ await takePictures({
     label: "Kuni 国",
     async prepare(page) {
       await page.evaluate(async () => {
-        const { country } = await import("./dist/index.js");
-        const { facts } = await import("./dist/facts.js");
-        const { outline } = await import("./shared.js");
-        const tile = async (code, size, named) => {
+        const { country } = await import("./dist/index.js" as string) as typeof import("../src/index.ts");
+        const { facts } = await import("./dist/facts.js" as string) as typeof import("../src/facts.ts");
+        const { outline } = await import("./shared.js" as string) as typeof import("../demo/shared.js");
+        const tile = async (code: string, size: number, named: boolean) => {
           const one = country(code);
-          const svg = await outline(code, one.name.en, facts(code).capitalPoint ?? undefined);
+          if (one === null) throw new Error(`No country for thumbnail: ${code}`);
+          const svg = await outline(code, one.name.en, facts(code)?.capitalPoint ?? undefined);
+          if (svg === null) throw new Error(`No thumbnail drawing for ${code}`);
           svg.setAttribute("style", `width:${size}px;height:${size}px;display:block`);
           const figure = document.createElement("figure");
           figure.setAttribute("style", "margin:0;display:flex;flex-direction:column;align-items:center;gap:14px");
@@ -67,6 +69,7 @@ await takePictures({
         document.body.replaceChildren(stage, icon);
         // Japan's four main islands, without the far southern islands that would leave them small at 40 px.
         const svg = icon.querySelector("svg");
+        if (svg === null) throw new Error("No thumbnail icon drawing");
         const box = svg.getBBox();
         svg.setAttribute("viewBox", `${box.x + box.width * 0.28} ${box.y} ${box.width * 0.72} ${box.height * 0.75}`);
       });

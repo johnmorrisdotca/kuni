@@ -1,5 +1,5 @@
 // The words of the family's page frame on kuni's demo pages (kazoku-ui's page-frame), in one place: what each page is, in
-// English and Japanese, and the data's credit line with the link to NOTICE.md. scripts/site.mjs writes them into the
+// English and Japanese, and the data's credit line with the link to NOTICE.md. scripts/site.ts writes them into the
 // pages; the tests read the same table. The credit line names every source of the package's data, and carries word for
 // word the credits Statistics Canada's and the OECD's terms ask for, read from NOTICE.md so the two cannot disagree.
 
@@ -34,7 +34,7 @@ export const FRAME_TEXTS = {
 };
 
 /** NOTICE.md's quoted credits ("> " lines), each as one line, that begin with these words. */
-const quoted = (start) => {
+const quoted = (start: string) => {
   const notice = readFileSync(new URL("../NOTICE.md", import.meta.url), "utf8");
   const found = [...notice.matchAll(/((?:^[ \t]*> .*\n)+)/gm)]
     .map((match) =>
