@@ -137,7 +137,7 @@ writeFileSync("site/index.html", page);
 publishThumbnails(".", "site");
 // The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
 await build({
-  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/menu/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/kazoku-parts.js",
   bundle: true,
   format: "esm",

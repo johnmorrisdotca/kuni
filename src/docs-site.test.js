@@ -29,7 +29,7 @@ const pkg = JSON.parse(read("package.json"));
 const RECORDED = {
   version: "2026-11-29-tabs-parts",
   "scripts/docs-site.mjs": "fd66c9fcf7d1d9313ac695e3e26a8b28dc239f704431ab0d26d15e64407b34de",
-  "e2e/docs-site.demo.mjs": "915d74e4017cf117f8322b712ab2f1fa55058d654ff0fca0e476af85bce5fbf6",
+  "e2e/docs-site.demo.mjs": "b101ed523d43416beae7193f0e00fc99fed1e9be63e4b4cfb0b1cb81ae02aff6",
 };
 
 describe("the documentation site's shared files", () => {

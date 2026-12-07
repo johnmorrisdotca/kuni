@@ -1,4 +1,4 @@
-/* sha256 of every line after this one: cbbb1efab9ff5f56b07623c244c194f827e286cdc82def61abc0d13599a340b8 */
+/* sha256 of every line after this one: a177c9825558ce9bad9cd8bb356f7a13e7a16458b7c7eb7ae6938b467cfcda15 */
 /*
  * family.css: the one look of the johnmorrisdotca packages' demo sites
  * (korokoro, kyuubu, hitotsu, toranpu, tane, narabe, tenka, kumimoji).
@@ -55,11 +55,12 @@ main { max-width: 1132px; margin: 0 auto; padding: 20px 16px 40px; }
 main > * { min-width: 0; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+/* A button's words are a label, not text to select: a drag or a long press across a row of them selects nothing. */
+button, .fam-button, .fam-chip, [role="tab"] { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button:disabled { opacity: .32; cursor: default; }
 [hidden] { display: none !important; }
 
-/* 3. The header: the name with its kana beside it, the pitch, a line on the name, and the chooser with the two pills. */
+/* 3. The header: the name with its kana beside it, the pitch, a line on the name, the page links, and the Menu that holds the settings. */
 header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 18px; }
 h1 { margin: 0; font-size: 1.8rem; letter-spacing: -.01em; }
 h1 span { font-size: 1rem; color: var(--muted); margin-left: 6px; font-weight: 500; }
@@ -71,9 +72,15 @@ nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 /* 44px inside a 1px border: 46px under border-box. */
 nav a { text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 999px; padding: 0 14px; min-height: 46px; display: inline-flex; align-items: center; font-size: .9rem; font-weight: 600; }
 nav a:hover { border-color: var(--ink); }
+nav a[aria-current="page"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+nav kazoku-menu { display: inline-flex; align-items: center; }
+/* The Menu's rows: a small label, then the control. */
+.fam-menu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.fam-menu-label { min-width: 6.5rem; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fam-menu-links { gap: 8px; }
 
-/* 4. The language picker and the theme switch (kazoku-ui parts), in the page's colours. */
-kazoku-language-picker, kazoku-theme-switch { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); --kazoku-accent: var(--felt); }
+/* 4. The Menu, the language picker and the theme switch (kazoku-ui parts), in the page's colours. */
+kazoku-menu, kazoku-language-picker, kazoku-theme-switch { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); --kazoku-accent: var(--felt); }
 .unreviewed { margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
 
 /* 5. The footer: a note, the install line and the licence, and the family. */
@@ -144,6 +151,7 @@ textarea.fam-field { padding: 8px 10px; resize: vertical; }
 .fam-felt > * { position: relative; z-index: 3; }
 .fam-felt .fam-button { background: rgba(0,0,0,.28); color: var(--felt-ink); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
 .fam-felt .fam-button[aria-pressed="true"], .fam-felt .fam-button[data-primary="true"] { background: var(--felt-ink); color: var(--felt-deep); box-shadow: none; }
+.fam-felt nav a[aria-current="page"] { background: var(--felt-ink); color: var(--felt-deep); border-color: transparent; }
 .fam-hint { font-size: .85rem; opacity: .85; letter-spacing: .02em; text-align: center; min-height: 1.3em; }
 
 /* 12. Code and notation. */
