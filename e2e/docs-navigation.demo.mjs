@@ -6,6 +6,7 @@ for(const file of ["index.html","builder.html"]){
   await serve(page);await artwork(page);await page.goto(`http://kuni.test/${file}?lang=ja`);
   const docs=page.locator('[data-say="pageDocs"]');
   await expect(docs).toHaveText("ドキュメント");await expect(docs).toHaveAttribute("href","docs/ja/index.html");
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();await expect(docs).toHaveAttribute("href","docs/index.html");
   await page.locator('kazoku-language-picker [data-v="ja"]').click();await docs.click();
   await expect(page).toHaveURL("http://kuni.test/docs/ja/index.html");

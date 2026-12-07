@@ -50,6 +50,7 @@ test("the code section is the embed panel, with every item it had and the guide,
   await expect(panel(page).locator("[part=code]")).toContainText("<script setup>");
   await expect(page).toHaveURL(/show=vue/);
   // in Japanese: the tabs, the note, the builder's buttons, the guide and the credit
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(panel(page).getByRole("tab").first()).toHaveText("カスタム要素");
   await expect(panel(page).locator("[part=note]")).toHaveText("初期値と異なる選択だけがコードに含まれます。");
