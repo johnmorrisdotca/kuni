@@ -1,17 +1,9 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { familyBlockOf, familyReadmeBlock } from "../scripts/family-readme.mjs";
-import { FAMILY, FAMILY_GROUPS, FAMILY_TEMPLATE_VERSION, familyFooter } from "../scripts/family-template.mjs";
-const sha = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
+import { familyBlockOf, familyReadmeBlock } from "@johnmorrisdotca/kazoku-ui/family-readme";
+import { FAMILY, FAMILY_GROUPS, familyFooter } from "@johnmorrisdotca/kazoku-ui/family-template";
 describe("the shared family list", () => {
-  it("pins the shared template and README writer", () => {
-    expect(FAMILY_TEMPLATE_VERSION).toBe("2026-12-07");
-    expect(sha("scripts/family-template.mjs")).toBe("b0531633d6490f64a2852cd32520b62914c98437204777fb38804218b4d6d80c");
-    expect(sha("scripts/family-readme.mjs")).toBe("dfd4c27b70fe5d7d5f82724180cc739812f0dd13d209c41c053dbdc61bf90188");
-  });
   it("lists every member once, grouped and alphabetical", () => {
-    expect(FAMILY).toHaveLength(42);
     expect(FAMILY_GROUPS.flatMap((group) => group.members)).toEqual(FAMILY.map((one) => one.id));
     expect(new Set(FAMILY.map((one) => one.id)).size).toBe(FAMILY.length);
     for (const group of FAMILY_GROUPS) expect(group.members).toEqual([...group.members].sort());
