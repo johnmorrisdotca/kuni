@@ -9,7 +9,7 @@ import { build } from "esbuild";
 import { API_CSS, apiPage } from "./api.mjs";
 import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.mjs";
 import { FACT_GAPS } from "./facts-config.ts";
-import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "kuni";

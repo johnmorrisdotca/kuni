@@ -27,8 +27,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.64.0
@@ -537,14 +537,26 @@ packages:
     resolution: {integrity: sha512-tlfHQ9bL0Sim3SNuDRw7YNAjdnlrmWDzFZve9DIF9SNngHN3KQQj7r+zsSI0xAAzQ+dyOiZSbHHZ1jM15ZkoDA==}
     engines: {node: '>=22'}
 
-  '@johnmorrisdotca/kazoku-ui@1.1.0':
-    resolution: {integrity: sha512-ZIrvo2rz21+eGbAip0dgDsOqLYSPOS2YqHoEBOyWPTsTGqTJ+wvzU6UvjoPFiFUiqwhZ1/SkoRiZzo2USQPETQ==}
+  '@johnmorrisdotca/kazoku-ui@1.3.0':
+    resolution: {integrity: sha512-HUO6W4CUGsRyIvrGmZ8hRLgcMB/77/CfbbhzvgLGcsUGVrXQX0j4SSCXPJFpgf5qP3mNe5/dIwWcZpieezk2Vw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
+      esbuild: '>=0.25.0'
+      marked: '>=15.0.0'
+      pagefind: '>=1.0.0'
       three: '>=0.160.0'
+      typescript: '>=5.0.0'
     peerDependenciesMeta:
+      esbuild:
+        optional: true
+      marked:
+        optional: true
+      pagefind:
+        optional: true
       three:
+        optional: true
+      typescript:
         optional: true
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -2392,7 +2404,12 @@ snapshots:
 
   '@johnmorrisdotca/chizu@1.4.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.1.0': {}
+  '@johnmorrisdotca/kazoku-ui@1.3.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
+    optionalDependencies:
+      esbuild: 0.28.2
+      marked: 18.1.1
+      pagefind: 1.5.2
+      typescript: 5.9.3
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
