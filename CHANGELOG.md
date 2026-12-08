@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-09
+
 ### Added
 
 - デモ、カード、都市ガイドで、読みのある地名にふりがなを表示します。クイズでは解答後に表示します。 / Show furigana for place names with readings in the demo, cards and city guide. Quizzes reveal readings after an answer.
