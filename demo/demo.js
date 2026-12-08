@@ -7,7 +7,8 @@
 import { continentName, countries, country, countryByName } from "./dist/index.js";
 import { loadSubdivisions } from "./dist/load.js";
 import { subdivision, subdivisions, subdivisionTypeLabel } from "./dist/subdivisions.js";
-import { $, say, setLanguage } from "./shared.js";
+import { capitalReadings, regionReadings } from "./readings.js";
+import { $, bilingualName, countryReading, el, ruby, say, setLanguage } from "./shared.js";
 import { search, setUp as setUpSearch } from "./views/search.js";
 import { WORDS } from "./words.js";
 
@@ -17,19 +18,9 @@ setLanguage(language);
 const ja = () => language.lang === "ja";
 const quote = (text) => JSON.stringify(text);
 
-// A definition list: [[label, value], ...] written as text.
+// A definition list: [[label, value], ...] with visible name annotations.
 function facts(target, pairs) {
-  const list = document.createElement("dl");
-  list.className = "facts";
-  for (const [label, value] of pairs) {
-    const term = document.createElement("dt");
-    term.textContent = label;
-    const detail = document.createElement("dd");
-    detail.textContent = value;
-    if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(value)) detail.lang = "ja";
-    list.append(term, detail);
-  }
-  target.replaceChildren(list);
+  target.replaceChildren(el("dl", { class: "facts" }, pairs.flatMap(([label, value]) => [el("dt", {}, label), el("dd", {}, value)])));
 }
 
 function note(target, text) {
@@ -64,14 +55,15 @@ function find() {
   const pairs = [
     [say("find_codes"), `${found.flag} ${found.alpha2} · ${found.alpha3} · ${found.numeric}`],
     [say("find_name_en"), found.name.en],
-    [say("find_name_ja"), found.name.ja],
+    [say("find_name_ja"), ruby(found.name.ja, found.reading)],
   ];
   if (found.reading !== undefined) pairs.push([say("find_reading"), found.reading]);
   const short = found.shortName?.[language.lang];
-  if (short !== undefined) pairs.push([say("find_short"), short]);
+  if (short !== undefined) pairs.push([say("find_short"), ruby(short, countryReading(found, short))]);
   if (found.name.local !== undefined) pairs.push([say("find_local"), found.name.local]);
-  pairs.push([say("find_continent"), continentName(found.continent, language.lang)]);
-  if (found.capital !== undefined) pairs.push([say("find_capital"), ja() ? `${found.capital.ja}（${found.capital.en}）` : `${found.capital.en} (${found.capital.ja})`]);
+  const continent = continentName(found.continent, language.lang);
+  pairs.push([say("find_continent"), ruby(continent, regionReadings[continent])]);
+  if (found.capital !== undefined) pairs.push([say("find_capital"), bilingualName(found.capital, capitalReadings[found.alpha2])]);
   if (found.callingCode !== undefined) pairs.push([say("find_calling"), found.callingCode]);
   if (found.currency !== undefined) pairs.push([say("find_currency"), found.currency.join(", ")]);
   if (found.tld !== undefined) pairs.push([say("find_tld"), `.${found.tld}`]);
@@ -110,6 +102,11 @@ function fillCountries() {
 async function list() {
   const ask = (listed += 1);
   const code = $("list-country").value;
+  const selected = country(code);
+  const caption = $("list-country-name");
+  const selectedName = selected === null ? null : ruby(selected.name.ja, selected.reading);
+  caption.hidden = selectedName?.localName !== "ruby";
+  caption.replaceChildren(...(caption.hidden ? [] : [selectedName]));
   const loaded = await loadSubdivisions(code);
   // A later choice has been made while this one loaded: that one draws.
   if (ask !== listed) return;
@@ -117,18 +114,8 @@ async function list() {
   $("list-call").textContent = `await loadSubdivisions(${quote(code)})  // ${loaded === null ? "null" : `${loaded.length} subdivisions`}`;
   const body = $("list-rows");
   body.replaceChildren(
-    ...shown.map((one) => {
-      const row = document.createElement("tr");
-      const ja = one.name.ja;
-      for (const [text, missing] of [[one.code, false], [one.name.en, false], [ja ?? say("missing"), ja === null]]) {
-        const cell = document.createElement("td");
-        cell.textContent = text;
-        if (missing) cell.className = "missing";
-        row.append(cell);
-      }
-      row.lastChild.lang = "ja";
-      return row;
-    }),
+    ...shown.map((one) => el("tr", {}, el("td", {}, one.code), el("td", {}, one.name.en),
+      el("td", { class: one.name.ja === null ? "missing" : undefined, lang: one.name.ja === null ? undefined : "ja" }, one.name.ja === null ? say("missing") : ruby(one.name.ja, one.reading)))),
   );
   const gaps = shown.filter((one) => one.name.ja === null).length;
   const kind = kindOf(code);
@@ -153,9 +140,9 @@ function code() {
     const home = country(place.country);
     const pairs = [
       [say("code_code"), `${place.code} · ${place.shortCode}`],
-      [say("code_country"), `${home.flag} ${home.name[language.lang]}`],
+      [say("code_country"), [`${home.flag} `, ja() ? ruby(home.name.ja, home.reading) : home.name.en]],
       [say("code_name_en"), place.name.en],
-      [say("code_name_ja"), place.name.ja ?? say("missing")],
+      [say("code_name_ja"), place.name.ja === null ? say("missing") : ruby(place.name.ja, place.reading)],
     ];
     if (place.reading !== undefined) pairs.push([say("code_reading"), place.reading]);
     const kind = kindOf(place.code);
@@ -163,7 +150,7 @@ function code() {
     pairs.push([say("code_level"), String(place.level)]);
     if (place.parent !== undefined) {
       const parent = subdivision(place.parent);
-      pairs.push([say("code_parent"), `${parent.code} ${ja() && parent.name.ja !== null ? parent.name.ja : parent.name.en}`]);
+      pairs.push([say("code_parent"), [`${parent.code} `, ja() && parent.name.ja !== null ? ruby(parent.name.ja, parent.reading) : parent.name.en]]);
     }
     facts(out, pairs);
     return;
@@ -176,9 +163,9 @@ function code() {
   }
   facts(out, [
     [say("code_code"), `${nation.alpha2} · ${nation.alpha3} · ${nation.numeric}`],
-    [say("code_country"), `${nation.flag} ${nation.name[language.lang]}`],
+    [say("code_country"), [`${nation.flag} `, ja() ? ruby(nation.name.ja, nation.reading) : nation.name.en]],
     [say("code_name_en"), nation.name.en],
-    [say("code_name_ja"), nation.name.ja],
+    [say("code_name_ja"), ruby(nation.name.ja, nation.reading)],
   ]);
 }
 

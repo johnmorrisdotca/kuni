@@ -20,7 +20,8 @@ test("find a country: a name in either language, in kana, an alias or a code fin
   await expect(answer(page, "find")).toContainText("United States");
   await expect(answer(page, "find")).toContainText("+1");
   await type(page, "find-input", "japan");
-  await expect(answer(page, "find")).toContainText("にほん");
+  await expect(answer(page, "find").locator("rt").filter({ hasText: /^にほん$/ })).toHaveCount(1);
+  await expect(answer(page, "find").locator("rt").filter({ hasText: /^とうきょう$/ })).toHaveCount(1);
   await expect(answer(page, "find")).toContainText("47 (prefecture)");
   await type(page, "find-input", "Atlantis");
   await expect(answer(page, "find")).toContainText("No country goes by that name");
@@ -46,6 +47,10 @@ test("subdivisions of a country: Japan's 47 load first, another country loads wh
   await expect(rows).toHaveCount(47);
   await expect(rows.nth(12)).toContainText("JP-13");
   await expect(rows.nth(12)).toContainText("東京都");
+  await expect(rows.nth(12).locator("rt")).toHaveText("とうきょうと");
+  await expect(page.locator("#list-country-name rt")).toHaveText("にほん");
+  await expect(page.locator(at("list-country")).locator("option:checked")).toHaveText(/Japan/);
+  await expect(page.locator(at("list-country")).locator("rt")).toHaveCount(0);
   await expect(page.locator(at("list-summary"))).toContainText("47 subdivisions; the main kind is prefecture.");
   await expect(page.locator(at("list-summary"))).toContainText("Every one has a Japanese name");
   await expect(call(page, "list")).toContainText('loadSubdivisions("JP")');

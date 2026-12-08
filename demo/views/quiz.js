@@ -3,12 +3,13 @@
 // largest cities, neighbours, continents, the side of the road, and which of two countries has more people or more
 // land. Each round comes from a seed, so the link to it (#/quiz/<kind>/<seed>) gives anybody the same questions in
 // the same order; the streak counts right answers in a row. Map quizzes are Chizu's.
-import { CONTINENTS, continentName, countries, country } from "../dist/index.js";
+import { CONTINENTS, continentName, countries, country, countryName } from "../dist/index.js";
 import { facts } from "../dist/facts.js";
 import { loadSubdivisionFacts } from "../dist/subdivision-facts.js";
 import { allSubdivisions, subdivision, subdivisionsByName } from "../dist/subdivisions.js";
 import { trivia } from "../dist/trivia.js";
-import { $, copyButton, downloads, el, flagged, helpRow, lang, say } from "../shared.js";
+import { capitalReadings, regionReadings, seatReadings } from "../readings.js";
+import { $, copyButton, downloads, el, flagged, helpRow, lang, ruby, say } from "../shared.js";
 
 // The first three keep their places: a kind's number is part of what a seed makes of a question.
 const KINDS = ["capital", "subdivision", "calling", "country", "state-capital", "domain", "currency", "language", "largest-city", "borders", "continent", "driving", "population", "area"];
@@ -43,11 +44,15 @@ async function prepare(kind) {
     const { cities1m } = await import("../dist/cities/1m.js");
     for (const one of cities1m()) {
       loaded.cities.set(one.country, [...(loaded.cities.get(one.country) ?? []), one.id]);
-      loaded.cityNames.set(one.id, { en: one.name.en, ja: one.name.ja ?? one.name.en });
+      loaded.cityNames.set(one.id, { en: one.name.en, ja: one.name.ja ?? one.name.en, reading: one.name.jaReading });
     }
     for (const one of countries()) {
       const largest = trivia(one.alpha2)?.largestCity;
-      if (largest !== null && largest !== undefined) loaded.cityNames.set(largest.id, { en: largest.name.en, ja: largest.name.ja ?? largest.name.en });
+      if (largest !== null && largest !== undefined) {
+        const city = loaded.cityNames.get(largest.id);
+        const reading = (largest.name.ja === city?.ja ? city.reading : undefined) ?? (largest.name.ja === one.capital?.ja && largest.name.en === one.capital.en ? capitalReadings[one.alpha2] : undefined);
+        loaded.cityNames.set(largest.id, { en: largest.name.en, ja: largest.name.ja ?? largest.name.en, reading });
+      }
     }
   }
 }
@@ -170,17 +175,19 @@ function question(kind, seed, at) {
   return { ...asked, choices: order };
 }
 
-const prompt = (one) => {
+const prompt = (one, reveal = false) => {
   const home = country(one.code);
-  const name = home.name[lang()];
+  const display = (name, reading) => reveal && reading != null ? ruby(name, reading) : name;
+  const words = (key, values) => reveal ? say(key).split(/\{(\w+)\}/).map((part, index) => index % 2 === 0 ? part : values[part]) : say(key, values);
+  const name = display(home.name[lang()], home.reading);
   if (state.kind === "calling") return say("quiz_calling_q", { code: home.callingCode });
-  if (state.kind === "subdivision") return say("quiz_subdivision_q", { name: lang() === "ja" ? one.place.name.ja : one.place.name.en });
-  if (state.kind === "country") return say("quiz_country_q", { name: home.capital[lang()] });
-  if (state.kind === "state-capital") return say("quiz_state_capital_q", { name: (lang() === "ja" ? one.place.name.ja : null) ?? one.place.name.en, country: name });
+  if (state.kind === "subdivision") return words("quiz_subdivision_q", { name: display(one.place.name[lang()], one.place.reading) });
+  if (state.kind === "country") return words("quiz_country_q", { name: display(home.capital[lang()], capitalReadings[one.code]) });
+  if (state.kind === "state-capital") return words("quiz_state_capital_q", { name: display(one.place.name[lang()] ?? one.place.name.en, one.place.reading), country: name });
   if (state.kind === "domain") return say("quiz_domain_q", { code: `.${home.tld}` });
   if (state.kind === "population" || state.kind === "area") return say(`quiz_${state.kind}_q`);
 
-  return say(`quiz_${state.kind.replace("-", "_")}_q`, { name });
+  return words(`quiz_${state.kind.replace("-", "_")}_q`, { name });
 };
 
 // What a choice says, as words: a country's name for the kinds that choose between countries.
@@ -196,6 +203,18 @@ const label = (code) => {
 
   return country(code).name[lang()];
 };
+
+function choiceReading(code) {
+  if (state.kind === "capital") return capitalReadings[code];
+  if (state.kind === "state-capital") {
+    const capital = loaded.stateCapitals.get(code);
+    return capital.reading ?? seatReadings[`${code}:${capital.ja}`];
+  }
+  if (state.kind === "largest-city") return loaded.cityNames.get(code)?.reading;
+  if (state.kind === "continent") return regionReadings[continentName(code, "ja")];
+
+  return undefined;
+}
 // The figures behind a which-of-two question, shown once it is answered.
 const figures = (one) => {
   if (state.kind !== "population" && state.kind !== "area") return "";
@@ -238,9 +257,11 @@ function draw() {
   const one = question(state.kind, state.seed, state.at);
   const link = `${location.origin}${location.pathname}${location.search}#/quiz/${state.kind}/${state.seed}`;
   const right = state.answered.filter((entry) => entry.right).length;
+  const reveal = state.chosen !== null && lang() === "ja";
+  const pickCountry = COUNTRY_CHOICES.includes(state.kind);
   $("quiz-card").replaceChildren(
     el("p", { class: "fam-muted", "data-testid": "quiz-number" }, say("quiz_number", { number: state.at + 1, seed: state.seed })),
-    el("p", { class: "quiz-question", "data-testid": "quiz-question", "data-answer": one.answer }, prompt(one)),
+    el("p", { class: "quiz-question", "data-testid": "quiz-question", "data-answer": one.answer }, prompt(one, reveal)),
     el(
       "div",
       { class: "quiz-choices", role: "group", "aria-label": say("quiz_choices"), "data-testid": "quiz-choices" },
@@ -252,10 +273,11 @@ function draw() {
             class: "fam-button choice",
             "data-code": code,
             "data-state": state.chosen === null ? undefined : code === one.answer ? "right" : code === state.chosen ? "wrong" : undefined,
+            "aria-label": reveal ? pickCountry ? countryName(code, lang(), { short: true }) : label(code) : undefined,
             disabled: state.chosen !== null,
             onclick: () => answer(code),
           },
-          COUNTRY_CHOICES.includes(state.kind) ? flagged(code, { short: true }) : el("span", {}, label(code)),
+          pickCountry ? flagged(code, { furigana: reveal }) : ruby(label(code), reveal ? choiceReading(code) : undefined),
         ),
       ),
     ),

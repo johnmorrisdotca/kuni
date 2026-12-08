@@ -1,8 +1,9 @@
 // What every view of the demo shares: the page's language and words, building elements as text (never as HTML),
 // numbers in the page's language, a flag with its name always beside it, furigana, downloads, the copy button and
 // a country's outline from Chizu.
-import { countryName, flag } from "./dist/index.js";
+import { country, countryName, flag } from "./dist/index.js";
 import { toMarkdown, toSql } from "./downloads.js";
+import { ruby as rubyHtml, shortCountryReadings } from "./readings.js";
 import { WORDS } from "./words.js";
 
 export const $ = (id) => document.getElementById(id);
@@ -47,22 +48,46 @@ export function el(tag, attributes = {}, ...children) {
 /** A number in the page's language: 123,802,000. */
 export const number = (value, digits = 0) => (value === null || value === undefined ? "–" : value.toLocaleString(language.lang === "ja" ? "ja-JP" : "en-US", { maximumFractionDigits: digits }));
 
+/** A reading for the displayed country spelling. */
+export function countryReading(one, name) {
+  if (one === null) return undefined;
+  if (name === one.name.ja) return one.reading;
+
+  return name === one.shortName?.ja ? shortCountryReadings[one.alpha2] : undefined;
+}
+
 /**
  * A country's flag and name, together: the flag is an emoji, which Windows draws as two letters, so the name is
  * always beside it. This is the one place a flag is drawn, so a flags package (Hata) can take its place later.
  */
-export function flagged(code, { short = true, tag = "span", link = false } = {}) {
+export function flagged(code, { short = true, tag = "span", link = false, furigana = false } = {}) {
   const name = countryName(code, language.lang, { short }) ?? code;
-  const inner = [el("span", { class: "flag", "aria-hidden": "true" }, flag(code) ?? ""), el("span", { class: "flag-name" }, name)];
+  const reading = furigana ? countryReading(country(code), name) : undefined;
+  const inner = [el("span", { class: "flag", "aria-hidden": "true" }, flag(code) ?? ""), el("span", { class: "flag-name" }, reading === undefined ? name : ruby(name, reading))];
 
-  return link ? el("a", { class: "flagged", href: `#/country/${code}` }, inner) : el(tag, { class: "flagged" }, inner);
+  return link ? el("a", { class: "flagged", href: `#/country/${code}`, "aria-label": reading === undefined ? undefined : name }, inner) : el(tag, { class: "flagged" }, inner);
 }
 
 /** A name with its reading over it, as furigana, where there is a reading; the name alone otherwise. */
 export function ruby(name, reading) {
-  if (reading === undefined || reading === null || !/[一-鿿]/.test(name)) return el("span", { lang: JAPANESE.test(name) ? "ja" : undefined }, name);
+  if (reading == null) return el("span", {}, name);
+  const template = el("template");
+  template.innerHTML = rubyHtml(name, reading);
+  const node = template.content.firstElementChild;
+  if (node === null) return el("span", {}, name);
+  node.lang = "ja";
+  const annotation = node.querySelector("rt");
+  annotation.before(el("rp", {}, "("));
+  annotation.after(el("rp", {}, ")"));
 
-  return el("ruby", { lang: "ja" }, name, el("rp", {}, "("), el("rt", {}, reading), el("rp", {}, ")"));
+  return node;
+}
+
+/** English and Japanese name pair, with the Japanese spelling carrying its own reading. */
+export function bilingualName(name, reading) {
+  const japanese = ruby(name.ja, reading);
+
+  return ja() ? [japanese, `（${name.en}）`] : [`${name.en} (`, japanese, ")"];
 }
 
 // ----- Downloads -----------------------------------------------------------------------------------------------

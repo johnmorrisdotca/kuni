@@ -29,7 +29,8 @@ test("subdivision cards use their own dated facts and map while marking country 
   await page.goto("http://kuni.test/embed/?code=JP-13&fields=name+codes+flag+map+capital+population+currency&lang=ja&theme=dark");
   const card = page.locator("kuni-card");
   await cardDrawn(card);
-  await expect(card.locator('[data-field="name"]')).toHaveText("東京都");
+  await expect(card.locator('[data-field="name"]')).toHaveAccessibleName("東京都");
+  await expect(card.locator('[data-field="name"] rt')).toHaveText("とうきょうと");
   await expect(card.locator('[data-field="codes"] dd')).toHaveText("JP-13");
   await expect(card.locator('[data-field="population"] dd')).toContainText("2022");
   await expect(card.locator('[data-field="currency"] dt')).toHaveText("通貨（国）");

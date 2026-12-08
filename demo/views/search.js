@@ -19,7 +19,7 @@ export function search() {
   $("search-answer").replaceChildren(
     found.length === 0
       ? el("p", { class: "note fam-muted" }, say("search_none"))
-      : el("div", {}, el("p", { class: "fam-muted" }, say("search_count", { count: found.length })), el("ul", { class: "search-list", "data-testid": "search-list" }, found.map((one) => el("li", {}, flagged(one.alpha2, { link: true }), ` ${one.alpha2}`)))),
+      : el("div", {}, el("p", { class: "fam-muted" }, say("search_count", { count: found.length })), el("ul", { class: "search-list", "data-testid": "search-list" }, found.map((one) => el("li", {}, flagged(one.alpha2, { link: true, furigana: true }), ` ${one.alpha2}`)))),
   );
   for (const button of $("search-by").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.by === by));
   $("search-examples").replaceChildren(

@@ -4,7 +4,7 @@
 import { countries, country, countryByName } from "../dist/index.js";
 import { loadSubdivisions } from "../dist/load.js";
 import { subdivisionTypeLabel } from "../dist/subdivisions.js";
-import { $, copyButton, downloads, el, helpRow, say } from "../shared.js";
+import { $, copyButton, downloads, el, helpRow, ruby, say } from "../shared.js";
 
 const state = { country: "JP", region: "JP-13", lang: "en", list: [] };
 let asking = 0;
@@ -68,7 +68,14 @@ async function fillRegions() {
 
 function show() {
   const named = state.list.find((one) => one.code === state.region);
-  $("form-output").textContent = JSON.stringify({ country: state.country, region: state.region || null, countryName: country(state.country).name[state.lang], regionName: named === undefined ? null : (named.name[state.lang] ?? named.name.en) }, null, 2);
+  const home = country(state.country);
+  for (const [id, place] of [["form-country-name", home], ["form-region-name", named]]) {
+    const caption = $(id);
+    const name = place?.name.ja == null ? null : ruby(place.name.ja, place.reading);
+    caption.hidden = name?.localName !== "ruby";
+    caption.replaceChildren(...(caption.hidden ? [] : [name]));
+  }
+  $("form-output").textContent = JSON.stringify({ country: state.country, region: state.region || null, countryName: home.name[state.lang], regionName: named === undefined ? null : (named.name[state.lang] ?? named.name.en) }, null, 2);
   $("form-snippet").textContent = snippet(state.lang);
 }
 
@@ -111,8 +118,8 @@ export function render(asked) {
     el(
       "div",
       { class: "widget fam-felt", "data-testid": "form-widget", lang: state.lang },
-      el("div", { class: "widget-field" }, el("label", { for: "form-country" }, WIDGET[state.lang].country), pickCountry),
-      el("div", { class: "widget-field" }, el("label", { for: "form-region", id: "form-region-label" }, WIDGET[state.lang].region), pickRegion),
+      el("div", { class: "widget-field" }, el("label", { for: "form-country" }, WIDGET[state.lang].country), pickCountry, el("span", { id: "form-country-name", hidden: true })),
+      el("div", { class: "widget-field" }, el("label", { for: "form-region", id: "form-region-label" }, WIDGET[state.lang].region), pickRegion, el("span", { id: "form-region-name", hidden: true })),
     ),
     el("h3", { class: "sub" }, say("form_submits")),
     el("pre", { id: "form-output", "data-testid": "form-output", "aria-live": "polite" }),
