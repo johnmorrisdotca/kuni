@@ -121,6 +121,7 @@ a.fam-chip { text-decoration: none; color: inherit; font-weight: 600; }
 .quiz-choices .choice:disabled { opacity: 1; }
 .quiz-choices .choice[data-state="right"] { background: var(--good); color: #fff; box-shadow: none; }
 .quiz-choices .choice[data-state="wrong"] { background: var(--bad); color: #fff; box-shadow: none; }
+.quiz-choices .choice[data-state] rt { color: inherit; }
 .quiz-feedback { min-height: 1.5em; margin: 0; font-weight: 600; }
 .quiz-link { font-size: .78rem; overflow-wrap: anywhere; color: var(--muted); flex: 1 1 14rem; min-width: 0; }
 

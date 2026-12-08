@@ -5,7 +5,8 @@ import { continentName, countries, country, subregionName } from "../dist/index.
 import { facts } from "../dist/facts.js";
 import { groupingsOf } from "../dist/groupings.js";
 import { subdivisions, subdivisionTypeLabel } from "../dist/subdivisions.js";
-import { $, countryRow, countrySelect, downloads, el, flagged, helpRow, lang, number, outline, ROW_COLUMNS, ruby, say } from "../shared.js";
+import { capitalReadings, regionReadings } from "../readings.js";
+import { $, bilingualName, countryRow, countrySelect, downloads, el, flagged, helpRow, lang, number, outline, ROW_COLUMNS, ruby, say } from "../shared.js";
 
 let code = "JP";
 let clock = null;
@@ -52,22 +53,24 @@ export async function render(asked) {
   const memberships = groupingsOf(code, { kind: "membership" });
   const informal = groupingsOf(code, { kind: "informal" });
   const zones = one.zones ?? [];
+  const continent = continentName(one.continent, lang());
+  const subregion = one.subregion === undefined ? null : subregionName(one.subregion, lang());
 
   const title = el(
     "div",
     { class: "country-title", "data-testid": "country-title" },
     el("span", { class: "big-flag", "aria-hidden": "true" }, one.flag),
-    el("div", {}, el("h3", {}, lang() === "ja" ? ruby(one.name.ja, one.reading) : one.name.en), el("p", { class: "fam-muted" }, lang() === "ja" ? one.name.en : ruby(one.name.ja, one.reading), one.name.local === undefined || one.name.local === one.name.ja || one.name.local === one.name.en ? "" : ` · ${one.name.local}`, ` · ${one.alpha2} · ${one.alpha3} · ${one.numeric}`)),
+    el("div", {}, el("h3", { "aria-label": lang() === "ja" && one.reading ? one.name.ja : undefined }, lang() === "ja" ? ruby(one.name.ja, one.reading) : one.name.en), el("p", { class: "fam-muted" }, lang() === "ja" ? one.name.en : ruby(one.name.ja, one.reading), one.name.local === undefined || one.name.local === one.name.ja || one.name.local === one.name.en ? "" : ` · ${one.name.local}`, ` · ${one.alpha2} · ${one.alpha3} · ${one.numeric}`)),
   );
   const picture = el("div", { class: "outline-box", "data-testid": "country-outline" }, el("p", { class: "fam-muted" }, say("outline_loading")));
 
   const list = el("dl", { class: "facts", "data-testid": "country-facts" });
   const rows = [
-    pair(say("find_capital"), one.capital === undefined ? say("none_capital") : lang() === "ja" ? `${one.capital.ja}（${one.capital.en}）` : `${one.capital.en} (${one.capital.ja})`),
+    pair(say("find_capital"), one.capital === undefined ? say("none_capital") : bilingualName(one.capital, capitalReadings[code])),
     pair(say("fact_population"), fact.population === null ? say("none_population") : `${number(fact.population)}${fact.populationYear === null ? "" : say("as_of_year", { year: fact.populationYear })}`),
     pair(say("fact_area"), `${number(fact.areaKm2, 1)} km²${fact.areaOf === "land" ? say("land_only") : ""}${fact.areaYear === null ? "" : say("as_of_year", { year: fact.areaYear })}`),
     pair(say("fact_density"), density === null ? "–" : say("per_km2", { value: number(density, 1) })),
-    pair(say("find_continent"), `${continentName(one.continent, lang())}${one.subregion === undefined ? "" : ` · ${subregionName(one.subregion, lang())}`}`),
+    pair(say("find_continent"), ruby(continent, regionReadings[continent]), subregion === null ? "" : " · ", subregion === null ? "" : ruby(subregion, regionReadings[subregion])),
     pair(
       say("fact_borders"),
       fact.borders.length === 0 ? say("no_borders") : el("span", { class: "chips", "data-testid": "country-borders" }, fact.borders.map((other) => flagged(other, { link: true }))),

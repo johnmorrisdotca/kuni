@@ -6,6 +6,11 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
+import { capitalCities } from "../dist/cities/capitals.js";
+import hongKongCities from "../dist/cities/hk.js";
+import { groupings } from "../dist/groupings.js";
+import { countries, country } from "../dist/index.js";
+import { loadSubdivisionFacts } from "../dist/subdivision-facts.js";
 import { API_CSS, apiPage } from "./api.mjs";
 import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.mjs";
 import { FACT_GAPS } from "./facts-config.ts";
@@ -63,7 +68,8 @@ const panels = [
           <div class="fam-seg" role="group" id="list-level" data-testid="list-level" data-say-label="list_level"><button type="button" data-level="1" data-say="level_1"></button><button type="button" data-level="all" data-say="level_all"></button></div>`,
     help: ["Pick a country, and whether to see its first level only or every level below it too.", "国を選び、第一級だけを見るか、その下の階層まで見るかを選びます。"],
     exampleHelp: ["Pick an example country: Japan, the United States, Canada, France, the United Kingdom, Slovenia.", "例の国を選びます：日本、アメリカ、カナダ、フランス、イギリス、スロベニア。"],
-    answer: `<div class="list-box" id="list-box" data-testid="list-box" tabindex="0" aria-labelledby="list-title">
+    answer: `<p class="fam-muted" id="list-country-name" hidden></p>
+          <div class="list-box" id="list-box" data-testid="list-box" tabindex="0" aria-labelledby="list-title">
             <table><thead><tr><th scope="col" data-say="col_code"></th><th scope="col" data-say="col_en"></th><th scope="col" data-say="col_ja"></th></tr></thead><tbody id="list-rows" data-testid="list-rows"></tbody></table>
           </div>
           <p class="summary" id="list-summary" data-testid="list-summary" aria-live="polite"></p>`,
@@ -132,14 +138,68 @@ cpSync("demo", "site", { recursive: true });
 // The page imports the ESM build only; the CommonJS files and the type declarations are left out.
 cpSync("dist", "site/dist", { recursive: true, filter: (source) => !/\.(cjs|d\.ts|d\.cts)$/.test(source) });
 await build({ entryPoints: ["src/grouping-days.ts"], outfile: "site/grouping-days.js", format: "esm", minify: true, logLevel: "silent" });
+// Match the capital's displayed Japanese spelling to the city data before shipping just its reading.
+const capitals = capitalCities().filter((city) => city.name.jaReading !== undefined);
+const capitalReadings = {};
+for (const one of countries()) {
+  const name = one.capital?.ja;
+  if (name === undefined || !/\p{Script=Han}/u.test(name)) continue;
+  const city = capitals.find((city) => city.capitalOf.includes(one.alpha2) && city.name.ja === name);
+  if (city !== undefined) capitalReadings[one.alpha2] = city.name.jaReading;
+}
+// The city data keeps Tokyo's prefecture suffix; the country data uses its short form.
+const tokyo = capitals.find((city) => city.id === "Q1490" && city.name.ja === "東京都" && city.name.jaShort === "東京");
+if (tokyo?.name.jaReading.endsWith("と") && country("JP")?.capital?.ja === tokyo.name.jaShort) {
+  capitalReadings.JP = tokyo.name.jaReading.slice(0, -1);
+}
+const regionReadings = Object.fromEntries([...groupings({ kind: "continent" }), ...groupings({ kind: "m49" })]
+  .filter((group) => group.reading !== undefined).map((group) => [group.name.ja, group.reading]));
+const hongKong = hongKongCities.find((city) => city.id === "Q8646" && city.name.ja === country("HK")?.shortName?.ja);
+const shortCountryReadings = { HK: hongKong?.name.jaReading };
+// The state-capital quiz already gets most readings from subdivision facts.
+const seats = {};
+for (const code of ["US", "CA", "JP", "AU"]) {
+  for (const { code: subdivision, capital } of (await loadSubdivisionFacts(code)) ?? []) {
+    if (capital?.ja == null || capital.reading !== undefined || !/\p{Script=Han}/u.test(capital.ja)) continue;
+    const city = capitals.find((city) => city.capitalOf.includes(subdivision) && city.name.ja === capital.ja);
+    if (city !== undefined) seats[`${subdivision}:${capital.ja}`] = city.name.jaReading;
+  }
+}
+await build({
+  stdin: { contents: `export { ruby } from "@johnmorrisdotca/kazoku-ui/ruby";
+    export const capitalReadings = ${JSON.stringify(capitalReadings)};
+    export const regionReadings = ${JSON.stringify(regionReadings)};
+    export const shortCountryReadings = ${JSON.stringify(shortCountryReadings)};
+    export const seatReadings = ${JSON.stringify(seats)};`, resolveDir: process.cwd() },
+  outfile: "site/readings.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
 await build({
-  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/menu/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  stdin: { contents: `
+    import "@johnmorrisdotca/kazoku-ui/language-picker/define";
+    import "@johnmorrisdotca/kazoku-ui/theme-switch/define";
+    import "@johnmorrisdotca/kazoku-ui/menu/define";
+    import "@johnmorrisdotca/kazoku-ui/page-frame/define";
+    if (location.pathname.endsWith("/docs/guides/cities.html")) {
+      const { ruby } = await import("./readings.js");
+      for (const example of document.querySelectorAll("main strong")) {
+        const pair = /^([\\p{Script=Han}]+)（([ぁ-ゖー]+)）$/u.exec(example.textContent);
+        if (pair === null) continue;
+        example.lang = "ja";
+        example.innerHTML = ruby(pair[1], pair[2]);
+      }
+    }
+  `, resolveDir: process.cwd() },
   outfile: "site/kazoku-parts.js",
   bundle: true,
+  external: ["./readings.js"],
   format: "esm",
   minify: true,
   logLevel: "silent",

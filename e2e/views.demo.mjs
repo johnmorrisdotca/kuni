@@ -81,6 +81,7 @@ test("the country page: names, outline with the capital, facts, neighbours that 
 test("in Japanese, a name written in kanji carries its reading as furigana", async ({ page }) => {
   const errors = await view(page, "country/JP", "ja");
   await expect(page.locator(at("country-title")).locator("ruby rt").first()).toHaveText("にほん");
+  await expect(page.locator(at("country-facts")).locator("rt").filter({ hasText: /^とうきょう$/ })).toHaveCount(1);
   await expect(page.locator(at("country-facts"))).toContainText("左側通行");
   expect(errors).toEqual([]);
 });
@@ -174,6 +175,24 @@ test("groupings: a day lists the members whose joining day is unknown apart from
   await day("2025-06-30");
   await expect(page.locator(at("grouping-unknown"))).toContainText("この日の加盟は不明（1）");
   await expect(page.locator(at("grouping-unknown-list"))).toContainText("インドネシア");
+  expect(errors).toEqual([]);
+});
+
+test("the Japanese quiz reveals readings only after an answer", async ({ page }) => {
+  const errors = await view(page, "quiz/capital/720", "ja");
+  const question = page.locator(at("quiz-question"));
+  const choices = page.locator(at("quiz-choices"));
+  const japan = choices.locator('[data-code="JP"]');
+  await expect(question).toHaveAttribute("data-answer", "JP");
+  await expect(question.locator("rt")).toHaveCount(0);
+  await expect(choices.locator("rt")).toHaveCount(0);
+  await japan.click();
+  await expect(question.locator("rt")).toHaveText("にほん");
+  await expect(japan.locator("rt")).toHaveText("とうきょう");
+  await expect(japan).toHaveAccessibleName("東京");
+  const results = await download(page, "quiz-downloads", "csv");
+  expect(results.text).toContain("東京");
+  expect(results.text).not.toMatch(/<ruby>|とうきょう|にほん/);
   expect(errors).toEqual([]);
 });
 

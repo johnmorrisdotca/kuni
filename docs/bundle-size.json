@@ -126,12 +126,12 @@
       "gzip": 4282
     },
     "./element": {
-      "minified": 864911,
-      "gzip": 298030
+      "minified": 865654,
+      "gzip": 298471
     },
     "./element/define": {
-      "minified": 864914,
-      "gzip": 298037
+      "minified": 865657,
+      "gzip": 298475
     },
     "./subdivisions/ad": {
       "minified": 1220,

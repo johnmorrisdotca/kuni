@@ -1,4 +1,6 @@
 /** Browser country and subdivision cards, with optional Hata flags and Chizu maps. Safe to import without a DOM. */
+import { ruby } from "@johnmorrisdotca/kazoku-ui/ruby";
+
 import { country, continentName, subregionName } from "./index";
 import { facts } from "./facts";
 import { loadSubdivisions } from "./load";
@@ -198,7 +200,8 @@ export class KuniCard extends ElementBase {
       this.style.colorScheme = this.theme === "dark" || this.theme === "light" ? this.theme : "light dark";
       const width = Number(this.width); this.style.width = `${this.width !== null && Number.isFinite(width) && width >= 100 ? Math.min(width, 2000) : ({ small: 240, medium: 360, large: 480 }[this.size] ?? 360)}px`;
       const style = this.ownerDocument.createElement("style"); style.textContent = STYLE;
-      const article = this.#text("article", ""); article.className = "card"; article.setAttribute("aria-label", this.label ?? one.name[language] ?? one.name.en);
+      const name = one.name[language] ?? one.name.en;
+      const article = this.#text("article", ""); article.className = "card"; article.setAttribute("aria-label", this.label ?? name);
       this.#root!.replaceChildren(style, article);
       const displayNumber = (value: number | null | undefined, year: number | null | undefined): string => value === null || value === undefined ? "—" : `${String(value).split(".").map((part, index) => index === 0 ? part.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : part).join(".")}${year ? ` (${year})` : ""}`;
       const capital = subdivision ? (fact && "capital" in fact ? fact.capital : null) : parent.capital;
@@ -213,11 +216,22 @@ export class KuniCard extends ElementBase {
       };
       // Country capital is in the main country record; subdivision facts carry its own seat.
       if (!subdivision) values.capital = parent.capital?.[language] ?? parent.capital?.en ?? "—";
+      const capitalReading = subdivision && fact && "capital" in fact ? fact.capital?.reading : undefined;
       const colors = this.hasAttribute("colors") ? readCardColors(this.colors) : this.#options.colors ?? {};
       if (colors === null) throw new Error(language === "ja" ? "地域コードと16進数の色を、コード:色の形式で指定してください。" : "Colours must be code:hex-colour pairs.");
       const artwork: Promise<void>[] = [];
       for (const field of fields) {
-        if (field === "name") { const title = this.#text("h2", one.name[language] ?? one.name.en); title.dataset.field = field; article.append(title); continue; }
+        if (field === "name") {
+          const title = this.#text("h2", name);
+          title.dataset.field = field;
+          if (language === "ja" && one.name.ja !== null && one.reading !== undefined) {
+            title.lang = "ja";
+            title.setAttribute("aria-label", name);
+            title.innerHTML = ruby(name, one.reading);
+          }
+          article.append(title);
+          continue;
+        }
         if (field === "flag" || field === "map") {
           const box = this.#text("div", language === "ja" ? "読み込み中…" : "Loading…"); box.className = field; box.dataset.field = field; article.append(box);
           const load = field === "flag" ? (this.#options.flag ?? flagSvg)(subdivision ? code : parent.alpha2) : (this.#options.map ?? mapSvg)(subdivision ? code : parent.alpha2, language, { colors, capital: this.capital });
@@ -233,7 +247,12 @@ export class KuniCard extends ElementBase {
         const row = this.#text("dl", ""); row.dataset.field = field;
         const term = this.#text("dt", labels[language][field as keyof typeof labels.en]);
         if (subdivision && ["continent", "subregion", "currency", "languages", "calling-code", "tld", "zones", "ioc"].includes(field)) term.append(this.#text("span", language === "ja" ? "（国）" : " (country)"));
-        row.append(term, this.#text("dd", values[field])); article.append(row);
+        const detail = this.#text("dd", values[field]);
+        if (field === "capital" && language === "ja" && capital?.ja != null && capitalReading !== undefined) {
+          detail.lang = "ja";
+          detail.innerHTML = ruby(capital.ja, capitalReading);
+        }
+        row.append(term, detail); article.append(row);
       }
       await Promise.all(artwork);
       if (!this.isConnected || revision !== this.#revision) return;

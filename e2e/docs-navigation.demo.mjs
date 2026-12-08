@@ -13,3 +13,10 @@ for(const file of ["index.html","builder.html"]){
   await expect(page.locator("html")).toHaveAttribute("lang","ja");
  });
 }
+
+test("the city guide shows the readings supplied for its Japanese examples", async ({ page }) => {
+  await serve(page);
+  await page.goto("http://kuni.test/docs/guides/cities.html");
+  await expect(page.locator("main ruby rt")).toHaveText(["とうきょう", "とうきょうと", "おおさか", "おおさかし", "ほんこん"]);
+  await expect(page.locator("main")).toContainText("上海市");
+});

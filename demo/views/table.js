@@ -3,7 +3,8 @@
 import { CONTINENTS, continentName, countries, fold } from "../dist/index.js";
 import { facts } from "../dist/facts.js";
 import { groupings, membersOf } from "../dist/groupings.js";
-import { $, countryRow, downloads, el, flagged, helpRow, lang, number, ROW_COLUMNS, say } from "../shared.js";
+import { capitalReadings, regionReadings } from "../readings.js";
+import { $, countryRow, downloads, el, flagged, helpRow, lang, number, ROW_COLUMNS, ruby, say } from "../shared.js";
 
 const state = { text: "", continent: "", grouping: "", sort: "name", down: false };
 
@@ -49,22 +50,23 @@ function draw() {
   const list = shown();
   const body = $("table-rows");
   body.replaceChildren(
-    ...list.map((row) =>
-      el(
+    ...list.map((row) => {
+      const continent = continentName(row.continent, lang());
+      return el(
         "tr",
         {},
-        el("td", {}, flagged(row.alpha2, { link: true })),
+        el("td", {}, flagged(row.alpha2, { link: true, furigana: true })),
         el("td", { class: "mono" }, row.alpha2),
-        el("td", {}, row[`capital_${lang()}`] ?? "–"),
-        el("td", {}, continentName(row.continent, lang())),
+        el("td", {}, lang() === "ja" && row.capital_ja !== null ? ruby(row.capital_ja, capitalReadings[row.alpha2]) : row[`capital_${lang()}`] ?? "–"),
+        el("td", {}, ruby(continent, regionReadings[continent])),
         el("td", { class: "num" }, number(row.population)),
         el("td", { class: "num" }, number(row.area_km2)),
         el("td", { class: "num" }, row.density === null ? "–" : number(row.density, 1)),
         el("td", { class: "num" }, row.calling_code ?? "–"),
         el("td", {}, row.currency?.join(" ") ?? "–"),
         el("td", {}, row.driving_side === null ? "–" : say(`drives_${row.driving_side}_short`)),
-      ),
-    ),
+      );
+    }),
   );
   $("table-count").textContent = say("table_count", { count: list.length });
   for (const button of document.querySelectorAll("#table thead button")) {
