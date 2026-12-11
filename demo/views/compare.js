@@ -75,10 +75,13 @@ export async function render(asked) {
   const density = fact.map((f) => (f.population !== null && f.areaKm2 ? f.population / f.areaKm2 : null));
   const capitals = fact[0].capitalPoint !== null && fact[1].capitalPoint !== null ? distanceKm(fact[0].capitalPoint, fact[1].capitalPoint) : null;
   const pictures = [0, 1].map((side) => el("figure", { class: "outline-box small", "data-testid": `compare-outline-${side}` }, el("figcaption", {}, flagged(pair[side])), el("p", { class: "fam-muted" }, say("outline_loading"))));
-  pictures.forEach((box, side) => colour(box, colours[side]));
+  pictures.forEach((box, side) => {
+    colour(box, colours[side]);
+  });
   /** Draw (or draw again) the two outlines, with or without the capitals' dots. */
   const paint = async () => {
-    const mine = (drawn += 1);
+  drawn += 1;
+  const mine = drawn;
     for (const side of [0, 1]) {
       const svg = await outline(pair[side], say("outline_of", { name: one[side].name[lang()] }), showCapitals ? (fact[side].capitalPoint ?? undefined) : undefined);
       if (mine !== drawn) return;

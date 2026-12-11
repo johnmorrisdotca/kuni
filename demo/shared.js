@@ -21,7 +21,7 @@ export function say(key, values) {
   const word = WORDS[language.lang][key] ?? WORDS.en[key];
   if (word === undefined) throw new Error(`no word for ${key}`);
 
-  return values === undefined ? word : word.replace(/\{(\w+)\}/g, (whole, name) => String(values[name] ?? ""));
+  return values === undefined ? word : word.replace(/\{(\w+)\}/g, (_whole, name) => String(values[name] ?? ""));
 }
 
 const JAPANESE = /[぀-ヿ一-鿿]/;
@@ -104,7 +104,7 @@ export const toCsv = (rows, columns) => `${columns.join(",")}\n${rows.map((row) 
 /** Rows of objects as plain text: one row a line, the columns padded into place. */
 export const toText = (rows, columns) => {
   const cells = [columns, ...rows.map((row) => columns.map((column) => (row[column] === null || row[column] === undefined ? "" : Array.isArray(row[column]) ? row[column].join(" ") : String(row[column]))))];
-  const widths = columns.map((column, at) => Math.max(...cells.map((line) => [...line[at]].length)));
+  const widths = columns.map((_column, at) => Math.max(...cells.map((line) => [...line[at]].length)));
 
   return `${cells.map((line) => line.map((cell, at) => (at === line.length - 1 ? cell : cell + " ".repeat(widths[at] - [...cell].length))).join("  ").trimEnd()).join("\n")}\n`;
 };

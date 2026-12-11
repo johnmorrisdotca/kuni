@@ -44,7 +44,8 @@ export async function render(asked) {
   if (asked !== undefined && country(asked) !== null) code = country(asked).alpha2;
   const one = country(code);
   const fact = facts(code);
-  const turn = (drawn += 1);
+  drawn += 1;
+  const turn = drawn;
   const root = $("view-country");
   const pick = countrySelect("country-pick", code, (value) => (location.hash = `#/country/${value}`), { countries });
   const kind = subdivisionTypeLabel(code, lang());

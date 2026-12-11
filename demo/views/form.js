@@ -53,7 +53,8 @@ export const snippet = (lang) => `<label>${WIDGET[lang].country} <select id="cou
 `;
 
 async function fillRegions() {
-  const ask = (asking += 1);
+  asking += 1;
+  const ask = asking;
   const list = ((await loadSubdivisions(state.country)) ?? []).filter((one) => one.level === 1);
   if (ask !== asking) return;
   state.list = list;
@@ -100,15 +101,24 @@ export function render(asked) {
   });
   const pickCountry = el(
     "select",
-    { id: "form-country", class: "fam-field", "data-testid": "form-country", onchange: () => ((state.country = pickCountry.value), fillRegions()) },
+    { id: "form-country", class: "fam-field", "data-testid": "form-country", onchange: () => {
+      state.country = pickCountry.value;
+      fillRegions();
+    } },
     countries({ order: state.lang }).map((one) => el("option", { value: one.alpha2 }, `${one.flag} ${one.name[state.lang]}`)),
   );
   pickCountry.value = state.country;
-  const pickRegion = el("select", { id: "form-region", class: "fam-field", "data-testid": "form-region", onchange: () => ((state.region = pickRegion.value), show()) });
+  const pickRegion = el("select", { id: "form-region", class: "fam-field", "data-testid": "form-region", onchange: () => {
+    state.region = pickRegion.value;
+    show();
+  } });
   const languages = el(
     "div",
     { class: "fam-seg", role: "group", "aria-label": say("form_lang"), "data-testid": "form-lang" },
-    ["en", "ja"].map((one) => el("button", { type: "button", "data-lang-widget": one, "aria-pressed": String(state.lang === one), onclick: () => ((state.lang = one), render()) }, one === "en" ? "English" : "日本語")),
+    ["en", "ja"].map((one) => el("button", { type: "button", "data-lang-widget": one, "aria-pressed": String(state.lang === one), onclick: () => {
+      state.lang = one;
+      render();
+    } }, one === "en" ? "English" : "日本語")),
   );
 
   $("view-form").replaceChildren(

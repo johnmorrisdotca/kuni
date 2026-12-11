@@ -282,7 +282,11 @@ function draw() {
       ),
     ),
     el("p", { class: "quiz-feedback", "data-testid": "quiz-feedback", "aria-live": "polite" }, state.chosen === null ? "" : `${state.chosen === one.answer ? say("quiz_right") : say("quiz_wrong", { name: label(one.answer) })}${figures(one)}`),
-    el("div", { class: "fam-actions" }, el("button", { type: "button", class: "fam-button", "data-primary": "true", "data-testid": "quiz-next", disabled: state.chosen === null, onclick: () => ((state.at += 1), (state.chosen = null), draw()) }, say("quiz_next"))),
+    el("div", { class: "fam-actions" }, el("button", { type: "button", class: "fam-button", "data-primary": "true", "data-testid": "quiz-next", disabled: state.chosen === null, onclick: () => {
+      state.at += 1;
+      state.chosen = null;
+      draw();
+    } }, say("quiz_next"))),
   );
   $("quiz-score").replaceChildren(
     el("div", { class: "fam-card" }, el("b", { "data-testid": "quiz-streak" }, String(state.streak)), el("span", {}, say("quiz_streak"))),

@@ -54,8 +54,8 @@
       "gzip": 1567
     },
     "./cities": {
-      "minified": 4652965,
-      "gzip": 1493816
+      "minified": 4652967,
+      "gzip": 1491089
     },
     "./cities/capitals": {
       "minified": 528212,
@@ -70,8 +70,8 @@
       "gzip": 212106
     },
     "./places": {
-      "minified": 10022858,
-      "gzip": 3330475
+      "minified": 10022864,
+      "gzip": 3334947
     },
     "./names/fr": {
       "minified": 10445,

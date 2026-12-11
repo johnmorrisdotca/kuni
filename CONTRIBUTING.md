@@ -87,6 +87,9 @@ later to build, because its data scripts are TypeScript that Node runs as it is.
 Kuni’s site builder is `scripts/site.ts`. Node 24 runs the repository’s TypeScript scripts directly.
 Kuni のサイトは `scripts/site.ts` でビルドします。リポジトリの TypeScript スクリプトは Node 24 で直接実行できます。
 
+The shared docs generator checks real imports and guide examples. `pnpm docs:make` refreshes the country-resource catalogue, the original language reference and the demo strings. `node scripts/build-data.ts --docs-only` refreshes stored examples from the committed data.
+共通のドキュメント生成ツールは実際のインポートとガイドの例を検証します。`pnpm docs:make` は国別リソース一覧、現地語のリファレンス、デモの文言を更新します。`node scripts/build-data.ts --docs-only` はコミット済みのデータを使って保存済みの例を更新します。
+
 ```sh
 pnpm check            # lint, types, build, tests (sizes included) and the packed package
 pnpm test:demo        # build the demo and play it in a real browser

@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - Migrated the package’s build scripts and tests to TypeScript and added them to the type check. / パッケージ固有のビルドスクリプトとテストを TypeScript に移行し、型チェックの対象に追加しました。
+- Adopted the shared Biome configuration, Vitest coverage floors, Playwright screenshots and axe checks, and pnpm dependency safeguards. / 共通の Biome 設定、Vitest のカバレッジ下限、Playwright の画像比較と axe による検査、pnpm の依存関係保護を導入しました。
 
 ## [1.21.0] - 2026-12-09
 

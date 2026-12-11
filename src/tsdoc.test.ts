@@ -146,7 +146,7 @@ describe("every @example", () => {
 
   for (const example of examples) {
     it(`runs, and gives what it says: ${example.where}`, async () => {
-      const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor as new (...names: string[]) => (...values: unknown[]) => Promise<void>;
+      const AsyncFunction = Object.getPrototypeOf(async () => undefined).constructor as new (...names: string[]) => (...values: unknown[]) => Promise<void>;
       const run = new AsyncFunction("__import", "__check", asJs(example.code));
       const failures: string[] = [];
       await run(

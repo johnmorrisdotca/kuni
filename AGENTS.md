@@ -58,3 +58,10 @@ Every country and its states, provinces and prefectures, with ISO 3166 codes and
 - Shared files are copied unchanged and held to recorded hashes (`src/family.test.js`, `src/docs-site.test.js`, `src/standard.test.ts`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
 - The README stays under 64,000 characters (npm cuts it at 65,536); reference material goes to `docs/`.
 - First npm publication and trusted publisher setup are John's.
+
+### Tooling / 開発ツール
+
+- `pnpm lint` runs Biome with the shared family configuration. `pnpm typecheck` runs strict TypeScript without emitting files. / `pnpm lint` は共通設定で Biome を実行します。`pnpm typecheck` はファイルを出力せず TypeScript の厳密な型検査を行います。
+- `pnpm test:coverage` runs Vitest with coverage floors for lines, branches, functions and statements. Thresholds may only rise. / `pnpm test:coverage` は Vitest で行、分岐、関数、文のカバレッジ下限を検証します。下限は引き上げのみ可能です。
+- `pnpm check` runs lint, type checks, the build, coverage and the packed-package check. / `pnpm check` は lint、型検査、ビルド、カバレッジ、配布パッケージの検査を実行します。
+- `pnpm test:demo` runs Playwright, including screenshot comparisons in the Linux x64 CI image and accessibility scans with axe. The tests intercept requests at `http://kuni.test:8121`; the configured origin opens no listening socket. / `pnpm test:demo` は Playwright を実行します。Linux x64 の CI イメージでの画像比較と axe によるアクセシビリティ検査を含みます。`http://kuni.test:8121` 宛てのリクエストはテスト内で処理し、待ち受けソケットは開きません。

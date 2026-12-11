@@ -78,13 +78,22 @@ function draw() {
 
 export function render() {
   const root = $("view-table");
-  const text = el("input", { id: "table-filter", class: "fam-field", type: "search", "data-testid": "table-filter", value: state.text, autocomplete: "off", spellcheck: "false", oninput: () => ((state.text = text.value), draw()) });
-  const continent = el("select", { id: "table-continent", class: "fam-field", "data-testid": "table-continent", onchange: () => ((state.continent = continent.value), draw()) }, el("option", { value: "" }, say("all_continents")), CONTINENTS.map((one) => el("option", { value: one }, continentName(one, lang()))));
+  const text = el("input", { id: "table-filter", class: "fam-field", type: "search", "data-testid": "table-filter", value: state.text, autocomplete: "off", spellcheck: "false", oninput: () => {
+    state.text = text.value;
+    draw();
+  } });
+  const continent = el("select", { id: "table-continent", class: "fam-field", "data-testid": "table-continent", onchange: () => {
+    state.continent = continent.value;
+    draw();
+  } }, el("option", { value: "" }, say("all_continents")), CONTINENTS.map((one) => el("option", { value: one }, continentName(one, lang()))));
   continent.value = state.continent;
   const kinds = ["membership", "informal", "m49"];
   const grouping = el(
     "select",
-    { id: "table-grouping", class: "fam-field", "data-testid": "table-grouping", onchange: () => ((state.grouping = grouping.value), draw()) },
+    { id: "table-grouping", class: "fam-field", "data-testid": "table-grouping", onchange: () => {
+      state.grouping = grouping.value;
+      draw();
+    } },
     el("option", { value: "" }, say("all_groupings")),
     kinds.map((kind) => el("optgroup", { label: say(`kind_${kind}`) }, groupings({ kind }).map((one) => el("option", { value: one.id }, one.name[lang()])))),
   );
@@ -109,7 +118,11 @@ export function render() {
               el(
                 "th",
                 { scope: "col", "data-number": column.number ? "true" : undefined },
-                el("button", { type: "button", class: "sort", "data-sort": column.key, onclick: () => ((state.down = state.sort === column.key ? !state.down : Boolean(column.number)), (state.sort = column.key), draw()) }, say(column.word)),
+        el("button", { type: "button", class: "sort", "data-sort": column.key, onclick: () => {
+          state.down = state.sort === column.key ? !state.down : Boolean(column.number);
+          state.sort = column.key;
+          draw();
+        } }, say(column.word)),
               ),
             ),
           ),

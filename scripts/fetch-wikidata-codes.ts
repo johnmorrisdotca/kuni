@@ -121,7 +121,8 @@ const main = async (): Promise<void> => {
     found.ended = [...new Set(found.ended as string[])].sort(byText);
     found.codes = sorted(found.codes as unknown[]);
     found.successors = sorted(found.successors as unknown[]);
-    (withdrawn[iso3] ??= []).push(found);
+    withdrawn[iso3] ??= [];
+    withdrawn[iso3].push(found);
   }
   const ordered = Object.fromEntries(
     Object.keys(withdrawn)

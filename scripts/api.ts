@@ -64,7 +64,7 @@ export function apiOf() {
     if (file === undefined) throw new Error(`No source file for ${name}`);
     return { key, name, file };
   });
-  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
+  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => undefined });
   if (config === undefined) throw new Error("Could not read tsconfig.json");
   const program = ts.createProgram(entries.map((entry) => entry.file), { ...config.options, noEmit: true });
   const checker = program.getTypeChecker();
@@ -117,34 +117,34 @@ export function apiOf() {
   });
 }
 
-const escape = (text: string) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeHtml = (text: string) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A doc comment as HTML: paragraphs, and `code` in backticks. Nothing else is read as markup. */
 const prose = (doc: string) =>
   doc
     .replace(/```\w*\n([\s\S]*?)```/g, (_whole, code: string) => `\u0000${Buffer.from(code).toString("base64")}\u0000`)
     .split(/\n\s*\n/)
-    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escape(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escape(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
+    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escapeHtml(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escapeHtml(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
     .join("\n");
 const anchor = (entry: string, name: string) => `${entry === "." ? "main" : entry.slice(2)}-${name}`;
 
 /** The reference as one page, between the family's header and footer. `frame` wraps the body in the page. */
 export function apiBody(api = apiOf()) {
   const total = api.reduce((sum, entry) => sum + entry.exports.length, 0);
-  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escape(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
+  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escapeHtml(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
   const sections = api
     .map(
       (entry) => `<section class="api-entry" id="${anchor(entry.entry, "")}">
-        <h2><code>${escape(entry.name)}</code></h2>
-        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escape(one.name)}</a>`).join(" ")}</p>
+        <h2><code>${escapeHtml(entry.name)}</code></h2>
+        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escapeHtml(one.name)}</a>`).join(" ")}</p>
         ${entry.exports
           .map(
             (one) => `<article id="${anchor(entry.entry, one.name)}" data-kind="${one.kind}">
-          <h3><span class="fam-badge">${one.kind}</span> ${escape(one.name)}</h3>
-          <pre>${escape(one.signature)}</pre>
+          <h3><span class="fam-badge">${one.kind}</span> ${escapeHtml(one.name)}</h3>
+          <pre>${escapeHtml(one.signature)}</pre>
           ${one.doc === "" ? "" : prose(one.doc)}
-          ${(one.fields ?? []).length === 0 ? "" : `<dl class="api-fields">${one.fields!.map((field) => `<dt><code>${escape(field.name)}: ${escape(field.type)}</code></dt><dd>${escape(field.doc)}</dd>`).join("")}</dl>`}
-          ${(one.tags ?? []).filter((tag) => tag.name === "param").length === 0 ? "" : `<ul class="api-params">${one.tags!.filter((tag) => tag.name === "param").map((tag) => { const [name, ...rest] = tag.text.split(/\s+/); return `<li><code>${escape(name)}</code> ${escape(rest.join(" ").replace(/^-\s*/, ""))}</li>`; }).join("")}</ul>`}
-          ${(one.tags ?? []).filter((tag) => tag.name === "returns").map((tag) => `<p class="api-returns"><strong>Returns</strong> ${escape(tag.text)}</p>`).join("")}
+          ${(one.fields ?? []).length === 0 ? "" : `<dl class="api-fields">${one.fields!.map((field) => `<dt><code>${escapeHtml(field.name)}: ${escapeHtml(field.type)}</code></dt><dd>${escapeHtml(field.doc)}</dd>`).join("")}</dl>`}
+          ${(one.tags ?? []).filter((tag) => tag.name === "param").length === 0 ? "" : `<ul class="api-params">${one.tags!.filter((tag) => tag.name === "param").map((tag) => { const [name, ...rest] = tag.text.split(/\s+/); return `<li><code>${escapeHtml(name)}</code> ${escapeHtml(rest.join(" ").replace(/^-\s*/, ""))}</li>`; }).join("")}</ul>`}
+          ${(one.tags ?? []).filter((tag) => tag.name === "returns").map((tag) => `<p class="api-returns"><strong>Returns</strong> ${escapeHtml(tag.text)}</p>`).join("")}
           ${(one.tags ?? []).filter((tag) => tag.name === "example").map((tag) => `<div class="api-example"><strong>Example</strong>${prose(tag.text)}</div>`).join("")}
         </article>`,
           )

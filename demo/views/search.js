@@ -24,7 +24,10 @@ export function search() {
   for (const button of $("search-by").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.by === by));
   $("search-examples").replaceChildren(
     ...BY[by].example.map((example) =>
-      el("button", { type: "button", "data-value": example, "aria-pressed": String(example === text), onclick: () => (($("search-input").value = example), search()) }, example),
+      el("button", { type: "button", "data-value": example, "aria-pressed": String(example === text), onclick: () => {
+        $("search-input").value = example;
+        search();
+      } }, example),
     ),
   );
 }

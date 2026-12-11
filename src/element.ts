@@ -1,4 +1,5 @@
 /** Browser country and subdivision cards, with optional Hata flags and Chizu maps. Safe to import without a DOM. */
+import type { MapBox } from "@johnmorrisdotca/chizu";
 import { ruby } from "@johnmorrisdotca/kazoku-ui/ruby";
 
 import { country, continentName, subregionName } from "./index";
@@ -90,7 +91,7 @@ const mapSvg = async (code: string, language: "en" | "ja", drawing: Pick<KuniCar
   const map = code.includes("-") ? await loadDivisions(code.split("-")[0]) : await loadCountry(code);
   if (!map) return null;
   let tones = {};
-  let box;
+  let box: MapBox | undefined;
   if (code.includes("-")) {
     const region = map.regions.find((region: { iso?: string }) => region.iso === code);
     if (!region) return null;

@@ -76,7 +76,8 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
 
 let browser: Promise<Browser> | undefined;
 const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
-  const active = await (browser ??= chromium.launch());
+  browser ??= chromium.launch();
+  const active = await browser;
   const context = await active.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
@@ -344,7 +345,9 @@ await step("angular", async () => {
   });
 });
 
-await browser?.then((active) => active.close(), () => {});
+await browser?.then((active) => active.close(), () => {
+  // Each failing usage step already reports the browser launch error.
+});
 
 // 4. The guides and the README hold what was tested, word for word.
 const everything = only.length === 0;

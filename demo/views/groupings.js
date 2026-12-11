@@ -34,7 +34,10 @@ export function render(asked) {
   );
   pick.value = id;
   const body = one.periods !== undefined;
-  const dated = el("input", { id: "grouping-day", class: "fam-field", type: "date", "data-testid": "grouping-day", value: day, min: "1945-01-01", max: one.asOf, disabled: !body, onchange: () => ((day = dated.value), render()) });
+  const dated = el("input", { id: "grouping-day", class: "fam-field", type: "date", "data-testid": "grouping-day", value: day, min: "1945-01-01", max: one.asOf, disabled: !body, onchange: () => {
+    day = dated.value;
+    render();
+  } });
   const members = (membersOf(id, day === "" ? {} : { on: day }) ?? []).map(member);
   const unknown = day === "" ? [] : (unknownMembersOf(id, { on: day }) ?? []).map(member);
   const periods = new Map((one.periods ?? [])
@@ -95,7 +98,10 @@ export function render(asked) {
 
   root.replaceChildren(
     helpRow("grouping", el("label", { class: "fam-label", for: "grouping-pick" }, say("grouping")), pick),
-    helpRow("grouping_day", el("label", { class: "fam-label", for: "grouping-day" }, say("on_day")), dated, el("button", { type: "button", class: "fam-button", disabled: day === "", onclick: () => ((day = ""), render()) }, say("today"))),
+    helpRow("grouping_day", el("label", { class: "fam-label", for: "grouping-day" }, say("on_day")), dated, el("button", { type: "button", class: "fam-button", disabled: day === "", onclick: () => {
+      day = "";
+      render();
+    } }, say("today"))),
     head,
     el("p", { class: "summary", "data-testid": "grouping-count", "aria-live": "polite" }, say(day === "" ? "members_now" : "members_on", { count: members.length, day })),
     table,

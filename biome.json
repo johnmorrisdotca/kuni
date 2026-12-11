@@ -1,0 +1,45 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!!data-sources",
+      "!!src/data",
+      "!!src/cities",
+      "!!src/names",
+      "!!src/subdivisions",
+      "!!src/subdivision-facts",
+      "!!src/subdivision-names",
+      "!!e2e/fixtures",
+      "!!e2e/docs-site.demo.mjs",
+      "!!scripts/check-standard.mjs",
+      "!!scripts/family-thumbnail.mjs",
+      "!!scripts/readme-lint.mjs",
+      "!!scripts/readme-pictures-lib.mjs",
+      "!!scripts/release-notes.mjs",
+      "!!src/docs-site.test.js",
+      "!!src/family-thumbnail.test.js",
+      "!examples",
+      "examples/react/**"
+    ]
+  },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "a11y": { "preset": "recommended" },
+      "correctness": { "noUnusedFunctionParameters": "error" },
+      "performance": { "noDelete": "error" },
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": { "noUnusedExpressions": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/**/*.js"],
+      "javascript": {
+        "globals": ["Blob", "CustomEvent", "Node", "URL", "URLSearchParams", "clearInterval", "document", "familyLanguage", "fetch", "history", "localStorage", "location", "navigator", "setInterval", "setTimeout", "window"]
+      }
+    }
+  ]
+}

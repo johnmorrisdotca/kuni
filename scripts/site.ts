@@ -34,14 +34,14 @@ const uses = [
   `subdivisionTypeLabel("JP-13", "ja")  // "都"`,
   `await loadSubdivisions("CA")  // 13, loaded when asked`,
 ];
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** An option row: a label and the field, with the help line the Help switch shows in either language. */
 type Help = readonly [en: string, ja: string];
-const row = (help: Help, content: string) => `<div class="fam-row" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
+const row = (help: Help, content: string) => `<div class="fam-row" data-help-en="${escapeHtml(help[0])}" data-help-ja="${escapeHtml(help[1])}">${content}</div>`;
 const field = (name: string, key: string, value: string) =>
-  `<label class="fam-label" for="${name}" data-say="${key}"></label><input id="${name}" class="fam-field" data-testid="${name}" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="${escape(value)}" />`;
-const examples = (name: string, help: Help) => `<div class="fam-seg" role="group" data-say-label="examples" id="${name}-examples" data-testid="${name}-examples" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}"></div>`;
+  `<label class="fam-label" for="${name}" data-say="${key}"></label><input id="${name}" class="fam-field" data-testid="${name}" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="${escapeHtml(value)}" />`;
+const examples = (name: string, help: Help) => `<div class="fam-seg" role="group" data-say-label="examples" id="${name}-examples" data-testid="${name}-examples" data-help-en="${escapeHtml(help[0])}" data-help-ja="${escapeHtml(help[1])}"></div>`;
 
 /** A lookup's panel: its title and import, what it does, the field, the examples, the answer and the call. */
 const panel = ({ name, entry, fields, help, exampleHelp, answer }: {
@@ -129,7 +129,7 @@ const pageParts: Record<string, string> = {
   lookups: panels.join("\n      "),
   views: VIEW_NAMES.filter((name) => name !== "lookup").map(view).join("\n      "),
   unreviewed: familyUnreviewed({ id }),
-  uses: uses.map((line) => `<li><code>${escape(line)}</code></li>`).join("\n          "),
+  uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
   footer: familyFooter({ id }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };

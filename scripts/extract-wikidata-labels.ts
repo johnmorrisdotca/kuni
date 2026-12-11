@@ -29,7 +29,7 @@ const held = (JSON.parse(readFileSync(join(SOURCES_DIR, snapshot), "utf8")) as {
 const ids = new Set(Object.values(held).flatMap((items) => items.map((item) => item.id)));
 console.log(`${ids.size} items for ${Object.keys(held).length} subdivision codes, from ${snapshot}`);
 
-const unescape = (text: string): string =>
+const decodeLabel = (text: string): string =>
   text.replace(/\\(?:u([0-9A-Fa-f]{4})|U([0-9A-Fa-f]{8})|(["\\nrt]))/g, (_, short, long, plain) => {
     if (short !== undefined) return String.fromCharCode(parseInt(short, 16));
     if (long !== undefined) return String.fromCodePoint(parseInt(long, 16));
@@ -46,7 +46,9 @@ const main = async (): Promise<void> => {
   for await (const line of lines) {
     const match = /^<http:\/\/www\.wikidata\.org\/entity\/(Q\d+)> <[^>]*rdf-schema#label> "((?:[^"\\]|\\.)*)"@([A-Za-z-]+) \.$/.exec(line);
     if (match === null || !ids.has(match[1]!) || !wanted.has(match[3]!.toLowerCase())) continue;
-    (labels[match[1]!] ??= {})[match[3]!.toLowerCase()] = unescape(match[2]!).normalize("NFC");
+    const id = match[1]!;
+    labels[id] ??= {};
+    labels[id][match[3]!.toLowerCase()] = decodeLabel(match[2]!).normalize("NFC");
   }
   const sorted = Object.fromEntries(Object.entries(labels).sort(([a], [b]) => Number(a.slice(1)) - Number(b.slice(1))));
   const file = join(SOURCES_DIR, `wikidata-labels-${dayOfDump}.json`);

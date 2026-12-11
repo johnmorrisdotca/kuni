@@ -76,7 +76,8 @@ const main = async (): Promise<void> => {
     for (const one of rows) {
       const code = one.code?.value;
       if (code === undefined || one.item === undefined) continue;
-      (byCode[code] ??= []).push([qid(one.item.value), ...row(one)]);
+      byCode[code] ??= [];
+      byCode[code].push([qid(one.item.value), ...row(one)]);
     }
     for (const code of Object.keys(byCode)) byCode[code] = sorted(byCode[code]);
 

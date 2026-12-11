@@ -174,7 +174,11 @@ ${regions.map((row) => `    ${JSON.stringify(row)}`).join(",\n")}
   }
   const group = (rows: Binding[], row: (one: Binding) => unknown[]): Record<string, unknown[][]> => {
     const byItem: Record<string, unknown[][]> = {};
-    for (const one of rows) (byItem[qid(one.item!.value)] ??= []).push(row(one));
+    for (const one of rows) {
+      const id = qid(one.item!.value);
+      byItem[id] ??= [];
+      byItem[id].push(row(one));
+    }
     for (const item of Object.keys(byItem)) byItem[item] = sorted(byItem[item]);
 
     return byItem;

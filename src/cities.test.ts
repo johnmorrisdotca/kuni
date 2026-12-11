@@ -415,7 +415,10 @@ describe("cityById", () => {
       let number = 0;
       for (const part of list.split(",")) {
         if (part.startsWith("~")) index.set(`ne:${Number.parseInt(part.slice(1), 36)}`, code.toUpperCase());
-        else index.set(`Q${(number += Number.parseInt(part, 36))}`, code.toUpperCase());
+      else {
+        number += Number.parseInt(part, 36);
+        index.set(`Q${number}`, code.toUpperCase());
+      }
       }
     }
     expect(index.size).toBe(small.size);

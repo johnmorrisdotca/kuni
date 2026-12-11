@@ -274,7 +274,8 @@ const main = async (): Promise<void> => {
   for (const name of ["nationalCapitals", "subdivisionCapitals"] as const) {
     for (const row of await ask(QUERIES[name])) {
       const id = qid(row.item!.value);
-      (capitals[id] ??= []).push(row.code!.value);
+    capitals[id] ??= [];
+    capitals[id].push(row.code!.value);
     }
   }
   console.log(`  ${Object.keys(capitals).length} capital items.`);

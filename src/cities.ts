@@ -173,7 +173,9 @@ const citySet = (...lists: readonly (readonly City[])[]): CitySet => {
   for (const list of subdivisions.values()) Object.freeze(list);
   // The unit vectors of every city, laid out flat, so that a search is one pass over one array.
   const vectors = new Float64Array(cities.length * 3);
-  cities.forEach((city, at) => vectors.set(unit(city.lat, city.lon), at * 3));
+  cities.forEach((city, at) => {
+    vectors.set(unit(city.lat, city.lon), at * 3);
+  });
 
   // The cities a search may look at: the country and the population options; the distance is the search's own.
   const allowed = (city: City, country: string | null, minPopulation: number): boolean => (country === null || city.country === country) && (minPopulation <= 0 || (city.population ?? 0) >= minPopulation);

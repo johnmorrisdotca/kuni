@@ -100,7 +100,8 @@ function fillCountries() {
 }
 
 async function list() {
-  const ask = (listed += 1);
+  listed += 1;
+  const ask = listed;
   const code = $("list-country").value;
   const selected = country(code);
   const caption = $("list-country-name");
@@ -126,7 +127,9 @@ async function list() {
 }
 
 function pressLevel() {
-  $("list-level").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.level === level)));
+  for (const button of $("list-level").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.level === level));
+  }
 }
 
 // ----- Look up a code ---------------------------------------------------------------------------------
@@ -240,7 +243,9 @@ function fillExamples() {
 function press() {
   for (const [name, panel] of Object.entries(PANELS)) {
     const now = $(panel.input).value;
-    $(`${name}-examples`).querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.value === now)));
+    for (const button of $(`${name}-examples`).querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.value === now));
+    }
   }
 }
 
@@ -269,13 +274,13 @@ $("list-country").addEventListener("change", () => {
   press();
   list();
 });
-$("list-level").querySelectorAll("button").forEach((button) =>
+for (const button of $("list-level").querySelectorAll("button")) {
   button.addEventListener("click", () => {
     level = button.dataset.level;
     pressLevel();
     list();
-  }),
-);
+  });
+}
 
 fillExamples();
 setUpSearch();
