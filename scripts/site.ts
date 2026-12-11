@@ -6,16 +6,17 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { capitalCities } from "../dist/cities/capitals.js";
-import hongKongCities from "../dist/cities/hk.js";
-import { groupings } from "../dist/groupings.js";
-import { countries, country } from "../dist/index.js";
-import { loadSubdivisionFacts } from "../dist/subdivision-facts.js";
 import { API_CSS, apiPage } from "./api.ts";
 import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.ts";
 import { FACT_GAPS } from "./facts-config.ts";
 import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
+
+const { capitalCities } = await import(new URL("../dist/cities/capitals.js", import.meta.url).href) as typeof import("../src/cities/capitals.ts");
+const { default: hongKongCities } = await import(new URL("../dist/cities/hk.js", import.meta.url).href) as typeof import("../src/cities/hk.ts");
+const { groupings } = await import(new URL("../dist/groupings.js", import.meta.url).href) as typeof import("../src/groupings.ts");
+const { countries, country } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
+const { loadSubdivisionFacts } = await import(new URL("../dist/subdivision-facts.js", import.meta.url).href) as typeof import("../src/subdivision-facts.ts");
 
 const id = "kuni";
 const ALT = "Kuni: the outlines of Japan, Canada, Italy and Brazil with their capitals marked, their ISO codes and their names in English and Japanese.";
