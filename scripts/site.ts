@@ -148,7 +148,7 @@ cpSync("dist", "site/dist", { recursive: true, filter: (source) => !/\.(cjs|d\.t
 await build({ entryPoints: ["src/grouping-days.ts"], outfile: "site/grouping-days.js", format: "esm", minify: true, logLevel: "silent" });
 // Match the capital's displayed Japanese spelling to the city data before shipping just its reading.
 const capitals = capitalCities().filter((city) => city.name.jaReading !== undefined);
-const capitalReadings = {};
+const capitalReadings: Record<string, string | undefined> = {};
 for (const one of countries()) {
   const name = one.capital?.ja;
   if (name === undefined || !/\p{Script=Han}/u.test(name)) continue;
@@ -157,15 +157,16 @@ for (const one of countries()) {
 }
 // The city data keeps Tokyo's prefecture suffix; the country data uses its short form.
 const tokyo = capitals.find((city) => city.id === "Q1490" && city.name.ja === "東京都" && city.name.jaShort === "東京");
-if (tokyo?.name.jaReading.endsWith("と") && country("JP")?.capital?.ja === tokyo.name.jaShort) {
-  capitalReadings.JP = tokyo.name.jaReading.slice(0, -1);
+const tokyoReading = tokyo?.name.jaReading;
+if (tokyoReading?.endsWith("と") && country("JP")?.capital?.ja === tokyo?.name.jaShort) {
+  capitalReadings.JP = tokyoReading.slice(0, -1);
 }
 const regionReadings = Object.fromEntries([...groupings({ kind: "continent" }), ...groupings({ kind: "m49" })]
   .filter((group) => group.reading !== undefined).map((group) => [group.name.ja, group.reading]));
 const hongKong = hongKongCities.find((city) => city.id === "Q8646" && city.name.ja === country("HK")?.shortName?.ja);
 const shortCountryReadings = { HK: hongKong?.name.jaReading };
 // The state-capital quiz already gets most readings from subdivision facts.
-const seats = {};
+const seats: Record<string, string | undefined> = {};
 for (const code of ["US", "CA", "JP", "AU"]) {
   for (const { code: subdivision, capital } of (await loadSubdivisionFacts(code)) ?? []) {
     if (capital?.ja == null || capital.reading !== undefined || !/\p{Script=Han}/u.test(capital.ja)) continue;
