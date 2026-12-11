@@ -8,10 +8,10 @@ import { expect, type Locator, type Page, type TestInfo } from "@playwright/test
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 
-/** Serve `site/` to a page at http://kuni.test/. */
-export async function serve(page: Page) {
+/** Serve `site/` to a page at a test origin. */
+export async function serve(page: Page, origin = "http://kuni.test") {
   if (!existsSync(join(site, "index.html"))) throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://kuni.test/**", (route) => {
+  await page.route(`${origin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });

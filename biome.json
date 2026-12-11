@@ -20,7 +20,8 @@
       "!!scripts/release-notes.mjs",
       "!!src/docs-site.test.js",
       "!!src/family-thumbnail.test.js",
-      "!examples",
+      "!examples/*",
+      "examples/react",
       "examples/react/**"
     ]
   },
@@ -35,6 +36,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["examples/react/kuni-card.d.ts"],
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    },
     {
       "includes": ["demo/**/*.js"],
       "javascript": {
