@@ -374,6 +374,28 @@
       },
       "default": "./dist/subdivision-names/zh-Hant.js"
     },
+    "./subdivision-names/fr": {
+      "import": {
+        "types": "./dist/subdivision-names/fr.d.ts",
+        "default": "./dist/subdivision-names/fr.js"
+      },
+      "require": {
+        "types": "./dist/subdivision-names/fr.d.cts",
+        "default": "./dist/subdivision-names/fr.cjs"
+      },
+      "default": "./dist/subdivision-names/fr.js"
+    },
+    "./subdivision-names/ko": {
+      "import": {
+        "types": "./dist/subdivision-names/ko.d.ts",
+        "default": "./dist/subdivision-names/ko.js"
+      },
+      "require": {
+        "types": "./dist/subdivision-names/ko.d.cts",
+        "default": "./dist/subdivision-names/ko.cjs"
+      },
+      "default": "./dist/subdivision-names/ko.js"
+    },
     "./names/ko": {
       "import": {
         "types": "./dist/names/ko.d.ts",

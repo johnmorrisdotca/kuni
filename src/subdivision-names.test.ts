@@ -8,16 +8,18 @@ import { createSubdivisionNames } from "./subdivision-names";
 import type { SubdivisionNames, SubdivisionNamesData, SubdivisionNamesLanguage } from "./subdivision-names";
 import de from "./subdivision-names/de";
 import es from "./subdivision-names/es";
+import fr from "./subdivision-names/fr";
+import ko from "./subdivision-names/ko";
 import zhHans from "./subdivision-names/zh-Hans";
 import zhHant from "./subdivision-names/zh-Hant";
 import { checkName as SUBDIVISION_NAME_CHECKS } from "../scripts/subdivision-names-config";
 
-const ALL: Record<SubdivisionNamesLanguage, SubdivisionNames> = { es, de, "zh-Hans": zhHans, "zh-Hant": zhHant };
+const ALL: Record<SubdivisionNamesLanguage, SubdivisionNames> = { fr, es, de, "zh-Hans": zhHans, "zh-Hant": zhHant, ko };
 const codes = new Set(allSubdivisions().map((one) => one.code));
 
 describe("subdivision-names/<language>: the data", () => {
-  it("has the four languages, each saying which it is", () => {
-    expect(Object.keys(ALL).sort()).toEqual(["de", "es", "zh-Hans", "zh-Hant"]);
+  it("has the six languages, each saying which it is", () => {
+    expect(Object.keys(ALL).sort()).toEqual(["de", "es", "fr", "ko", "zh-Hans", "zh-Hant"]);
     for (const [language, names] of Object.entries(ALL)) expect(names.language).toBe(language);
   });
 
@@ -52,9 +54,9 @@ describe("subdivision-names/<language>: the data", () => {
     }
   });
 
-  it("reads what CLDR 48.2.0 gives for Spanish and German, to the character", () => {
+  it("reads what CLDR 48.2.0 gives for French, Spanish, German and Korean, to the character", () => {
     const xml = (file: string): string => readFileSync(`data-sources/cldr/release-48-2/subdivisions-${file}.xml`, "utf8");
-    for (const [file, names] of [["es", es], ["de", de]] as const) {
+    for (const [file, names] of [["fr", fr], ["es", es], ["de", de], ["ko", ko]] as const) {
       const text = xml(file);
       for (const one of names.subdivisionsOf("JP").filter((each) => each.source.source === "cldr")) {
         const lower = one.code.toLowerCase().replace("-", "");
@@ -73,6 +75,19 @@ describe("subdivision-names/<language>: what is answered", () => {
     expect(de.subdivisionName("DE-BY")).toBe("Bayern");
     expect(es.subdivisionName("jp-13")).toBe("Tokio");
     expect(es.subdivisionName(" JP-13 ")).toBe("Tokio");
+  });
+
+  it("names Tokyo, Catalonia and Quebec as CLDR does in French and Korean, and finds them by the name as typed", () => {
+    expect(fr.subdivisionName("JP-13")).toBe("Tokyo");
+    expect(fr.subdivisionName("ES-CT")).toBe("Catalogne");
+    expect(fr.subdivisionName("CA-QC")).toBe("Québec");
+    expect(fr.subdivisionByName("quebec", { country: "CA" })).toBe("CA-QC");
+    expect(ko.subdivisionName("JP-13")).toBe("도쿄 도");
+    expect(ko.subdivisionName("DE-BY")).toBe("바이에른 주");
+    expect(ko.subdivisionByName("도쿄 도")).toBe("JP-13");
+    expect(fr.subdivisionNameSource("JP-13")?.source).toBe("cldr");
+    expect(ko.subdivisionNameSource("JP-13")).toEqual({ source: "cldr", tag: "ko", draft: "provisional" });
+    for (const country of COUNTRY_CODES) for (const one of ko.subdivisionsOf(country)) expect(/\p{Script=Hangul}/u.test(one.name), `ko ${one.code} ${one.name}`).toBe(true);
   });
 
   it("is null for a code that is not one, and for what no source names, with no other language's name instead", () => {

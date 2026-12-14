@@ -4,6 +4,8 @@
 
 Spanish, German and Chinese (Simplified and Traditional) names for the subdivisions, beside the English and Japanese ones. The country names for these languages were already in `/names/<language>` from CLDR 48.2, so this is the subdivisions only.
 
+French and Korean were added afterwards, to complete the eight-language set (English, Japanese, Chinese in both scripts, German, French, Spanish, Korean). They come from CLDR 48.2 alone: the Wikidata labels read from the dump hold no French or Korean, and the 40 GB dump is not read again for them, so a subdivision CLDR has no French or Korean name for is `null`. They pass the same checks and are held to the same budget.
+
 ## Decisions
 
 - **A second entry, not more functions on `/names/<language>`.** A page that needs only a country's name must not carry 5,000 subdivision names. `/subdivision-names/<language>` is its own entry, built by its own script, with its own size budget (`src/sizes.test.ts`). The country-names guide used to promise "the same entry"; it now points at the new one.
@@ -16,7 +18,7 @@ Spanish, German and Chinese (Simplified and Traditional) names for the subdivisi
 
 ## How the data is fetched
 
-- CLDR: four raw files from `unicode-org/cldr` at `release-48-2`, fetched by `scripts/fetch-more-languages.ts` with a pause of at least 1.2 seconds between requests, robots.txt read first, a descriptive User-Agent, the files cached outside the repository (`~/.cache/kuni-data`), their SHA-256 in `data-sources/sources.json`, and every request in `data-sources/requests-<day>.log`.
+- CLDR: six raw files (`es`, `de`, `zh`, `zh_Hant`, then `fr` and `ko`) from `unicode-org/cldr` at `release-48-2`, fetched by `scripts/fetch-more-languages.ts` with a pause of at least 1.2 seconds between requests, robots.txt read first, a descriptive User-Agent, the files cached outside the repository (`~/.cache/kuni-data`), their SHA-256 in `data-sources/sources.json`, and every request in `data-sources/requests-<day>.log`.
 - Wikidata: `query.wikidata.org/robots.txt` disallows `/sparql` and `www.wikidata.org/robots.txt` disallows `/w/` and `/api/`, so neither is called. The truthy dump (`dumps.wikimedia.org`, one file, no robots disallow) is about 40 GB compressed, so it is never stored: `scripts/extract-dump-subset.ts` streams it (curl, with a Range request to resume) through `bzip2 -dc` into a filter that keeps every triple of the 11,550 items kuni already holds, in `~/.cache/kuni-data/dump-subset-<day>.nt`. `scripts/extract-wikidata-labels.ts` then reads the es, de and zh labels from that subset. The same subset is what MODULES-1599 rebuilds the 2026-10 snapshots from, so the dump is read once for both.
 
 ## What a native reader should check
@@ -25,5 +27,5 @@ Spanish, German and Chinese (Simplified and Traditional) names for the subdivisi
 
 ## Not done
 
-- A Wikidata pass for languages beyond these four.
+- A Wikidata pass for French and Korean, or for any language beyond Spanish, German and Chinese.
 - Subdivision names inside `/load` or the card.

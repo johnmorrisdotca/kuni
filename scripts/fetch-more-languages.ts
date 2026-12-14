@@ -1,4 +1,4 @@
-// Downloads CLDR's subdivision names for Spanish, German and Chinese (MODULES-1594) into data-sources/cldr/, records each file's
+// Downloads CLDR's subdivision names for French, Korean, Spanish, German and Chinese (MODULES-1594) into data-sources/cldr/, records each file's
 // address, day and SHA-256 in data-sources/sources.json, and keeps a log of every request in data-sources/requests-<day>.log.
 //
 //   pnpm data:more-languages
@@ -20,6 +20,8 @@ const CACHE_DIR = process.env.KUNI_DATA_CACHE ?? join(homedir(), ".cache", "kuni
 
 // CLDR's file for each language, named by CLDR's locale (zh is Simplified, zh_Hant is Traditional).
 const LOCALES = [
+  { locale: "fr", language: "French" },
+  { locale: "ko", language: "Korean" },
   { locale: "es", language: "Spanish" },
   { locale: "de", language: "German" },
   { locale: "zh", language: "Simplified Chinese" },

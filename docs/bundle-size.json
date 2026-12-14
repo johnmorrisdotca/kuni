@@ -109,6 +109,14 @@
       "minified": 110849,
       "gzip": 32421
     },
+    "./subdivision-names/fr": {
+      "minified": 108484,
+      "gzip": 44679
+    },
+    "./subdivision-names/ko": {
+      "minified": 179639,
+      "gzip": 45686
+    },
     "./names/ko": {
       "minified": 14175,
       "gzip": 4103

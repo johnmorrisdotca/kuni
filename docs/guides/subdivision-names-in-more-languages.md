@@ -2,12 +2,12 @@
 title: Subdivision names in more languages
 section: how-to
 order: 20
-description: Load the names of states, provinces and prefectures in Spanish, German or Chinese, with where each name came from.
+description: Load the names of states, provinces and prefectures in French, Spanish, German, Chinese or Korean, with where each name came from.
 ---
 
 ## Load one language
 
-Each language is its own entry, apart from the country names and from the main entry, so a page pays for the one language it shows and for nothing else. The languages are Spanish (`es`), German (`de`), Simplified Chinese (`zh-Hans`) and Traditional Chinese (`zh-Hant`). English and Japanese subdivision names stay in the main entry.
+Each language is its own entry, apart from the country names and from the main entry, so a page pays for the one language it shows and for nothing else. The languages are French (`fr`), Spanish (`es`), German (`de`), Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`) and Korean (`ko`). English and Japanese subdivision names stay in the main entry.
 
 ```ts
 import names from "@johnmorrisdotca/kuni/subdivision-names/es";
@@ -30,9 +30,11 @@ Every name carries its source, `subdivisionNameSource(code)`: `{ source, tag, dr
 
 | Language | Subdivisions named | Of 5,050 |
 | --- | --- | --- |
+| French | 4,881 | 96.7% |
 | Spanish | 4,830 | 95.6% |
 | German | 4,923 | 97.5% |
 | Simplified Chinese | 4,356 | 86.3% |
 | Traditional Chinese | 3,155 | 62.5% |
+| Korean | 4,693 | 92.9% |
 
-A name comes from CLDR where a CLDR name passes the checks, and from a Wikidata label where it does not. `docs/subdivision-names.md` in the repository holds the live figures, every name that was left out and why, and the names taken only from Wikidata, for a native reader to check. Spanish and German are CLDR's names as CLDR writes them where CLDR has one, so German names Tokyo "Präfektur Tokio" and Spanish "Tokio".
+A name comes from CLDR where a CLDR name passes the checks, and from a Wikidata label where it does not. `docs/subdivision-names.md` in the repository holds the live figures, every name that was left out and why, and the names taken only from Wikidata, for a native reader to check. French, Spanish, German and Korean are CLDR's names as CLDR writes them where CLDR has one, so German names Tokyo "Präfektur Tokio", Spanish "Tokio" and Korean "도쿄 도". French and Korean come from CLDR alone (Wikidata labels are not read for them), so the subdivisions CLDR has no name for are `null`.

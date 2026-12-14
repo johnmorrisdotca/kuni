@@ -5,16 +5,18 @@
 import type { SubdivisionNamesLanguage } from "../src/subdivision-names.ts";
 
 // CLDR's locale for each language (CLDR calls Simplified Chinese plain zh).
-export const CLDR_LOCALE: Record<SubdivisionNamesLanguage, string> = { es: "es", de: "de", "zh-Hans": "zh", "zh-Hant": "zh_Hant" };
+export const CLDR_LOCALE: Record<SubdivisionNamesLanguage, string> = { fr: "fr", es: "es", de: "de", "zh-Hans": "zh", "zh-Hant": "zh_Hant", ko: "ko" };
 
 // The Wikidata label tags read for each language, most preferred first. Plain `zh` is not here: it does not say its script.
 // The variants after the first are labels written in the same script for a region (zh-cn for the mainland, zh-tw for Taiwan); each
 // name keeps the tag it was read under, so a page can tell. Traditional prefers Taiwan's wording to Hong Kong's and Macau's.
 export const WIKIDATA_TAGS: Record<SubdivisionNamesLanguage, readonly string[]> = {
+  fr: [],
   es: ["es"],
   de: ["de"],
   "zh-Hans": ["zh-hans", "zh-cn", "zh-sg", "zh-my"],
   "zh-Hant": ["zh-hant", "zh-tw", "zh-hk", "zh-mo"],
+  ko: [],
 };
 
 // Characters one script writes and the other does not (a heuristic: place names use few of the thousands that differ, and these are

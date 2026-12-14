@@ -1,5 +1,5 @@
 // Writes the subdivision-names entries, @johnmorrisdotca/kuni/subdivision-names/<language>: src/subdivision-names/<language>.ts (the
-// entry) and src/data/subdivision-names/<language>.data.ts (its rows), for Spanish, German, Simplified and Traditional Chinese, and
+// entry) and src/data/subdivision-names/<language>.data.ts (its rows), for Spanish, German, Simplified and Traditional Chinese, French and Korean, and
 // docs/subdivision-names.md (the coverage of each language and each country, and what a native reader should look at).
 // Running it twice leaves the tree as it was.
 //
@@ -27,6 +27,8 @@ const LANGUAGES: readonly { language: SubdivisionNamesLanguage; label: string }[
   { language: "de", label: "German" },
   { language: "zh-Hans", label: "Simplified Chinese" },
   { language: "zh-Hant", label: "Traditional Chinese" },
+  { language: "fr", label: "French" },
+  { language: "ko", label: "Korean" },
 ];
 
 const tidy = (text: string): string =>
@@ -277,7 +279,7 @@ for (const report of reports) {
 }
 doc.push(`
 CLDR marks nearly every subdivision name in these languages \`provisional\`: they are CLDR's own first drafts, many imported from Wikidata, and
-not yet confirmed by its Spanish, German or Chinese committees. They are the best published source and still not a reviewed one.
+not yet confirmed by its French, Spanish, German, Chinese or Korean committees. They are the best published source and still not a reviewed one.
 
 ## By country
 
@@ -364,12 +366,12 @@ for (const report of reports) {
 }
 doc.push(`### Names the same as the English name
 
-Spanish and German share many names with English (Paris, Texas), so this is a list to look at and not a list of mistakes. Counts: ${reports
-  .filter((report) => report.language === "es" || report.language === "de")
+French, Spanish and German share many names with English (Paris, Texas), so this is a list to look at and not a list of mistakes. Counts: ${reports
+  .filter((report) => report.language === "fr" || report.language === "es" || report.language === "de")
   .map((report) => `${report.label} ${report.sameAsEnglish.length} of ${report.named}`)
   .join(", ")}. In the Chinese entries a name with no Chinese character is always left out, so none is the English name.
 `);
-for (const report of reports.filter((one) => one.language === "es" || one.language === "de")) {
+for (const report of reports.filter((one) => one.language === "fr" || one.language === "es" || one.language === "de")) {
   const bySource = new Map<string, number>();
   for (const one of report.sameAsEnglish) bySource.set(one.source, (bySource.get(one.source) ?? 0) + 1);
   doc.push(`- ${report.label}, by source: ${[...bySource].map(([source, count]) => `${source} ${count}`).join(", ")}.`);
