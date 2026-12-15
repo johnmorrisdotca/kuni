@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-15
+
 ### Added
 
 - Subdivision names in French and Korean, as `/subdivision-names/fr` and `/subdivision-names/ko`, from Unicode CLDR 48.2 alone (4,881 and 4,693 of 5,050 named; the rest are `null`). `SubdivisionNamesLanguage` now also accepts `"fr"` and `"ko"`. / 行政区画名にフランス語と韓国語を追加しました（`/subdivision-names/fr`、`/subdivision-names/ko`）。出どころは Unicode CLDR 48.2 だけで、5,050件のうち名前があるのは、それぞれ 4,881件と 4,693件です。残りは `null` です。`SubdivisionNamesLanguage` が `"fr"` と `"ko"` も受け付けます。
