@@ -9,6 +9,7 @@ const TT: SubdivisionTable = {
   country: "TT",
   types: ["borough","municipality"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["municipality","subdivision"]],
   rows: `ARI|Arima|アリマ|1
 CHA|Chaguanas|チャグアナス|1
 CTT|Couva-Tabaquite-Talparo|クーバ＝タバキテ＝タルパロ地域自治体

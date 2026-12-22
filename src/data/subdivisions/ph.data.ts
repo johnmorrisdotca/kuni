@@ -9,6 +9,7 @@ const PH: SubdivisionTable = {
   country: "PH",
   types: ["capital-district","province","region"],
   typesJa: [null,null,null],
+  tags: [["district","subdivision"],["province","subdivision"],["region","subdivision"]],
   rows: `00|Metro Manila|マニラ首都圏|0
 01|Ilocos|イロコス地方|2
 02|Cagayan Valley|カガヤン・バレー地方|2

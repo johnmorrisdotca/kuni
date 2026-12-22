@@ -9,6 +9,7 @@ const MW: SubdivisionTable = {
   country: "MW",
   types: ["district","region"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `BA|Balaka|バラカ|0|S
 BL|Blantyre|ブランタイヤ|0|S
 C|Central|中部州|1

@@ -9,6 +9,7 @@ const ER: SubdivisionTable = {
   country: "ER",
   types: ["region"],
   typesJa: ["地方"],
+  tags: [["region","subdivision"]],
   rows: `AN|Anseba|アンセバ地方|0
 DK|Southern Red Sea|デブバウィ・ケイバハリ地方|0
 DU|Debub|デブブ地方|0

@@ -9,6 +9,7 @@ const AT: SubdivisionTable = {
   country: "AT",
   types: ["city","state"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["state","subdivision"]],
   rows: `1|Burgenland|ブルゲンラント州|1
 2|Carinthia|ケルンテン州|1
 3|Lower Austria|ニーダーエスターライヒ州

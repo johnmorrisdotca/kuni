@@ -9,6 +9,7 @@ const SR: SubdivisionTable = {
   country: "SR",
   types: ["district"],
   typesJa: [null],
+  tags: [["district","subdivision"]],
   rows: `BR|Brokopondo|ブロコポンド|0
 CM|Commewijne|コメウィン地方|0
 CR|Coronie|コロニー|0

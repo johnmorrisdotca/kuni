@@ -9,6 +9,7 @@ const KP: SubdivisionTable = {
   country: "KP",
   types: ["city","municipality","province"],
   typesJa: ["特別市",null,"道"],
+  tags: [["city","subdivision"],["municipality","subdivision"],["province","subdivision"]],
   rows: `01|Pyongyang|平壌|1
 02|South Pyongan|平安南道|2
 03|North Pyongan|平安北道|2

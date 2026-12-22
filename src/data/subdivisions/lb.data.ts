@@ -9,6 +9,7 @@ const LB: SubdivisionTable = {
   country: "LB",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AK|Akkar|アッカール県|0
 AS|North|北レバノン県|0
 BA|Beirut|ベイルート県|0

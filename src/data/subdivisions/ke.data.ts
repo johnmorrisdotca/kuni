@@ -9,6 +9,7 @@ const KE: SubdivisionTable = {
   country: "KE",
   types: ["county"],
   typesJa: [null],
+  tags: [["district","subdivision"]],
   rows: `01|Baringo|バリンゴ|0
 02|Bomet|ボメット|0
 03|Bungoma|ブンゴマ|0

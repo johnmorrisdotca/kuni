@@ -9,6 +9,7 @@ const GQ: SubdivisionTable = {
   country: "GQ",
   types: ["province","region"],
   typesJa: [null,"地方"],
+  tags: [["province","subdivision"],["region","subdivision"]],
   rows: `AN|Annobón|アンノボン県|0|I
 BN|Bioko Norte|北ビオコ県|0|I
 BS|Bioko Sur|南ビオコ県|0|I

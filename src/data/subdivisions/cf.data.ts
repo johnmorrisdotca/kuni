@@ -9,6 +9,7 @@ const CF: SubdivisionTable = {
   country: "CF",
   types: ["prefecture"],
   typesJa: [null],
+  tags: [["prefecture","subdivision"]],
   rows: `AC|Ouham|ウハム州|0
 BB|Bamingui-Bangoran|バミンギ・バンゴラン州|0
 BGF|Bangui|バンギ|0

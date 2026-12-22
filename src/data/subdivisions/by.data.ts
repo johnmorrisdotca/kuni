@@ -9,6 +9,7 @@ const BY: SubdivisionTable = {
   country: "BY",
   types: ["city","region"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["region","subdivision"]],
   rows: `BR|Brest|ブレスト州|1
 HM|Minsk|ミンスク|0
 HO|Homel|ホメリ州|1

@@ -9,6 +9,7 @@ const AO: SubdivisionTable = {
   country: "AO",
   types: ["province"],
   typesJa: [null],
+  tags: [["province","subdivision"]],
   rows: `BGO|Bengo|ベンゴ州|0
 BGU|Benguela|ベンゲラ州|0
 BIE|Bié|ビエ州|0

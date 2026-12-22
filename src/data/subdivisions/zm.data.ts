@@ -9,6 +9,7 @@ const ZM: SubdivisionTable = {
   country: "ZM",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `01|Western|西部州|0
 02|Central|中央州|0
 03|Eastern|東部州|0

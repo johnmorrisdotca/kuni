@@ -23,7 +23,21 @@
     "cjs",
     "browser",
     "node",
-    "itsutsu"
+    "itsutsu",
+    "cities",
+    "capitals",
+    "administrative-divisions",
+    "groupings",
+    "place-search",
+    "search-tags",
+    "island-countries",
+    "国",
+    "国名",
+    "国コード",
+    "都道府県",
+    "行政区画",
+    "首都",
+    "都市"
   ],
   "homepage": "https://johnmorrisdotca.github.io/kuni/",
   "repository": {

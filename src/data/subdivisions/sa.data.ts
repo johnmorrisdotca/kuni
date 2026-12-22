@@ -9,6 +9,7 @@ const SA: SubdivisionTable = {
   country: "SA",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `01|Riyadh|リヤード州|0
 02|Makkah|マッカ州|0
 03|Al Madinah|マディーナ州|0

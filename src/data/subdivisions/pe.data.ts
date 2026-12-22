@@ -9,6 +9,7 @@ const PE: SubdivisionTable = {
   country: "PE",
   types: ["department","province"],
   typesJa: ["県",null],
+  tags: [["subdivision"],["province","subdivision"]],
   rows: `AMA|Amazonas|アマソナス県|0
 ANC|Ancash|アンカシュ県|0
 APU|Apurímac|アプリマク県|0

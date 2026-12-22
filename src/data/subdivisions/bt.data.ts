@@ -9,6 +9,7 @@ const BT: SubdivisionTable = {
   country: "BT",
   types: ["district"],
   typesJa: ["県"],
+  tags: [["district","subdivision"]],
   rows: `11|Paro|パロ県|0
 12|Chukha|チュカ県|0
 13|Haa|ハ県|0

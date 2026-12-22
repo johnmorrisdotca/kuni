@@ -9,6 +9,7 @@ const SE: SubdivisionTable = {
   country: "SE",
   types: ["county"],
   typesJa: ["県"],
+  tags: [["district","subdivision"]],
   rows: `AB|Stockholm|ストックホルム県|0
 AC|Västerbotten|ヴェステルボッテン県|0
 BD|Norrbotten|ノールボッテン県|0

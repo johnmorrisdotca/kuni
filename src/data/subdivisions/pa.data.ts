@@ -9,6 +9,7 @@ const PA: SubdivisionTable = {
   country: "PA",
   types: ["province"],
   typesJa: ["県"],
+  tags: [["province","subdivision"]],
   rows: `1|Bocas del Toro|ボカス・デル・トーロ県|0
 10|West Panamá|西パナマ県|0
 2|Coclé|コクレ県|0

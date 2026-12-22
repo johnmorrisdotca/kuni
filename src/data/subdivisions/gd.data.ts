@@ -9,6 +9,7 @@ const GD: SubdivisionTable = {
   country: "GD",
   types: ["parish"],
   typesJa: ["教区"],
+  tags: [["subdivision"]],
   rows: `01|Saint Andrew|セント・アンドリュー教区|0
 02|Saint David|セント・デイヴィッド教区|0
 03|Saint George|セント・ジョージ教区|0

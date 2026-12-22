@@ -9,6 +9,7 @@ const NP: SubdivisionTable = {
   country: "NP",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `P1|Province 1|第一州|0
 P2|Province 2|マデシ州|0
 P3|Province 3|第三州|0

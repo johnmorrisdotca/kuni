@@ -9,6 +9,7 @@ const TJ: SubdivisionTable = {
   country: "TJ",
   types: ["capital-district","region"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `DU|Dushanbe|ドゥシャンベ|0
 GB|Gorno-Badakhshan|ゴルノ・バダフシャン自治州|1
 KT|Khatlon|ハトロン州|1

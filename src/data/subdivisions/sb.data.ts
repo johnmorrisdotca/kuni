@@ -9,6 +9,7 @@ const SB: SubdivisionTable = {
   country: "SB",
   types: ["city","province"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["province","subdivision"]],
   rows: `CE|Central|中央州|1
 CH|Choiseul|チョイスル州|1
 CT|Honiara|ホニアラ|0

@@ -9,6 +9,7 @@ const UA: SubdivisionTable = {
   country: "UA",
   types: ["city","oblast","republic"],
   typesJa: [null,"州","自治共和国"],
+  tags: [["city","subdivision"],["subdivision"],["subdivision"]],
   rows: `05|Vinnytsia Oblast|ヴィーンヌィツャ州|1|||||Vinnychchyna
 07|Volyn Oblast|ヴォルィーニ州|1|||||Volyn
 09|Luhansk Oblast|ルハーンシク州|1|||||Luhanshchyna

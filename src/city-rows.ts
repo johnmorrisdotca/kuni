@@ -1,6 +1,8 @@
 // What the city tiers are made of: a row as scripts/build-data.ts writes it (src/data/cities-<tier>.data.ts), and
 // the one function that makes the public City of it. Not an entry of its own; every tier entry and the core share it.
 
+import { CITY_TAGS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import { CITY_CONTINENTS } from "./data/city-continents.data";
 import { readingOfName } from "./ja-reading";
 import { jaShortOf } from "./ja-short";
@@ -38,6 +40,8 @@ type CitySource = "wikidata" | "natural-earth" | "kuni";
  * ```
  */
 interface City {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** Stable, the same in every tier and every release: the Wikidata item, "Q90" for Paris, or "ne:<number>" for a place only Natural Earth has. An id that stops being a city's (merged, or removed) is still answered by `citySet(...).byId`, with the record it was merged into. */
   id: string;
   /**
@@ -247,6 +251,7 @@ const freezeCity = (row: CityRow, reading: string | null = null, place: CityPlac
     ...(place.timeZone === null ? {} : { timeZone: place.timeZone, timeZoneEstimated: place.timeZoneEstimated }),
     ...(place.elevation === null ? {} : { elevation: place.elevation }),
     capital: capital === 1 ? "national" : capital === 2 ? "subdivision" : capital === 3 ? "alternate" : null,
+    tags: CITY_TAGS[capital],
     capitalOf: Object.freeze(capitalOf === null ? [] : capitalOf.split(" ")),
     source: Object.freeze({
       point: sources & 4 ? "natural-earth" : "wikidata",
@@ -270,7 +275,7 @@ const freezeCity = (row: CityRow, reading: string | null = null, place: CityPlac
 };
 
 /**
- * A city in a country's light list (@johnmorrisdotca/kuni/cities/names-<code>): its id and names only, for a picker
+ * A city in a country's light list (@johnmorrisdotca/kuni/cities/names-<code>): its id, names and tags, for a picker
  * to show before it fetches the rest, and whether it is one of the country's major cities (its capital, or one of its
  * first twenty, ranked by the urban area each heads).
  *
@@ -283,6 +288,8 @@ const freezeCity = (row: CityRow, reading: string | null = null, place: CityPlac
  * ```
  */
 interface CityName {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** The city's id, as `City.id`. */
   id: string;
   /** Its names, as `City.name`. */
@@ -291,8 +298,8 @@ interface CityName {
   major: boolean;
 }
 
-/** A light list written as columns (the id and name columns of CityColumns, and one digit each for major). */
-const namesOf = (columns: Pick<CityColumns, "id" | "en" | "ja" | "native" | "reading"> & { major: string }): readonly CityName[] => {
+/** A light list as columns, with one digit per city packing the major flag and capital role. */
+const namesOf = (columns: Pick<CityColumns, "id" | "en" | "ja" | "native" | "reading"> & { flags: string }): readonly CityName[] => {
   const en = columns.en.split("|");
   const reading = columns.reading.split("|");
   const ja = columns.ja.split("|");
@@ -301,11 +308,13 @@ const namesOf = (columns: Pick<CityColumns, "id" | "en" | "ja" | "native" | "rea
   return Object.freeze(
     columns.id.split(",").map((id, at) => {
       const raw = idOf(id);
+      const flags = Number(columns.flags[at]);
 
       return Object.freeze({
         id: typeof raw === "number" ? `Q${raw}` : raw,
         name: Object.freeze({ en: en[at]!, ...(ja[at] === "" ? {} : { ja: ja[at]!, jaShort: jaShortOf(ja[at]!), ...readingOf(reading[at] === "" || reading[at] === undefined ? null : reading[at]!, ja[at]!) }), ...(native[at] === "" ? {} : { native: native[at]! }) }),
-        major: columns.major[at] === "1",
+        major: (flags & 1) === 1,
+        tags: CITY_TAGS[(flags >> 1) as CityRow[11]],
       });
     }),
   );

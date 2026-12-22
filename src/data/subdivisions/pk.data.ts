@@ -9,6 +9,7 @@ const PK: SubdivisionTable = {
   country: "PK",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `BA|Balochistan|バローチスターン州|0
 GB|Gilgit-Baltistan|ギルギット・バルティスタン州
 IS|Islamabad|イスラーマーバード首都圏

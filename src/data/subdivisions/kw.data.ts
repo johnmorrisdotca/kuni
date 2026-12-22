@@ -9,6 +9,7 @@ const KW: SubdivisionTable = {
   country: "KW",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AH|Al Ahmadi|アハマディ県|0
 FA|Al Farwaniyah|ファルワーニーヤ県|0
 HA|Hawalli|ハワリ県|0

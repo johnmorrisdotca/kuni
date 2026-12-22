@@ -9,6 +9,7 @@ const MN: SubdivisionTable = {
   country: "MN",
   types: ["capital-district","province"],
   typesJa: [null,"県"],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `035|Orkhon|オルホン県|1
 037|Darkhan-Uul|ダルハン・オール県|1
 039|Khentii|ヘンティー県|1

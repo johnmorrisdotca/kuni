@@ -9,6 +9,7 @@ const LA: SubdivisionTable = {
   country: "LA",
   types: ["province"],
   typesJa: [null],
+  tags: [["province","subdivision"]],
   rows: `AT|Attapeu|アッタプー県|0
 BK|Bokeo|ボーケーオ県|0
 BL|Bolikhamsai|ボーリカムサイ県|0

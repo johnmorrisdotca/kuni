@@ -9,6 +9,7 @@ const TG: SubdivisionTable = {
   country: "TG",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `C|Centrale|中央州|0
 K|Kara|カラ州|0
 M|Maritime|沿岸州|0

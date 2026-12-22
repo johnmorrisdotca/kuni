@@ -9,6 +9,7 @@ const SH: SubdivisionTable = {
   country: "SH",
   types: [],
   typesJa: [],
+  tags: [],
   rows: `AC|Ascension Island|アセンション島
 HL|Saint Helena|セントヘレナ
 TA|Tristan da Cunha|トリスタン・ダ・クーニャ`,

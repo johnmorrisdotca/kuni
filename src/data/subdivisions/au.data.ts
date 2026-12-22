@@ -9,6 +9,7 @@ const AU: SubdivisionTable = {
   country: "AU",
   types: ["state","territory"],
   typesJa: ["州",null],
+  tags: [["state","subdivision"],["subdivision","territory"]],
   rows: `ACT|Australian Capital Territory|オーストラリア首都特別地域|1
 NSW|New South Wales|ニューサウスウェールズ州|0
 NT|Northern Territory|ノーザンテリトリー|1

@@ -9,6 +9,7 @@ const UM: SubdivisionTable = {
   country: "UM",
   types: ["territory"],
   typesJa: [null],
+  tags: [["subdivision","territory"]],
   rows: `67|Johnston Atoll|ジョンストン島|0
 71|Midway Atoll|ミッドウェー島|0
 76|Navassa Island|ナヴァッサ島|0

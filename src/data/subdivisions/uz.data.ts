@@ -9,6 +9,7 @@ const UZ: SubdivisionTable = {
   country: "UZ",
   types: ["capital-district","region","republic"],
   typesJa: [null,"州","共和国"],
+  tags: [["district","subdivision"],["region","subdivision"],["subdivision"]],
   rows: `AN|Andijan|アンディジャン州|1
 BU|Bukhara|ブハラ州|1
 FA|Fergana|フェルガナ州|1

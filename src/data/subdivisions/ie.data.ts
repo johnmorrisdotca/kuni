@@ -9,6 +9,7 @@ const IE: SubdivisionTable = {
   country: "IE",
   types: ["county","province"],
   typesJa: ["州",null],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `C|Connacht|コノート|1
 CE|Clare|クレア州|0|M
 CN|Cavan|キャバン州|0|U

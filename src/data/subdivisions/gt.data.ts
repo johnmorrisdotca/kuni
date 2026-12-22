@@ -9,6 +9,7 @@ const GT: SubdivisionTable = {
   country: "GT",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `01|Guatemala|グアテマラ県|0
 02|El Progreso|エル・プログレソ県|0
 03|Sacatepéquez|サカテペケス県|0

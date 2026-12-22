@@ -9,6 +9,7 @@ const VC: SubdivisionTable = {
   country: "VC",
   types: ["parish"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `01|Charlotte|シャーロット教区|0
 02|Saint Andrew|セント・アンドリュー教区|0
 03|Saint David|セント・デイヴィッド教区|0

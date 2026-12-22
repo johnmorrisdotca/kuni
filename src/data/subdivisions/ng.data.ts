@@ -9,6 +9,7 @@ const NG: SubdivisionTable = {
   country: "NG",
   types: ["state"],
   typesJa: [null],
+  tags: [["state","subdivision"]],
   rows: `AB|Abia|アビア州|0
 AD|Adamawa|アダマワ州|0
 AK|Akwa Ibom|アクワ・イボム州|0

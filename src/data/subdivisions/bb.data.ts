@@ -9,6 +9,7 @@ const BB: SubdivisionTable = {
   country: "BB",
   types: ["parish"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `01|Christ Church|クライスト・チャーチ|0
 02|Saint Andrew|セント・アンドリュー|0
 03|Saint George|セント・ジョージ|0

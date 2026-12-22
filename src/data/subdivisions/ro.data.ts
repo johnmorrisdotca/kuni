@@ -9,6 +9,7 @@ const RO: SubdivisionTable = {
   country: "RO",
   types: ["county","region"],
   typesJa: [null,"県"],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `AB|Alba|アルバ県|0
 AG|Argeș|アルジェシュ県|0
 AR|Arad|アラド県|0

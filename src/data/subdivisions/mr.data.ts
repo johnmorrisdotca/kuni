@@ -9,6 +9,7 @@ const MR: SubdivisionTable = {
   country: "MR",
   types: ["region"],
   typesJa: [null],
+  tags: [["region","subdivision"]],
   rows: `01|Hodh Ech Chargui|ホズ・エッ・シャルギ州|0
 02|Hodh El Gharbi|ホズ・エル・ガルビ州|0
 03|Assaba|アサバ州|0

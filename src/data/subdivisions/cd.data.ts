@@ -9,6 +9,7 @@ const CD: SubdivisionTable = {
   country: "CD",
   types: ["capital-district","district","province"],
   typesJa: [null,"州","州"],
+  tags: [["district","subdivision"],["district","subdivision"],["province","subdivision"]],
   rows: `BC|Bas-Congo|コンゴ中央州|2
 BU|Bas-Uélé|低ウエレ州|2
 EQ|Équateur|赤道州|2

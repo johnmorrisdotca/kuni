@@ -9,6 +9,7 @@ const MG: SubdivisionTable = {
   country: "MG",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `A|Toamasina|トアマシナ州|0
 D|Antsiranana|アンツィラナナ州|0
 F|Fianarantsoa|フィアナランツァ州|0

@@ -9,6 +9,7 @@ const LV: SubdivisionTable = {
   country: "LV",
   types: ["city","municipality"],
   typesJa: [null,null],
+  tags: [["city","subdivision"],["municipality","subdivision"]],
   rows: `002|Aizkraukle|アイズクラウクレ|1
 007|Alūksne|アルークスネ|1
 011|Ādaži|アーダジ|1

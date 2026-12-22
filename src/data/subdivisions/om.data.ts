@@ -9,6 +9,7 @@ const OM: SubdivisionTable = {
   country: "OM",
   types: ["governorate"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `BJ|Janub al Batinah|南バーティナ地方|0|||BA
 BS|Shamal al Batinah|北バーティナ地方|0|||BA
 BU|Al Buraimi|ブライミ特別行政区|0

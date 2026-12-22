@@ -9,6 +9,7 @@ const MV: SubdivisionTable = {
   country: "MV",
   types: ["atoll","capital-district"],
   typesJa: [null,null],
+  tags: [["island","subdivision"],["district","subdivision"]],
   rows: `00|Alif Dhaal|アリフ・ダール環礁区|0
 01|Addu|アッドゥ環礁|0
 02|Alif Alif|アリフ・アリフ・アトル|0

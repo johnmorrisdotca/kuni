@@ -9,6 +9,7 @@ const BW: SubdivisionTable = {
   country: "BW",
   types: ["city","district"],
   typesJa: [null,"地区"],
+  tags: [["city","subdivision"],["district","subdivision"]],
   rows: `CE|Central|セントラル地区|1
 CH|Chobe|チョベ地区|1
 FR|Francistown|フランシスタウン|0

@@ -9,6 +9,7 @@ const AL: SubdivisionTable = {
   country: "AL",
   types: ["county"],
   typesJa: ["州"],
+  tags: [["district","subdivision"]],
   rows: `01|Berat County|ベラト州|0
 02|Durrës County|ドゥラス州|0
 03|Elbasan County|エルバサン州|0

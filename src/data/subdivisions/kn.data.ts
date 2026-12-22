@@ -9,6 +9,7 @@ const KN: SubdivisionTable = {
   country: "KN",
   types: ["parish","state"],
   typesJa: [null,null],
+  tags: [["subdivision"],["state","subdivision"]],
   rows: `01|Christ Church Nichola Town|キリスト・チャーチ・ニコラ・タウン教区|0|K
 02|Saint Anne Sandy Point|セントアン・サンディポイント|0|K
 03|Saint George Basseterre|セントジョージ・バセテール|0|K

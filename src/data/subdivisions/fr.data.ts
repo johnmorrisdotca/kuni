@@ -9,6 +9,7 @@ const FR: SubdivisionTable = {
   country: "FR",
   types: ["capital-district","department","region","territory"],
   typesJa: [null,"県",null,null],
+  tags: [["district","subdivision"],["subdivision"],["region","subdivision"],["subdivision","territory"]],
   rows: `01|Ain|アン県|1|ARA
 02|Aisne|エーヌ県|1|HDF
 03|Allier|アリエ県|1|ARA

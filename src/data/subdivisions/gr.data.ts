@@ -9,6 +9,7 @@ const GR: SubdivisionTable = {
   country: "GR",
   types: ["autonomous-region","region"],
   typesJa: [null,null],
+  tags: [["region","subdivision"],["region","subdivision"]],
   rows: `69|Mount Athos|アトス山|0
 A|East Macedonia and Thrace|東マケドニア・トラキア|1
 B|Central Macedonia|中央マケドニア|1

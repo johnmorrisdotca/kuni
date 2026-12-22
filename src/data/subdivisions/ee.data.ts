@@ -9,6 +9,7 @@ const EE: SubdivisionTable = {
   country: "EE",
   types: ["city","county","municipality"],
   typesJa: [null,"県",null],
+  tags: [["city","subdivision"],["district","subdivision"],["municipality","subdivision"]],
   rows: `130|Alutaguse||2|45
 141|Anija||2|37
 142|Antsla||2|87

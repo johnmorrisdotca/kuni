@@ -9,6 +9,7 @@ const GW: SubdivisionTable = {
   country: "GW",
   types: ["city","province","region"],
   typesJa: [null,null,"州"],
+  tags: [["city","subdivision"],["province","subdivision"],["region","subdivision"]],
   rows: `BA|Bafatá|バファタ州|2|L
 BL|Bolama|ボラマ州|2|S
 BM|Biombo|ビオンボ州|2|N

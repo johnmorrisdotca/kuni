@@ -9,6 +9,7 @@ const KZ: SubdivisionTable = {
   country: "KZ",
   types: ["capital-district","city","region"],
   typesJa: [null,null,"州"],
+  tags: [["district","subdivision"],["city","subdivision"],["region","subdivision"]],
   rows: `10|Abay oblysy|アバイ州|2
 11|Aqmola oblysy|アクモラ州|2
 15|Aqtöbe oblysy|アクトベ州|2

@@ -9,6 +9,7 @@ const FM: SubdivisionTable = {
   country: "FM",
   types: ["state"],
   typesJa: ["州"],
+  tags: [["state","subdivision"]],
   rows: `KSA|Kosrae|コスラエ州|0
 PNI|Pohnpei|ポンペイ州|0
 TRK|Chuuk|チューク州|0

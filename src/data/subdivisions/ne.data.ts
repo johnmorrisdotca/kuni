@@ -9,6 +9,7 @@ const NE: SubdivisionTable = {
   country: "NE",
   types: ["city","region"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["region","subdivision"]],
   rows: `1|Agadez|アガデス州|1
 2|Diffa|ディファ州|1
 3|Dosso|ドッソ州|1

@@ -4,6 +4,8 @@
 // (with the dates they joined and left), well-known informal groupings (the Middle East, the Balkans, Scandinavia),
 // and regions inside a country (Japan's eight 地方, the US Census regions). docs/groupings.md says what each follows.
 
+import { GROUPING_TAGS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import { GROUPING_ROWS } from "./data/groupings.data";
 import { standing } from "./grouping-days";
 import type { GroupingRow } from "./rows";
@@ -107,6 +109,8 @@ interface GroupingSource {
  * ```
  */
 interface Grouping {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** A stable id in kebab case: "eu", "m49-030", "continent-as", "jp-kanto". */
   id: string;
   /** What kind of grouping it is. */
@@ -185,6 +189,7 @@ interface GroupingDateOptions {
 
 const expand = (row: GroupingRow): Grouping => {
   const grouping: Grouping = {
+    tags: row.kind === "membership" ? GROUPING_TAGS.membership : row.kind === "informal" ? GROUPING_TAGS.informal : GROUPING_TAGS.geographic,
     id: row.id,
     kind: row.kind,
     name: Object.freeze({ en: row.en, ja: row.ja }),

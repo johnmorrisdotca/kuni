@@ -9,6 +9,7 @@ const ML: SubdivisionTable = {
   country: "ML",
   types: ["capital-district","region"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `1|Kayes|カイ州|1
 10|Taoudénit|タウデニ州|1
 2|Koulikoro|クリコロ州|1

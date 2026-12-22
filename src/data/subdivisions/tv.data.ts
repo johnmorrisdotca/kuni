@@ -9,6 +9,7 @@ const TV: SubdivisionTable = {
   country: "TV",
   types: ["city"],
   typesJa: [null],
+  tags: [["city","subdivision"]],
   rows: `FUN|Funafuti|フナフティ島|0
 NIT|Niutao|ニウタオ島
 NKF|Nukufetau|ヌクフェタウ環礁

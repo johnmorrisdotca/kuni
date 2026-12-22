@@ -1,12 +1,12 @@
 // The entry @johnmorrisdotca/kuni/places: the questions a place chooser asks, as pure functions over kuni's data. Which
 // countries are on a continent (from the groupings), and what a person's text finds among countries and cities, in English,
-// Japanese or the place's own language. It draws nothing: a page builds its own chooser on these.
+// Japanese or the place's own language, or by a kind of place. It draws nothing.
 
 import { citiesOf, citySet, loadCities } from "./cities";
 import { rankingPopulation } from "./rank";
 import type { City, CityTier } from "./cities";
 import { CONTINENTS } from "./types";
-import type { Continent, Country } from "./types";
+import type { Continent, Country, Subdivision } from "./types";
 import { country, countries } from "./index";
 import { facts } from "./facts";
 import { fold } from "./fold";
@@ -14,6 +14,13 @@ import { startKey } from "./city-start";
 import type { CityName } from "./city-rows";
 import { CITY_NAME_LOADERS, CITY_START_LOADERS } from "./data/city-start-loaders.data";
 import { groupings, membersOf } from "./groupings";
+import type { Grouping } from "./groupings";
+import { loadSubdivisions } from "./load";
+import type { ReservedPlace } from "./reserved";
+import type { WithdrawnCountry } from "./withdrawn";
+import { CITY_TAGS, COUNTRY_TAG_GROUPS, GROUPING_TAGS, RESERVED_TAGS, SUBDIVISION_TAG_IDS, WITHDRAWN_TAGS } from "./data/place-tags.data";
+import { TAGS, TAG_LANGUAGES } from "./tags";
+import type { PlaceTagId } from "./tags";
 
 /**
  * A continent as the groupings name it.
@@ -76,7 +83,7 @@ const countriesOf = (continent: string): readonly Country[] => {
 };
 
 /**
- * One result of `searchPlaces`: a country, or a city.
+ * One result of `searchPlaces`, with its record and matching label.
  *
  * @example
  * ```ts
@@ -86,23 +93,32 @@ const countriesOf = (continent: string): readonly Country[] => {
  * console.log(value);
  * ```
  */
-type PlaceHit =
-  | {
-      /** A country. */
-      kind: "country";
-      /** The name in the language asked for, English where there is none. */
-      label: string;
-      /** The country. */
-      country: Country;
-    }
-  | {
-      /** A city. */
-      kind: "city";
-      /** The name in the language asked for, English where there is none. */
-      label: string;
-      /** The city. */
-      city: City;
-    };
+type PlaceHit = {
+  /** The name in the language asked for, English where there is none. */
+  label: string;
+  /** The record's kind tags, including broader tags. */
+  tags: readonly PlaceTagId[];
+} & (
+  | { kind: "country"; country: Country }
+  | { kind: "city"; city: City }
+  | { kind: "subdivision"; subdivision: Subdivision }
+  | { kind: "withdrawn"; withdrawn: WithdrawnCountry }
+  | { kind: "reserved"; reserved: ReservedPlace }
+  | { kind: "grouping"; grouping: Grouping }
+);
+
+/**
+ * A record kind available in the place catalogue.
+ *
+ * @example
+ * ```ts
+ * import { searchPlaces, type PlaceKind } from "@johnmorrisdotca/kuni/places";
+ *
+ * const kinds: PlaceKind[] = ["grouping"];
+ * console.log((await searchPlaces("European Union", { kinds }))[0].kind); // "grouping"
+ * ```
+ */
+type PlaceKind = PlaceHit["kind"];
 
 /**
  * What `searchPlaces` may be asked.
@@ -122,12 +138,16 @@ interface SearchPlacesOptions {
   limit?: number;
   /** The tiers of cities to search: the capitals, the cities of a million or more and of 100,000 or more by default. `"15k"` fetches every country's file. */
   tiers?: readonly CityTier[];
-  /** Search the cities of this country only (every tier, loaded on its own), and no countries. */
+  /** Search one country’s cities (every tier) and, when selected by kind or tag, its subdivisions. */
   country?: string;
+  /** Search these record kinds. Defaults to countries and cities, plus the kinds named by a tag phrase or filter. */
+  kinds?: readonly PlaceKind[];
+  /** Keep records with any of these tag IDs. With blank text, browse the selected tags. */
+  tag?: PlaceTagId | readonly PlaceTagId[];
   /**
    * "anywhere" (the default) finds the text anywhere in a name. "start" finds it only at the start of a name or of a
    * word in it (New York for "york"), and so fetches only the part of the capitals and of the 100k tier that
-   * holds such names (a few kilobytes, not the whole tier): the right one for a box that searches as somebody types.
+   * holds such names for name queries. A tag phrase can load the tiers that contain its matches.
    */
   match?: "anywhere" | "start";
 }
@@ -135,85 +155,217 @@ interface SearchPlacesOptions {
 const LIMIT = 20;
 const DEFAULT_TIERS: readonly CityTier[] = Object.freeze(["capitals", "1m", "100k"] as const);
 
+// Index the tag vocabulary once so each query can look up a folded phrase directly.
+const TAG_SEARCH_TERMS = new Map<string, Set<PlaceTagId>>();
+for (const tag of TAGS) {
+  const terms = [tag.id, tag.reading, ...TAG_LANGUAGES.flatMap((lang) => [tag[lang], ...tag.search[lang]])];
+  for (const term of terms) {
+    const key = fold(term);
+    const ids = TAG_SEARCH_TERMS.get(key) ?? new Set<PlaceTagId>();
+    ids.add(tag.id);
+    TAG_SEARCH_TERMS.set(key, ids);
+  }
+}
+
 /**
- * What a person typed, found among countries and cities, best first. Names are compared folded (case, accents, width and
- * kana set aside, as `fold` does) over the English, Japanese and native names, and over kana readings when available.
- * A match is ranked: the whole name, then the
- * start of the name, then the start of a word in it, then anywhere in it; among equal matches the more populous place
- * comes first. Only the tiers asked for are loaded (by default the capitals and the cities of 100,000 or more); with
- * `country`, that country's cities, every tier, and no countries.
+ * Resolve a whole tag phrase using the same rules as place search.
  *
- * @param text - What somebody typed; empty or all punctuation finds nothing.
- * @param options - The language of the labels, how many, and which cities to look in.
- * @returns The hits, countries and cities mixed, best first.
+ * @param text - A tag ID, name, reading or search term.
+ * @returns The matching tag IDs, in vocabulary order.
+ * @example
+ * ```ts
+ * import { placeTagsMatching } from "@johnmorrisdotca/kuni/places";
+ * console.log(placeTagsMatching("island countries")[0]); // "island-country"
+ * ```
+ */
+const placeTagsMatching = (text: string): readonly PlaceTagId[] =>
+  [...(TAG_SEARCH_TERMS.get(fold(text)) ?? [])];
+
+const KIND_TAGS: Record<PlaceKind, ReadonlySet<PlaceTagId>> = {
+  country: new Set(COUNTRY_TAG_GROUPS.flatMap(([, tags]) => [...tags])),
+  city: new Set(CITY_TAGS.flat()),
+  subdivision: new Set(SUBDIVISION_TAG_IDS),
+  withdrawn: new Set(WITHDRAWN_TAGS),
+  reserved: new Set(Object.values(RESERVED_TAGS).flat()),
+  grouping: new Set(Object.values(GROUPING_TAGS).flat()),
+};
+
+interface ScoredPlace {
+  hit: PlaceHit;
+  score: number;
+  population: number;
+  length: number;
+  level: number;
+}
+
+const matchingPlaces = async (text: string, options: SearchPlacesOptions, browse: boolean): Promise<ScoredPlace[]> => {
+  const typed = typeof text === "string" ? text.trim() : "";
+  const wanted = fold(typed);
+  if (wanted === "" && typed !== "") return [];
+  const queryTags = TAG_SEARCH_TERMS.get(wanted);
+  const filter = typeof options.tag === "string" ? [options.tag] : options.tag;
+  if (wanted === "" && !browse && filter === undefined) return [];
+  const lang = options.lang === "ja" ? "ja" : "en";
+  const inCountry = typeof options.country === "string" ? options.country : null;
+  const fromStart = options.match === "start";
+  const kinds = (options.kinds ?? (Object.keys(KIND_TAGS) as PlaceKind[])).filter((kind) => {
+    if (inCountry !== null && kind !== "city" && kind !== "subdivision") return false;
+    const tags = KIND_TAGS[kind];
+    if (tags === undefined || (filter !== undefined && !filter.some((id) => tags.has(id)))) return false;
+    return options.kinds !== undefined || filter !== undefined || (browse && wanted === "")
+      || kind === "country" || kind === "city" || [...(queryTags ?? [])].some((id) => tags.has(id));
+  });
+  const label = (names: { en: string; ja?: string | null }): string => names[lang] ?? names.en;
+  const scored: ScoredPlace[] = [];
+  const consider = (hit: PlaceHit, names: readonly (string | null | undefined)[], population = 0, level = 0): void => {
+    if (filter !== undefined && !hit.tags.some((id) => filter.includes(id))) return;
+    const tagged = hit.tags.some((id) => queryTags?.has(id));
+    let score = wanted === "" || tagged ? 1 : Infinity;
+    let length = 0;
+    if (wanted !== "") {
+      for (const name of names) {
+        if (!name) continue;
+        const folded = fold(name);
+        const at = folded.indexOf(wanted);
+        if (at < 0) continue;
+        const here = folded === wanted ? 0 : at === 0 ? 2 : folded.includes(` ${wanted}`) ? 3 : 4;
+        if (here < score || (here === score && folded.length < length)) {
+          score = here;
+          length = folded.length;
+        }
+      }
+    }
+    if (score === Infinity || (fromStart && score === 4)) return;
+    scored.push({ hit, score, population, length, level });
+  };
+
+  if (kinds.includes("country")) {
+    for (const one of countries()) {
+      consider({ kind: "country", label: label(one.name), tags: one.tags, country: one },
+        [one.name.en, one.name.ja, one.reading, one.name.local, one.alpha2, one.alpha3], facts(one.alpha2)?.population ?? 0);
+    }
+  }
+
+  if (kinds.includes("city")) {
+    const matchingCityTag = [...(queryTags ?? [])].some((id) => KIND_TAGS.city.has(id));
+    const capitalOnly = [filter, queryTags].some((ids) => {
+      const cityTags = [...(ids ?? [])].filter((id) => KIND_TAGS.city.has(id));
+      return cityTags.length > 0 && !cityTags.includes("city");
+    });
+    // The capitals tier includes every capital. Keep the usual name shards for the other tiers when possible.
+    const tierCities = async (tier: CityTier): Promise<readonly City[]> => {
+      const full = wanted === "" || !fromStart || (matchingCityTag && (options.tiers !== undefined || !capitalOnly || tier === "capitals"));
+      if (!full && (tier === "capitals" || tier === "100k")) {
+        const key = startKey(wanted);
+        const load = key === null ? undefined : CITY_START_LOADERS[tier][key];
+        return load === undefined ? [] : (await load()).CITIES;
+      }
+      return (await loadCities(tier)).cities;
+    };
+    const tiers = wanted === "" && capitalOnly && options.tiers === undefined ? ["capitals"] as const : options.tiers ?? DEFAULT_TIERS;
+    const cities = inCountry !== null
+      ? (await citiesOf(inCountry)) ?? []
+      : citySet(...(await Promise.all(tiers.map(tierCities)))).cities;
+
+    for (const city of cities) {
+      consider({ kind: "city", label: label(city.name), tags: city.tags, city },
+        [city.name.en, city.name.ja, city.name.jaReading, city.name.native], rankingPopulation(city));
+    }
+  }
+
+  if (kinds.includes("subdivision")) {
+    const list = inCountry !== null
+      ? (await loadSubdivisions(inCountry)) ?? []
+      : (await import("./subdivisions.js")).allSubdivisions();
+    for (const subdivision of list) {
+      consider({ kind: "subdivision", label: label(subdivision.name), tags: subdivision.tags, subdivision },
+        [subdivision.name.en, subdivision.name.ja, subdivision.reading, subdivision.code, ...(subdivision.aliases ?? []), ...(subdivision.formerNames ?? [])], 0, subdivision.level);
+    }
+  }
+  if (kinds.includes("withdrawn")) {
+    for (const one of (await import("./withdrawn.js")).withdrawnCountries()) {
+      consider({ kind: "withdrawn", label: label(one.name), tags: one.tags, withdrawn: one }, [one.name.en, one.name.ja, one.code, one.alpha2, one.alpha3]);
+    }
+  }
+  if (kinds.includes("reserved")) {
+    for (const reserved of (await import("./reserved.js")).reservedPlaces()) {
+      consider({ kind: "reserved", label: label(reserved.name), tags: reserved.tags, reserved }, [reserved.name.en, reserved.name.ja, reserved.id, reserved.code, reserved.alpha3]);
+    }
+  }
+  if (kinds.includes("grouping")) {
+    for (const grouping of groupings()) {
+      consider({ kind: "grouping", label: label(grouping.name), tags: grouping.tags, grouping },
+        [grouping.name.en, grouping.name.ja, grouping.shortName?.en, grouping.shortName?.ja, grouping.reading, grouping.id]);
+    }
+  }
+
+  return scored;
+};
+
+/**
+ * Find places by name, code or tag. Names use the existing case, accent, width and kana folding.
+ * A tag phrase can be an ID, a name, a Japanese reading or a synonym in any catalogue language.
+ * Exact names and codes come first. Kind matches rank by population or subdivision level, then catalogue order.
+ *
+ * @param text - A name, code or tag phrase. Blank text browses with a tag filter.
+ * @param options - Label language, result limit, kinds, tags and city loading options.
+ * @returns The matching places, best first.
  * @example
  * ```ts
  * import { searchPlaces } from "@johnmorrisdotca/kuni/places";
  *
  * const found = await searchPlaces("paris");
- * console.log(found[0].kind);                                 // "city"
- * console.log(found.some((one) => one.kind === "city" && one.city.country === "FR")); // true
- * console.log((await searchPlaces("にほん", { lang: "ja" }))[0].label); // "日本"
- * console.log((await searchPlaces("  ")).length);             // 0
+ * console.log(found[0].kind); // "city"
+ * console.log((await searchPlaces("national capitals"))[0].tags.includes("national-capital")); // true
  * ```
  */
 const searchPlaces = async (text: string, options: SearchPlacesOptions = {}): Promise<PlaceHit[]> => {
-  const wanted = fold(typeof text === "string" ? text : "");
-  if (wanted === "") return [];
-  const lang = options.lang === "ja" ? "ja" : "en";
   const limit = Number.isFinite(options.limit) ? Math.max(1, Math.min(100, Math.floor(options.limit!))) : LIMIT;
-  const inCountry = typeof options.country === "string" ? options.country : null;
-  const fromStart = options.match === "start";
-  // From the start of a word, the capitals and the 100k tier are fetched in the part of the text's first letter only.
-  const tierCities = async (tier: CityTier): Promise<readonly City[]> => {
-    if (fromStart && (tier === "capitals" || tier === "100k")) {
-      const key = startKey(wanted);
-      const load = key === null ? undefined : CITY_START_LOADERS[tier][key];
-
-      return load === undefined ? [] : (await load()).CITIES;
-    }
-
-    return (await loadCities(tier)).cities;
-  };
-  const cities: readonly City[] = inCountry !== null ? ((await citiesOf(inCountry)) ?? []) : citySet(...(await Promise.all((options.tiers ?? DEFAULT_TIERS).map(tierCities)))).cities;
-
-  const scored: { hit: PlaceHit; score: number; population: number; length: number; order: number }[] = [];
-  const consider = (hit: PlaceHit, names: readonly (string | undefined)[], population: number | null, order: number): void => {
-    let score = Infinity;
-    let length = 0;
-    for (const name of names) {
-      if (name === undefined || name === "") continue;
-      const folded = fold(name);
-      const at = folded.indexOf(wanted);
-      if (at < 0) continue;
-      const here = folded === wanted ? 0 : at === 0 ? 1 : folded.includes(` ${wanted}`) ? 2 : 3;
-      if (here < score || (here === score && folded.length < length)) {
-        score = here;
-        length = folded.length;
-      }
-    }
-    if (score !== Infinity && !(fromStart && score === 3)) scored.push({ hit, score, population: population ?? 0, length, order });
-  };
-  let order = 0;
-  if (inCountry === null) {
-    for (const one of countries()) {
-      consider({ kind: "country", label: one.name[lang] ?? one.name.en, country: one }, [one.name.en, one.name.ja, one.reading, one.name.local, one.alpha2, one.alpha3], facts(one.alpha2)?.population ?? null, order);
-      order += 1;
-    }
-  }
-  // A city ranks by its metropolitan area's people where it has one: Vancouver before Surrey.
-  for (const city of cities) {
-    consider({ kind: "city", label: city.name[lang] ?? city.name.en, city }, [city.name.en, city.name.ja, city.name.jaReading, city.name.native], rankingPopulation(city), order);
-    order += 1;
-  }
-  scored.sort((a, b) => a.score - b.score || b.population - a.population || a.length - b.length || a.order - b.order);
-
+  const scored = await matchingPlaces(text, options, false);
+  scored.sort((a, b) => a.score - b.score || b.population - a.population || a.level - b.level || a.length - b.length);
   return scored.slice(0, limit).map((one) => one.hit);
 };
 
 /**
- * A country's cities, ids and names only: the light list a picker shows first (a third to a half of the country's
- * full file), in the order of `citiesOf`, each with `major` for the country's capital and its first twenty cities. The
+ * Counts before the search result limit is applied.
+ *
+ * @example
+ * ```ts
+ * import { placeFacets, type PlaceFacets } from "@johnmorrisdotca/kuni/places";
+ *
+ * const japan: PlaceFacets = await placeFacets("", { country: "JP", tag: "prefecture" });
+ * console.log(japan.tags.prefecture); // 47
+ * ```
+ */
+interface PlaceFacets {
+  /** Number of matching catalogue records. */
+  total: number;
+  /** Counts of each tag, including parent tags. A record contributes once to each of its tags. */
+  tags: Readonly<Record<PlaceTagId, number>>;
+}
+
+/**
+ * Count matching places by tag before taking the first results. With no query, count the selected catalogue.
+ *
+ * @param text - The optional search phrase.
+ * @param options - The same filters as `searchPlaces`.
+ * @returns The total and counts per tag.
+ * @example
+ * ```ts
+ * import { placeFacets } from "@johnmorrisdotca/kuni/places";
+ * console.log((await placeFacets("", { country: "JP", tag: "prefecture" })).total); // 47
+ * ```
+ */
+const placeFacets = async (text = "", options: SearchPlacesOptions = {}): Promise<PlaceFacets> => {
+  const found = await matchingPlaces(text, options, true);
+  const tags = Object.fromEntries(TAGS.map(({ id }) => [id, 0])) as Record<PlaceTagId, number>;
+  for (const { hit } of found) for (const id of hit.tags) tags[id] += 1;
+  return { total: found.length, tags: Object.freeze(tags) };
+};
+
+/**
+ * A country's light list of city IDs, names and tags (a third to a half of the country's full file),
+ * in the order of `citiesOf`, with `major` for the country's capital and its first twenty cities. The
  * rest of a city is one `cityById` away.
  *
  * @param code - An ISO 3166-1 alpha-2 code, any case.
@@ -234,5 +386,6 @@ const cityNamesOf = async (code: string): Promise<readonly CityName[] | null> =>
   return load === undefined ? null : (await load()).CITY_NAMES;
 };
 
-export { cityNamesOf, continents, countriesOf, searchPlaces };
-export type { CityName, PlaceContinent, PlaceHit, SearchPlacesOptions };
+export { cityNamesOf, continents, countriesOf, placeFacets, placeTagsMatching, searchPlaces, TAGS };
+export type { CityName, PlaceContinent, PlaceFacets, PlaceHit, PlaceKind, SearchPlacesOptions };
+export type { PlaceTag, PlaceTagId } from "./tags";

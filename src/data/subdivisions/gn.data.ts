@@ -9,6 +9,7 @@ const GN: SubdivisionTable = {
   country: "GN",
   types: ["city","prefecture","region"],
   typesJa: [null,"県",null],
+  tags: [["city","subdivision"],["prefecture","subdivision"],["region","subdivision"]],
   rows: `B|Boké Region|ボケ州|2
 BE|Beyla|ベイラ県|1|N
 BF|Boffa|ボッファ県|1|B

@@ -9,6 +9,7 @@ const UG: SubdivisionTable = {
   country: "UG",
   types: ["district","region"],
   typesJa: [null,"地域"],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `101|Kalangala|カランガラ県|0|C
 102|Kampala|カンパラ県|0|C
 103|Kiboga|キボガ県|0|C

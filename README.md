@@ -13,7 +13,7 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kuni/docs/api/main/index.html"><img alt="22.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-22.9%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kuni/docs/api/main/index.html"><img alt="23.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-23.7%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kuni#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -109,7 +109,7 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 - **Cities** (`/cities`): load capitals (`/cities/capitals`), cities of at least a million people (`/cities/1m`), cities of 100,000 to under a million (`/cities/100k`), or cities of 15,000 to under 100,000 (`loadCities("15k")`). Use `/cities/<code>` for one country's cities. Each record has an ID, names, coordinates and available facts such as population, time zone and elevation. `citySet` finds a city by ID or by its distance from a point. [City coverage](./docs/cities.md).
 - **Olympic codes**: `country(code).ioc` is the International Olympic Committee's three-letter code ("JPN", "GER" for Germany, "SUI" for Switzerland) for the 209 countries that have one.
 - **Groupings** (`/groupings`): the seven continents, the 30 UN M49 areas, 24 international bodies (the UN, the EU, the euro area, Schengen, NATO, ASEAN, the Francophonie and more) with the days members joined and left, 16 informal groupings (the Middle East, the Balkans, the Sahel) each with its definition, and regions inside a country (Japan's 地方, the US Census regions).
-- **Small where it matters.** The countries and lookups are 22.9 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
+- **Small where it matters.** The countries and lookups are 23.7 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
 - **Typed, frozen, pure and the same everywhere.** ESM and CommonJS, types for both, no dependencies, no network and no `Intl`. Every export carries a doc comment with a runnable example, which an editor shows on hover and the tests run.
 - **A demo to use, not just to read.** A page for each country, two countries compared, every country in a sortable table, the groupings explorer, fourteen seeded quizzes, a country and region form widget with its code to copy, and the data's quality in the open, each at an address of its own and downloadable as CSV, JSON, text, a Markdown table or SQL: [the demo](https://johnmorrisdotca.github.io/kuni/).
 - **Never a guess.** A value no source gives is `null`, with the reason written down (`docs/facts.md`, `docs/subdivision-facts.md`, `docs/ja-gaps.md`), never a plausible filler.
@@ -143,31 +143,31 @@ It ships ES modules and CommonJS, with types for both and `sideEffects: false`. 
 
 | Entry | What it carries | Size (minified + gzip) |
 | --- | --- | --- |
-| `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 22.9 kB min+gzip |
-| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 291.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 291.5 kB min+gzip |
+| `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 23.7 kB min+gzip |
+| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 315.2 kB min+gzip |
+| `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 315.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/codes` | The 250 codes and `isCountryCode`, nothing else | 0.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivisions/<code>` | One country's subdivisions, every level (`/subdivisions/jp`, `/subdivisions/us`, lower case) | 0.4–5.0 kB; Japan 1.5 kB |
-| `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`, one dynamic import per country | 97.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivisions` | All 5,050 subdivisions and the subdivision lookups | 89.0 kB min+gzip |
+| `@johnmorrisdotca/kuni/subdivisions/<code>` | One country's subdivisions, every level (`/subdivisions/jp`, `/subdivisions/us`, lower case) | 0.5–5.1 kB; Japan 1.6 kB |
+| `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`, one dynamic import per country | 107.6 kB min+gzip |
+| `@johnmorrisdotca/kuni/subdivisions` | All 5,050 subdivisions and the subdivision lookups | 90.8 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivision-reforms` | `subdivisionReforms`: a dated note of a rearrangement, over the current codes | 1.4 kB min+gzip |
-| `@johnmorrisdotca/kuni/facts` | Every country's population, area, coordinates, borders, driving side and conventions | 8.6 kB min+gzip |
+| `@johnmorrisdotca/kuni/facts` | Every country's population, area, coordinates, borders, driving side and conventions | 10.5 kB min+gzip |
 | `@johnmorrisdotca/kuni/trivia` | `trivia(code)`: when a country began, its official languages, its largest city | 7.5 kB min+gzip |
 | `@johnmorrisdotca/kuni/zones` | A subdivision's IANA time zone, and the zone at a point in a country | 26.9 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivision-facts` | `loadSubdivisionFacts(code)`, one dynamic import per country | 161.1 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivision-facts/<code>` | One country's subdivision facts (`/subdivision-facts/jp`) | 0.4–7.3 kB; Japan 2.4 kB |
-| `@johnmorrisdotca/kuni/groupings` | The 108 groupings and their lookups | 17.7 kB min+gzip |
-| `@johnmorrisdotca/kuni/withdrawn` | The 31 withdrawn countries (ISO 3166-3) and `withdrawn(code)` | 2.1 kB min+gzip |
+| `@johnmorrisdotca/kuni/subdivision-facts` | `loadSubdivisionFacts(code)`, one dynamic import per country | 171.1 kB min+gzip |
+| `@johnmorrisdotca/kuni/subdivision-facts/<code>` | One country's subdivision facts (`/subdivision-facts/jp`) | 0.4–7.5 kB; Japan 2.4 kB |
+| `@johnmorrisdotca/kuni/groupings` | The 108 groupings and their lookups | 17.9 kB min+gzip |
+| `@johnmorrisdotca/kuni/withdrawn` | The 31 withdrawn countries (ISO 3166-3) and `withdrawn(code)` | 2.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/capitals` | `capitalsOf(code)`: the capitals, each with its role, of the countries that have more than one capital city | 1.0 kB min+gzip |
-| `@johnmorrisdotca/kuni/reserved` | The 14 places outside ISO 3166-1 (reserved and user-assigned codes, de-facto states) and `reservedPlace(code)` | 1.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities(...tiers)`, `citiesOf(code)` and `cityById(id)`: the lookups, with no city in it | 4.2 kB min+gzip (the docs site's figure counts every tier, which load on demand) |
-| `@johnmorrisdotca/kuni/names/<language>` | The countries' names in one more language, from CLDR: French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic or Russian (`/names/fr`, `/names/zh-Hans`) | 4.0–4.4 kB gzip each |
-| `@johnmorrisdotca/kuni/subdivision-names/<language>` | The subdivisions' names in French, Spanish, German, Simplified or Traditional Chinese or Korean, from CLDR and Wikidata, each with its source (`/subdivision-names/es`) | 32–46 kB gzip each (docs/bundle-size.json) |
-| `@johnmorrisdotca/kuni/places` | `continents()`, `countriesOf(continent)`, `searchPlaces(text, { lang, limit, match })` and `cityNamesOf(code)`, for a place chooser | 51.2 kB min+gzip |
+| `@johnmorrisdotca/kuni/reserved` | The 14 places outside ISO 3166-1 (reserved and user-assigned codes, de-facto states) and `reservedPlace(code)` | 1.6 kB min+gzip |
+| `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities(...tiers)`, `citiesOf(code)` and `cityById(id)`: the lookups, with no city in it | 9.4 kB min+gzip (the docs site's figure counts every tier, which load on demand) |
+| `@johnmorrisdotca/kuni/names/<language>` | The countries' names in one more language, from CLDR: French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic or Russian (`/names/fr`, `/names/zh-Hans`) | 3.8–4.5 kB gzip each |
+| `@johnmorrisdotca/kuni/subdivision-names/<language>` | The subdivisions' names in French, Spanish, German, Simplified or Traditional Chinese or Korean, from CLDR and Wikidata, each with its source (`/subdivision-names/es`) | 33–46 kB gzip each (docs/bundle-size.json) |
+| `@johnmorrisdotca/kuni/places` | `continents()`, `countriesOf(continent)`, `searchPlaces(text, { lang, limit, match, kinds, tag })`, `placeFacets` and `cityNamesOf(code)`, for a place chooser | 73.9 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/capitals` | Every capital, of a country or of a subdivision | 188.2 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/1m` | The cities of a million people or more (capitals too) | 34.7 kB min+gzip |
+| `@johnmorrisdotca/kuni/cities/1m` | The cities of a million people or more (capitals too) | 34.4 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/100k` | Cities with 100,000 to under 1 million people (capitals too) | 210.4 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/<code>` | One country's cities, every tier together (`/cities/jp`) | 3.1–150 kB gzip (China the largest, then the United States, 124 kB); Japan 37 kB |
+| `@johnmorrisdotca/kuni/cities/<code>` | One country's cities, every tier together (`/cities/jp`) | 2.9–154 kB gzip (China the largest, then the United States, 123 kB); Japan 37 kB |
 
 ### 1. The countries
 
@@ -302,6 +302,18 @@ countriesOf("OC");                                    // the countries of a cont
 ```
 
 A capital can appear in `capitals` and in its population tier. `citySet` keeps each city once. `id` is the Wikidata item (`"Q90"`), or `"ne:<number>"` where only Natural Earth has the place. A merged ID still resolves to the city it became. `name.ja` and `name.native` are optional. `name.jaShort` is the short Japanese name a map labels a city by (東京 for 東京都, 大阪 for 大阪市), beside the full `name.ja`. `timeZone` is the IANA zone a page gives a date formatter to show the time there (`timeZoneEstimated` is true where it is the nearest zone.tab city's or the subdivision's choice, not named by a source); `elevation` is the height above sea level in whole metres, left out where Wikidata has none; a city's languages are its country's, `country(city.country).languages`. [Use the cities](./docs/guides/cities.md) has the rest.
+
+### Search by kind of place
+
+```ts
+import { placeFacets, searchPlaces } from "@johnmorrisdotca/kuni/places";
+
+(await searchPlaces("島国"))[0].tags;                                  // ["country", "island", "island-country"]
+(await searchPlaces("", { country: "JP", tag: "prefecture" })).length; // 20, the default limit
+(await placeFacets("", { country: "JP", tag: "prefecture" })).total;   // 47
+```
+
+Every country, subdivision, city, grouping, withdrawn and reserved place has `tags`: its kind and the broader kinds. `TAGS` is the vocabulary, with names and search words in English, Japanese, French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic and Russian. `searchPlaces` finds a whole tag phrase in any of them, after exact names and codes. `tag` keeps records with any of the tags given, `kinds` chooses the record types, `placeFacets` counts matches per tag and `placeTagsMatching` says which tags a phrase names.
 
 ### In a page, with no bundler
 
@@ -455,7 +467,7 @@ The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every
 | `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities`, `citiesOf`, `cityById`, `CITY_TIERS`, and the types `City`, `CityAt`, `CitySet`, `CitySource`, `CityTier` and `NearestOptions` |
 | `@johnmorrisdotca/kuni/names/fr`, `@johnmorrisdotca/kuni/names/es`, `@johnmorrisdotca/kuni/names/de`, `@johnmorrisdotca/kuni/names/zh-Hans`, `@johnmorrisdotca/kuni/names/zh-Hant`, `@johnmorrisdotca/kuni/names/ko`, `@johnmorrisdotca/kuni/names/pt`, `@johnmorrisdotca/kuni/names/ar`, `@johnmorrisdotca/kuni/names/ru` | each: `names` (also the default export), with `countryName`, `countryVariants`, `countryByName`, `countries` and `fold`, and the types `Names`, `NamedCountry`, `NamesLanguage`, `NamesListOptions` and `NamesNameOptions` |
 | `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko` | each: `names` (also the default export), with `subdivisionName`, `subdivisionNameSource`, `subdivisionsByName`, `subdivisionByName`, `subdivisionsOf`, `count` and `fold`, and the types `SubdivisionNames`, `NamedSubdivision`, `NameSource`, `SubdivisionNamesLanguage` and `SubdivisionNamesSearchOptions` |
-| `@johnmorrisdotca/kuni/places` | `continents`, `countriesOf`, `searchPlaces`, `cityNamesOf`, and the types `CityName`, `PlaceContinent`, `PlaceHit` and `SearchPlacesOptions` |
+| `@johnmorrisdotca/kuni/places` | `continents`, `countriesOf`, `searchPlaces`, `placeFacets`, `placeTagsMatching`, `TAGS`, `cityNamesOf`, and the types `CityName`, `PlaceContinent`, `PlaceFacets`, `PlaceHit`, `PlaceKind`, `PlaceTag`, `PlaceTagId` and `SearchPlacesOptions` |
 | `@johnmorrisdotca/kuni/cities/capitals` | `capitalCities`, `CITIES_READ` |
 | `@johnmorrisdotca/kuni/cities/1m` | `cities1m`, `CITIES_READ` |
 | `@johnmorrisdotca/kuni/cities/100k` | `cities100k`, `CITIES_READ` |

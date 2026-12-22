@@ -9,6 +9,7 @@ const JO: SubdivisionTable = {
   country: "JO",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AJ|Ajloun|アジュルン県|0
 AM|Amman|アンマン県|0
 AQ|Aqaba|アカバ県|0

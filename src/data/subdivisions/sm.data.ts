@@ -9,6 +9,7 @@ const SM: SubdivisionTable = {
   country: "SM",
   types: ["municipality"],
   typesJa: [null],
+  tags: [["municipality","subdivision"]],
   rows: `01|Acquaviva|アックアヴィーヴァ|0
 02|Chiesanuova|キエザヌオーヴァ|0
 03|Domagnano|ドマニャーノ|0

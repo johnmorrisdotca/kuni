@@ -2,6 +2,8 @@
 // that a page importing one country's subdivisions carries a couple of kilobytes and not five. These turn a
 // row back into the object the lookups hand out. Pure: the same row always makes an equal object.
 
+import { SUBDIVISION_TAGS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import type { Continent, Country, CountryStatus, GroupingKind, GroupingStatus, LatLon, Subdivision, SubdivisionFacts, SubdivisionType } from "./types";
 
 // [alpha2, alpha3, numeric, en, ja, local, shortEn, shortJa, reading, continent, subregion, callingCode,
@@ -40,6 +42,7 @@ type CountryRow = readonly [
 interface SubdivisionTable {
   country: string;
   types: readonly SubdivisionType[];
+  tags: readonly (readonly PlaceTagId[])[]; // Indexed the same way as types.
   typesJa: readonly (string | null)[]; // The Japanese word each type's names end in, where they all agree
   rows: string;
 }
@@ -80,11 +83,12 @@ const expandStandings = (rows: string, types: readonly (readonly [string, string
   return out;
 };
 
-const expandCountry = (row: CountryRow, standing?: CountryStanding): Country => {
+const expandCountry = (row: CountryRow, tags: readonly PlaceTagId[], standing?: CountryStanding): Country => {
   const [alpha2, alpha3, numeric, en, ja, local, shortEn, shortJa, reading, continent, subregion, calling] = row;
   const [, , , , , , , , , , , , currencies, tld, capital, capitalJa, zones, languages, subdivisionType, aliases, ioc, kind] = row;
   const country: Country = {
     alpha2,
+    tags,
     alpha3,
     numeric,
     kind: kind ?? "iso",
@@ -119,6 +123,7 @@ const expandCountry = (row: CountryRow, standing?: CountryStanding): Country => 
 const expandSubdivisions = (table: SubdivisionTable): readonly Subdivision[] => {
   const freeze = Object.freeze;
   const { country } = table;
+  const tagsByType = table.tags.map((tags) => freeze([...tags]));
   const rows = table.rows.split(LINE).map((line) => line.split(FIELD));
   const parents = new Map<string, string>(rows.map((row) => [row[0], row[4] ?? ""]));
   const levelOf = (shortCode: string): 1 | 2 | 3 => {
@@ -133,6 +138,7 @@ const expandSubdivisions = (table: SubdivisionTable): readonly Subdivision[] => 
       country: country,
       shortCode,
       type: type ? table.types[Number(type)] : null,
+      tags: type ? tagsByType[Number(type)] : SUBDIVISION_TAGS,
       level: levelOf(shortCode),
       name: freeze({ en, ja: ja || null }),
     };
