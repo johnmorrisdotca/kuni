@@ -26,14 +26,14 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the header with its language chooser, the Docs and API reference links, five cloth patches and the Help switch, then a row of views (Look up, Country, Compare, All countries, Groupings, Quiz, Form widget, Data quality) and the Look up view's panels. Find a country shows ドイツ typed in and its answer: the German flag, DE, DEU and 276, Germany, ドイツ, Deutschland, Europe, Berlin, +49, EUR, .de, two time zones, and 16 states. Subdivisions of a country shows Japan picked and a table of its prefectures with code, English and Japanese name, from JP-01 Hokkaidō 北海道, and the line 47 subdivisions; the main kind is prefecture. Look up a code begins below with JP-13 typed in." width="600">
 </picture>
-<br><em>The demo on a desk: a country found by its Japanese name, and Japan's prefectures loaded on demand.</em>
+<br><em>The demo on a desk: a country found by its Japanese name, and Japan's prefectures loaded on demand.<br>机の画面のデモ：日本語の名前で国を見つけ、日本の都道府県を必要なときに読み込んでいます。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: the header, its language chooser, patches and buttons, then the first panel, 国を探す, with ドイツ typed in below the view choices and the Docs/API navigation" width="190">
 </picture>
-<br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em>On a phone, in Japanese, in the device's light or dark.<br>スマートフォンの日本語表示。端末のライトとダークに合わせます。</em>
 </td>
 </tr>
 </table>
@@ -257,25 +257,25 @@ subdivisionByName("Punjab", { country: "PK" })?.code; // "PK-PB"
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/find-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/find-desk-light.webp" alt="The find panel showing a country found by its Japanese name and its native codes and fields" width="600">
 </picture>
-<br><em>The find panel shows a country found by its Japanese name and its native codes and fields.</em>
+<br><em>The find panel shows a country found by its Japanese name and its native codes and fields.<br>検索の欄は、日本語の名前で見つけた国と、そのコードと項目を表示しています。</em>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/list-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/list-desk-light.webp" alt="The list panel showing Japan’s prefectures loaded as a native subdivision table" width="600">
 </picture>
-<br><em>The list panel shows Japan’s prefectures loaded as a native subdivision table.</em>
+<br><em>The list panel shows Japan’s prefectures loaded as a native subdivision table.<br>一覧の欄は、日本の都道府県を行政区画の表として読み込んで表示しています。</em>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/code-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/code-desk-light.webp" alt="The code panel showing a full subdivision code resolved to its native record" width="600">
 </picture>
-<br><em>The code panel shows a full subdivision code resolved to its native record.</em>
+<br><em>The code panel shows a full subdivision code resolved to its native record.<br>コードの欄は、行政区画の完全なコードから、その記録を表示しています。</em>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/search-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/search-desk-light.webp" alt="The search panel showing all countries using the typed calling code, currency or domain" width="600">
 </picture>
-<br><em>The search panel shows all countries using the typed calling code, currency or domain.</em>
+<br><em>The search panel shows all countries using the typed calling code, currency or domain.<br>検索の欄は、入力した国番号、通貨、ドメインを使うすべての国を表示しています。</em>
 
 ### Validate an exact country code / 国コードが正しいか確かめる
 
