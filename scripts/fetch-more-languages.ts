@@ -3,8 +3,8 @@
 //
 //   pnpm data:more-languages
 //
-// The rules it keeps, from the brief: one request a second or slower (`PAUSE_MS`), the robots.txt of every host read first and a
-// path it disallows never asked, a descriptive User-Agent, and a copy of every download in a cache outside the repository
+// The script sends at most one request per second (`PAUSE_MS`), reads each host's robots.txt first, skips
+// disallowed paths, sends a descriptive User-Agent, and caches each download outside the repository
 // (`~/.cache/kuni-data`, or $KUNI_DATA_CACHE) so a second run asks nobody. Wikidata's labels are not fetched here: see
 // scripts/extract-wikidata-labels.ts, which reads a Wikimedia dump instead of asking the query service or the API.
 
