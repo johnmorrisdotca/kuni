@@ -9,6 +9,7 @@ const CA: SubdivisionTable = {
   country: "CA",
   types: ["province","territory"],
   typesJa: ["州","準州"],
+  tags: [["province","subdivision"],["subdivision","territory"]],
   rows: `AB|Alberta|アルバータ州|0
 BC|British Columbia|ブリティッシュコロンビア州|0
 MB|Manitoba|マニトバ州|0

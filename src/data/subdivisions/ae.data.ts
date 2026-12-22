@@ -9,6 +9,7 @@ const AE: SubdivisionTable = {
   country: "AE",
   types: ["emirate"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `AJ|Ajman|アジュマーン|0
 AZ|Abu Dhabi|アブダビ|0
 DU|Dubai|ドバイ首長国|0

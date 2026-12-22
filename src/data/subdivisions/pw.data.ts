@@ -9,6 +9,7 @@ const PW: SubdivisionTable = {
   country: "PW",
   types: ["state"],
   typesJa: [null],
+  tags: [["state","subdivision"]],
   rows: `002|Aimeliik|アイメリーク州|0
 004|Airai|アイライ州|0
 010|Angaur|アンガウル州|0

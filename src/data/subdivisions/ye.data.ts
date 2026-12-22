@@ -9,6 +9,7 @@ const YE: SubdivisionTable = {
   country: "YE",
   types: ["governorate"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `AB|Abyan|アビヤン県|0
 AD|’Adan|アデン県|0
 AM|Amran|アムラーン県|0

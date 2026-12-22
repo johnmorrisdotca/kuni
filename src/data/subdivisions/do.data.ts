@@ -9,6 +9,7 @@ const DO: SubdivisionTable = {
   country: "DO",
   types: ["province","region"],
   typesJa: [null,null],
+  tags: [["province","subdivision"],["region","subdivision"]],
   rows: `01|Distrito Nacional|ドミニカ共和国国家地区||40
 02|Azua|アスア州|0|41
 03|Baoruco|バオルコ州|0|38

@@ -9,6 +9,7 @@ const BA: SubdivisionTable = {
   country: "BA",
   types: [],
   typesJa: [],
+  tags: [],
   rows: `BIH|Federation of Bosnia and Herzegovina|ボスニア・ヘルツェゴビナ連邦
 BRC|Brčko District|ブルチコ行政区
 SRP|Republika Srpska|スルプスカ共和国`,

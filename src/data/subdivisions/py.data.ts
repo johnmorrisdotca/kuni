@@ -9,6 +9,7 @@ const PY: SubdivisionTable = {
   country: "PY",
   types: ["capital-district","department"],
   typesJa: [null,"県"],
+  tags: [["district","subdivision"],["subdivision"]],
   rows: `1|Concepción|コンセプシオン県|1
 10|Alto Paraná|アルト・パラナ県|1
 11|Central|セントラル県|1

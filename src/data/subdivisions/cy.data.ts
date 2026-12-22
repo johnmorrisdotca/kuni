@@ -9,6 +9,7 @@ const CY: SubdivisionTable = {
   country: "CY",
   types: ["district"],
   typesJa: ["地区"],
+  tags: [["district","subdivision"]],
   rows: `01|Nicosia|ニコシア地区|0
 02|Limassol|リマソール地区|0
 03|Larnaca|ラルナカ地区|0

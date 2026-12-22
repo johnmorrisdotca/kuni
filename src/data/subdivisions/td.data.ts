@@ -9,6 +9,7 @@ const TD: SubdivisionTable = {
   country: "TD",
   types: ["province"],
   typesJa: [null],
+  tags: [["province","subdivision"]],
   rows: `BA|Batha|バタ州|0
 BG|Bahr el Gazel|バル・エル＝ガゼル州|0
 BO|Borkou|ボルク州|0

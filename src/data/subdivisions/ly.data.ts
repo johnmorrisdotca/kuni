@@ -9,6 +9,7 @@ const LY: SubdivisionTable = {
   country: "LY",
   types: ["district","municipality"],
   typesJa: ["県",null],
+  tags: [["district","subdivision"],["municipality","subdivision"]],
   rows: `BA|Benghazi|ベンガジ|1
 BU|Butnan|ブトナーン県|0
 DR|Derna|デルナ県|0

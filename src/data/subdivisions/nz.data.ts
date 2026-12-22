@@ -9,6 +9,7 @@ const NZ: SubdivisionTable = {
   country: "NZ",
   types: ["island","region"],
   typesJa: [null,"地方"],
+  tags: [["island","subdivision"],["region","subdivision"]],
   rows: `AUK|Auckland|オークランド地方|1|||N
 BOP|Bay of Plenty|ベイ・オブ・プレンティ地方|1|||N
 CAN|Canterbury|カンタベリー地方|1|||S

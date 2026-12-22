@@ -9,6 +9,7 @@ const IQ: SubdivisionTable = {
   country: "IQ",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AN|Al Anbar|アンバール県|0
 AR|Erbil|アルビール県|0|KR
 BA|Basra|バスラ県|0

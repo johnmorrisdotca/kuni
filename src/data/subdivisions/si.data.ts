@@ -9,6 +9,7 @@ const SI: SubdivisionTable = {
   country: "SI",
   types: ["municipality","region"],
   typesJa: [null,null],
+  tags: [["municipality","subdivision"],["region","subdivision"]],
   rows: `001|Ajdovščina|アイドフシュチナ|0
 002|Beltinci|ベルティンツィ|0
 003|Bled|ブレッド|0

@@ -9,6 +9,7 @@ const MM: SubdivisionTable = {
   country: "MM",
   types: ["region","state","territory"],
   typesJa: ["管区","州",null],
+  tags: [["region","subdivision"],["state","subdivision"],["subdivision","territory"]],
   rows: `01|Sagaing|ザガイン管区|0
 02|Bago|バゴー管区|0
 03|Magway|マグウェ管区|0

@@ -9,6 +9,7 @@ const SG: SubdivisionTable = {
   country: "SG",
   types: [],
   typesJa: [],
+  tags: [],
   rows: `01|Central Singapore|シンガポール中央地区
 02|North East|北東地区
 03|North West|北西地区

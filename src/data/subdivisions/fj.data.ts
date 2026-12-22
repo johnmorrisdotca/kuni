@@ -9,6 +9,7 @@ const FJ: SubdivisionTable = {
   country: "FJ",
   types: ["division","province","territory"],
   typesJa: ["地域",null,null],
+  tags: [["subdivision"],["province","subdivision"],["subdivision","territory"]],
   rows: `01|Ba|バ州|1|W
 02|Bua|ブア州|1|N
 03|Cakaudrove|ザカウドロベ州|1|N

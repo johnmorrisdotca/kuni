@@ -9,6 +9,7 @@ const MX: SubdivisionTable = {
   country: "MX",
   types: ["capital-district","state"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["state","subdivision"]],
   rows: `AGU|Aguascalientes|アグアスカリエンテス州|1
 BCN|Baja California|バハ・カリフォルニア州|1
 BCS|Baja California Sur|バハ・カリフォルニア・スル州|1

@@ -9,6 +9,7 @@ const GL: SubdivisionTable = {
   country: "GL",
   types: ["municipality"],
   typesJa: [null],
+  tags: [["municipality","subdivision"]],
   rows: `AV|Avannaata Kommunia|アヴァンナータ|0
 KU|Kujalleq|クヤレック|0
 QE|Qeqqata|ケカッタ|0

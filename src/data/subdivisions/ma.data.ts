@@ -9,6 +9,7 @@ const MA: SubdivisionTable = {
   country: "MA",
   types: ["prefecture","province","region"],
   typesJa: [null,null,"地方"],
+  tags: [["prefecture","subdivision"],["province","subdivision"],["region","subdivision"]],
   rows: `01|Tangier-Tetouan-Al Hoceima|タンジェ＝テトゥアン＝アル・ホセイマ地方|2
 02|Oriental|オリアンタル地方|2
 03|Fès-Meknès|フェズ＝メクネス地方|2

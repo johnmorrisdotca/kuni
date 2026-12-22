@@ -9,6 +9,7 @@ const VN: SubdivisionTable = {
   country: "VN",
   types: ["city","province"],
   typesJa: [null,"省"],
+  tags: [["city","subdivision"],["province","subdivision"]],
   rows: `01|Lai Châu|ライチャウ省|1
 02|Lào Cai|ラオカイ省|1
 03|Hà Giang|ハザン省

@@ -9,6 +9,7 @@ const CU: SubdivisionTable = {
   country: "CU",
   types: ["municipality","province"],
   typesJa: [null,null],
+  tags: [["municipality","subdivision"],["province","subdivision"]],
   rows: `01|Pinar del Río|ピナール・デル・リオ州|1
 03|Havana|ハバナ|1
 04|Matanzas|マタンサス州|1

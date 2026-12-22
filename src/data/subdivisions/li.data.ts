@@ -9,6 +9,7 @@ const LI: SubdivisionTable = {
   country: "LI",
   types: ["capital-district","municipality"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["municipality","subdivision"]],
   rows: `01|Balzers|バルザース|1
 02|Eschen|エッシェン|1
 03|Gamprin|ガンプリン|1

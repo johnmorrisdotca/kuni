@@ -9,6 +9,7 @@ const HT: SubdivisionTable = {
   country: "HT",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AR|Artibonite|アルティボニット県|0
 CE|Centre|中央県|0
 GA|Grand’Anse|グランダンス県|0

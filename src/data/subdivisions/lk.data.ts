@@ -9,6 +9,7 @@ const LK: SubdivisionTable = {
   country: "LK",
   types: ["district","province"],
   typesJa: ["県","州"],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `1|Western|西部州|1
 11|Colombo|コロンボ県|0|1
 12|Gampaha|ガンパハ県|0|1

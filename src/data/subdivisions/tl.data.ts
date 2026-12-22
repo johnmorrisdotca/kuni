@@ -9,6 +9,7 @@ const TL: SubdivisionTable = {
   country: "TL",
   types: ["municipality","special-administrative-region"],
   typesJa: ["県",null],
+  tags: [["municipality","subdivision"],["subdivision"]],
   rows: `AL|Aileu|アイレウ県|0
 AN|Ainaro|アイナロ県|0
 BA|Baucau|バウカウ県|0

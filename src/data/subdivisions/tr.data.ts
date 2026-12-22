@@ -9,6 +9,7 @@ const TR: SubdivisionTable = {
   country: "TR",
   types: ["province"],
   typesJa: ["県"],
+  tags: [["province","subdivision"]],
   rows: `01|Adana|アダナ県|0
 02|Adıyaman|アドゥヤマン県|0
 03|Afyonkarahisar|アフィヨンカラヒサール県|0

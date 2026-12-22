@@ -9,6 +9,7 @@ const PL: SubdivisionTable = {
   country: "PL",
   types: ["voivodeship"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `02|Lower Silesia|ドルヌィ・シロンスク県|0|||DS
 04|Kuyavia-Pomerania|クヤヴィ＝ポモージェ県|0|||KP
 06|Lublin|ルブリン県|0|||LU

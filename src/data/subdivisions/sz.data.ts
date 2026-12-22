@@ -9,6 +9,7 @@ const SZ: SubdivisionTable = {
   country: "SZ",
   types: ["region"],
   typesJa: [null],
+  tags: [["region","subdivision"]],
   rows: `HH|Hhohho|ホホ|0
 LU|Lubombo|ルボンボ|0
 MA|Manzini|マンジニ地方|0

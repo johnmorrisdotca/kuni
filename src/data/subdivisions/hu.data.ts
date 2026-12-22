@@ -9,6 +9,7 @@ const HU: SubdivisionTable = {
   country: "HU",
   types: ["capital-district","city","county"],
   typesJa: [null,null,"県"],
+  tags: [["district","subdivision"],["city","subdivision"],["district","subdivision"]],
   rows: `BA|Baranya|バラニャ県|2
 BC|Békéscsaba|ベーケーシュチャバ|1
 BE|Békés|ベーケーシュ県|2

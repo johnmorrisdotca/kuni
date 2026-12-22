@@ -9,6 +9,7 @@ const SS: SubdivisionTable = {
   country: "SS",
   types: ["state"],
   typesJa: ["州"],
+  tags: [["state","subdivision"]],
   rows: `BN|Northern Bahr el Ghazal|北バハル・アル・ガザール州|0
 BW|Western Bahr el Ghazal|西バハル・アル・ガザール州|0
 EC|Central Equatoria|中央エクアトリア州|0

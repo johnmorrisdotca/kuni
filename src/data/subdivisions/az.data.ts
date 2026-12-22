@@ -9,6 +9,7 @@ const AZ: SubdivisionTable = {
   country: "AZ",
   types: ["capital-district","city","district","municipality","republic"],
   typesJa: [null,null,null,null,"自治共和国"],
+  tags: [["district","subdivision"],["city","subdivision"],["district","subdivision"],["municipality","subdivision"],["subdivision"]],
   rows: `ABS|Absheron|アブシェロン県|2
 AGA|Agstafa|アグスタファ県|2
 AGC|Aghjabadi|アグジャバディ県|2

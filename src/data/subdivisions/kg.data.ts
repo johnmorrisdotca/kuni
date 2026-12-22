@@ -9,6 +9,7 @@ const KG: SubdivisionTable = {
   country: "KG",
   types: ["city","region"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["region","subdivision"]],
   rows: `B|Batken|バトケン州|1
 C|Chuy|チュイ州|1
 GB|Bishkek|ビシュケク

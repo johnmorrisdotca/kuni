@@ -9,6 +9,7 @@ const MK: SubdivisionTable = {
   country: "MK",
   types: ["municipality"],
   typesJa: [null],
+  tags: [["municipality","subdivision"]],
   rows: `101|Veles||0
 102|Gradsko|グラドスコ|0
 103|Demir Kapija|デミル・カピヤ|0

@@ -9,6 +9,7 @@ const DE: SubdivisionTable = {
   country: "DE",
   types: ["city","state"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["state","subdivision"]],
   rows: `BB|Brandenburg|ブランデンブルク州|1
 BE|Berlin|ベルリン|0
 BW|Baden-Württemberg|バーデン＝ヴュルテンベルク州|1

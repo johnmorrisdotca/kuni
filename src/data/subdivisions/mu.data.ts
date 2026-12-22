@@ -9,6 +9,7 @@ const MU: SubdivisionTable = {
   country: "MU",
   types: ["district","island"],
   typesJa: ["県",null],
+  tags: [["district","subdivision"],["island","subdivision"]],
   rows: `AG|Agaléga|アガレガ諸島
 BL|Rivière Noire|ブラックリバー県|0
 CC|Cargados Carajos|カルガドス・カラホス諸島|1

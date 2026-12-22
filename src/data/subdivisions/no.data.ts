@@ -9,6 +9,7 @@ const NO: SubdivisionTable = {
   country: "NO",
   types: ["capital-district","county","territory"],
   typesJa: [null,null,null],
+  tags: [["district","subdivision"],["district","subdivision"],["subdivision","territory"]],
   rows: `03|Oslo|オスロ|0
 11|Rogaland|ローガラン県|1
 15|Møre og Romsdal|ムーレ・オ・ロムスダール県|1

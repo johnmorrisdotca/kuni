@@ -9,6 +9,7 @@ const SV: SubdivisionTable = {
   country: "SV",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AH|Ahuachapán|アワチャパン県|0
 CA|Cabañas|カバーニャス県|0
 CH|Chalatenango|チャラテナンゴ県|0

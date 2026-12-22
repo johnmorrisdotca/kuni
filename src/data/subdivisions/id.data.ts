@@ -9,6 +9,7 @@ const ID: SubdivisionTable = {
   country: "ID",
   types: ["capital-district","province"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `AC|Aceh|アチェ州|1|SM
 BA|Bali|バリ州|1|NU
 BB|Bangka–Belitung Islands|バンカ・ブリトゥン州|1|SM

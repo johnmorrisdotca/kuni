@@ -9,6 +9,7 @@ const TH: SubdivisionTable = {
   country: "TH",
   types: ["capital-district","city","province"],
   typesJa: [null,null,"県"],
+  tags: [["district","subdivision"],["city","subdivision"],["province","subdivision"]],
   rows: `10|Bangkok|バンコク|0
 11|Samut Prakan|サムットプラーカーン県|2
 12|Nonthaburi|ノンタブリー県|2

@@ -9,6 +9,7 @@ const TN: SubdivisionTable = {
   country: "TN",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `11|Tunis|チュニス県|0
 12|Ariana|アリアナ県|0
 13|Ben Arous|ベンナラス県|0

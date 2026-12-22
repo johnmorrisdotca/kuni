@@ -9,6 +9,7 @@ const ZA: SubdivisionTable = {
   country: "ZA",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `EC|Eastern Cape|東ケープ州|0
 FS|Free State|フリーステイト州|0
 GP|Gauteng|ハウテン州|0

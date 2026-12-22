@@ -9,6 +9,7 @@ const CI: SubdivisionTable = {
   country: "CI",
   types: ["district","municipality"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["municipality","subdivision"]],
   rows: `AB|Abidjan|アビジャン
 BS|Bas-Sassandra|低サッサンドラ|0
 CM|Comoé|コモエ地方|0

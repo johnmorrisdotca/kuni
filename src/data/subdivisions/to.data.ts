@@ -9,6 +9,7 @@ const TO: SubdivisionTable = {
   country: "TO",
   types: ["division"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `01|ʻEua|エウア島|0
 02|Haʻapai|ハアパイ諸島|0
 03|Niuas|ニウアス諸島|0

@@ -9,6 +9,7 @@ const KH: SubdivisionTable = {
   country: "KH",
   types: ["municipality","province"],
   typesJa: [null,null],
+  tags: [["municipality","subdivision"],["province","subdivision"]],
   rows: `1|Banteay Meanchey|バンテイメンチェイ州|1
 10|Kratié|クラチエ州|1
 11|Mondulkiri|モンドルキリ州|1

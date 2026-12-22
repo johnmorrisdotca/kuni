@@ -9,6 +9,7 @@ const HR: SubdivisionTable = {
   country: "HR",
   types: ["city","county"],
   typesJa: [null,"郡"],
+  tags: [["city","subdivision"],["district","subdivision"]],
   rows: `01|Zagreb County|ザグレブ郡|1
 02|Krapina-Zagorje|クラピナ＝ザゴリエ郡|1
 03|Sisak-Moslavina|シサク＝モスラヴィナ郡|1

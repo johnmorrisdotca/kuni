@@ -9,6 +9,7 @@ const IL: SubdivisionTable = {
   country: "IL",
   types: [],
   typesJa: [],
+  tags: [],
   rows: `D|Southern District|南部地区
 HA|Haifa District|ハイファ地区
 JM|Jerusalem|エルサレム地区

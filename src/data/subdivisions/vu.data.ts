@@ -9,6 +9,7 @@ const VU: SubdivisionTable = {
   country: "VU",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `MAP|Malampa|マランパ州|0
 PAM|Penama|ペナマ州|0
 SAM|Sanma|サンマ州|0

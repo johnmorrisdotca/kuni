@@ -9,6 +9,7 @@ const BI: SubdivisionTable = {
   country: "BI",
   types: ["province"],
   typesJa: ["県"],
+  tags: [["province","subdivision"]],
   rows: `BB|Bubanza|ブバンザ県|0
 BL|Bujumbura Rural|ブジュンブラ近郊県|0
 BM|Bujumbura|ブジュンブラ・メリー県|0

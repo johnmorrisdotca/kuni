@@ -9,6 +9,7 @@ const KI: SubdivisionTable = {
   country: "KI",
   types: ["island"],
   typesJa: [null],
+  tags: [["island","subdivision"]],
   rows: `G|Gilbert Islands|ギルバート諸島|0
 L|Line Islands|ライン諸島|0
 P|Phoenix Islands|フェニックス諸島|0`,

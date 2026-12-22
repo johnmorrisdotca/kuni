@@ -9,6 +9,7 @@ const RU: SubdivisionTable = {
   country: "RU",
   types: ["autonomous-region","city","krai","oblast","republic"],
   typesJa: [null,null,"地方","州","共和国"],
+  tags: [["region","subdivision"],["city","subdivision"],["subdivision"],["subdivision"],["subdivision"]],
   rows: `AD|Adygea|アディゲ共和国|4
 AL|Altai Republic|アルタイ共和国|4
 ALT|Altai Krai|アルタイ地方|2

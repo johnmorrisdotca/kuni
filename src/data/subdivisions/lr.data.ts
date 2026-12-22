@@ -9,6 +9,7 @@ const LR: SubdivisionTable = {
   country: "LR",
   types: ["county"],
   typesJa: ["郡"],
+  tags: [["district","subdivision"]],
   rows: `BG|Bong|ボン郡|0
 BM|Bomi|ボミ郡|0
 CM|Grand Cape Mount|グランドケープマウント郡|0

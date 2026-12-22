@@ -9,6 +9,7 @@ const CV: SubdivisionTable = {
   country: "CV",
   types: ["island","municipality"],
   typesJa: [null,null],
+  tags: [["island","subdivision"],["municipality","subdivision"]],
   rows: `B|Barlavento Islands|バルラヴェント諸島|0
 BR|Brava|ブラヴァ|1|S
 BV|Boa Vista|ボア・ヴィスタ|1|B

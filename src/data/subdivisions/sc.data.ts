@@ -9,6 +9,7 @@ const SC: SubdivisionTable = {
   country: "SC",
   types: ["district"],
   typesJa: [null],
+  tags: [["district","subdivision"]],
   rows: `01|Anse aux Pins|アンセ=エクス=プリス|0
 02|Anse Boileau|アンセ・ボイレヤー|0
 03|Anse Etoile|アンセ・エチオエ|0

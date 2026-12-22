@@ -9,6 +9,7 @@ const AM: SubdivisionTable = {
   country: "AM",
   types: ["city","province"],
   typesJa: [null,"地方"],
+  tags: [["city","subdivision"],["province","subdivision"]],
   rows: `AG|Aragatsotn|アラガツォトゥン地方|1
 AR|Ararat|アララト地方|1
 AV|Armavir|アルマヴィル地方|1

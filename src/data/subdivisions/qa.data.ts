@@ -9,6 +9,7 @@ const QA: SubdivisionTable = {
   country: "QA",
   types: ["capital-district","city","municipality"],
   typesJa: [null,"市",null],
+  tags: [["district","subdivision"],["city","subdivision"],["municipality","subdivision"]],
   rows: `DA|Doha|ドーハ|0
 KH|Al Khor|アル＝ハウル|2
 MS|Madinat ash Shamal|アッ＝シャマール|2

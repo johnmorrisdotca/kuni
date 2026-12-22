@@ -9,6 +9,7 @@ const MZ: SubdivisionTable = {
   country: "MZ",
   types: ["municipality","province"],
   typesJa: [null,"州"],
+  tags: [["municipality","subdivision"],["province","subdivision"]],
   rows: `A|Niassa|ニアサ州|1
 B|Manica|マニッカ州|1
 G|Gaza|ガザ州|1

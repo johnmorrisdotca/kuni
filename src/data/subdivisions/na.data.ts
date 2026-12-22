@@ -9,6 +9,7 @@ const NA: SubdivisionTable = {
   country: "NA",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `CA|Zambezi|カプリビ州|0
 ER|Erongo|エロンゴ州|0
 HA|Hardap|ハルダプ州|0

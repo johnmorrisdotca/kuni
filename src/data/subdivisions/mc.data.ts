@@ -9,6 +9,7 @@ const MC: SubdivisionTable = {
   country: "MC",
   types: ["city","district","quarter"],
   typesJa: [null,null,null],
+  tags: [["city","subdivision"],["district","subdivision"],["subdivision"]],
   rows: `CL|La Colle|ラ・コル|2
 CO|La Condamine|ラ・コンダミーヌ地区|1
 FO|Fontvieille|フォンヴィエイユ|1

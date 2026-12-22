@@ -9,6 +9,7 @@ const BS: SubdivisionTable = {
   country: "BS",
   types: ["capital-district","district"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["district","subdivision"]],
   rows: `AK|Acklins|アクリンズ|1
 BI|Bimini|ビミニ|1
 BP|Black Point|ブラック・ポイント|1

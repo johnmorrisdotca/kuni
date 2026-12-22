@@ -9,6 +9,7 @@ const TZ: SubdivisionTable = {
   country: "TZ",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `01|Arusha|アルーシャ州|0
 02|Dar es Salaam|ダルエスサラーム州|0
 03|Dodoma|ドドマ州|0

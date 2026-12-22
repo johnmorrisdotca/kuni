@@ -9,6 +9,7 @@ const KR: SubdivisionTable = {
   country: "KR",
   types: ["capital-district","city","province","state"],
   typesJa: ["市","広域市","道","道"],
+  tags: [["district","subdivision"],["city","subdivision"],["province","subdivision"],["state","subdivision"]],
   rows: `11|Seoul|ソウル特別市|0
 26|Busan|釜山広域市|1
 27|Daegu|大邱広域市|1

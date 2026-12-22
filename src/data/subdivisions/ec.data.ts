@@ -9,6 +9,7 @@ const EC: SubdivisionTable = {
   country: "EC",
   types: ["province"],
   typesJa: ["県"],
+  tags: [["province","subdivision"]],
   rows: `A|Azuay|アスアイ県|0
 B|Bolívar|ボリーバル県|0
 C|Carchi|カルチ県|0

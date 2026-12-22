@@ -9,6 +9,7 @@ const KM: SubdivisionTable = {
   country: "KM",
   types: ["island"],
   typesJa: [null],
+  tags: [["island","subdivision"]],
   rows: `A|Anjouan|アンジュアン島|0
 G|Grande Comore|グランドコモロ島|0
 M|Mohéli|モヘリ島|0`,

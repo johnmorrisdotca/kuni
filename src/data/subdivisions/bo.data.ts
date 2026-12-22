@@ -9,6 +9,7 @@ const BO: SubdivisionTable = {
   country: "BO",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `B|Beni|ベニ県|0
 C|Cochabamba|コチャバンバ県|0
 H|Chuquisaca|チュキサカ県|0

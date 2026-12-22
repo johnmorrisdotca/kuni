@@ -9,6 +9,7 @@ const PT: SubdivisionTable = {
   country: "PT",
   types: ["autonomous-region","district"],
   typesJa: [null,"県"],
+  tags: [["region","subdivision"],["district","subdivision"]],
   rows: `01|Aveiro|アヴェイロ県|1
 02|Beja|ベージャ県|1
 03|Braga|ブラガ県|1

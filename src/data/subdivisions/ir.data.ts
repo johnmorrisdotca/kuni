@@ -9,6 +9,7 @@ const IR: SubdivisionTable = {
   country: "IR",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `00|Markazī|マルキャズィー州|0
 01|East Azerbaijan|東アーザルバーイジャーン州|0
 02|West Azarbaijan|西アーザルバーイジャーン州|0

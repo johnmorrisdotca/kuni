@@ -9,6 +9,7 @@ const CG: SubdivisionTable = {
   country: "CG",
   types: ["department","district"],
   typesJa: ["地方","県"],
+  tags: [["subdivision"],["district","subdivision"]],
   rows: `11|Bouenza|ブエンザ地方|0
 12|Pool|プール地方|0
 13|Sangha|サンガ地方|0

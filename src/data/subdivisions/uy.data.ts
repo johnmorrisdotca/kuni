@@ -9,6 +9,7 @@ const UY: SubdivisionTable = {
   country: "UY",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AR|Artigas|アルティガス県|0
 CA|Canelones|カネロネス県|0
 CL|Cerro Largo|セロ・ラルゴ県|0

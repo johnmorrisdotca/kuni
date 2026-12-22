@@ -9,6 +9,7 @@ const SN: SubdivisionTable = {
   country: "SN",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `DB|Diourbel|ジュルベル州|0
 DK|Dakar|ダカール州|0
 FK|Fatick|ファティック州|0

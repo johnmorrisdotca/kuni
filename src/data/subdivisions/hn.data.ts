@@ -9,6 +9,7 @@ const HN: SubdivisionTable = {
   country: "HN",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AT|Atlántida|アトランティダ県|0
 CH|Choluteca|チョルテカ県|0
 CL|Colón|コロン県|0

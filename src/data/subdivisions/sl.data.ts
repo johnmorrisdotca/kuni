@@ -9,6 +9,7 @@ const SL: SubdivisionTable = {
   country: "SL",
   types: ["province"],
   typesJa: [null],
+  tags: [["province","subdivision"]],
   rows: `E|Eastern|東部州|0
 N|Northern|北部州|0
 NW|North Western|北西部州|0

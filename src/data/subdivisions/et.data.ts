@@ -9,6 +9,7 @@ const ET: SubdivisionTable = {
   country: "ET",
   types: ["capital-district","region"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["region","subdivision"]],
   rows: `AA|Addis Ababa|アディスアベバ|0
 AF|Afar|アファール州|1
 AM|Amhara|アムハラ州|1

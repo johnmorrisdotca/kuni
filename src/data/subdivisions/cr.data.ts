@@ -9,6 +9,7 @@ const CR: SubdivisionTable = {
   country: "CR",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `A|Alajuela|アラフエラ州|0
 C|Cartago|カルタゴ州|0
 G|Guanacaste|グアナカステ州|0

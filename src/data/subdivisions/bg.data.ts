@@ -9,6 +9,7 @@ const BG: SubdivisionTable = {
   country: "BG",
   types: ["oblast"],
   typesJa: ["州"],
+  tags: [["subdivision"]],
   rows: `01|Blagoevgrad|ブラゴエヴグラト州|0
 02|Burgas|ブルガス州|0
 03|Varna|ヴァルナ州|0

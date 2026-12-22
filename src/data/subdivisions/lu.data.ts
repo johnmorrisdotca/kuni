@@ -9,6 +9,7 @@ const LU: SubdivisionTable = {
   country: "LU",
   types: ["canton"],
   typesJa: ["郡"],
+  tags: [["subdivision"]],
   rows: `CA|Capellen|カペレン郡|0|||L
 CL|Clervaux|クレルヴォー郡|0|||D
 DI|Diekirch|ディーキルヒ郡|0|||D
