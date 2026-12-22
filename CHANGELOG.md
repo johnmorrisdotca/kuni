@@ -6,6 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Kinds of place: every country, subdivision, city, grouping, withdrawn and reserved record has `tags`, and `/places` exports the `TAGS` vocabulary (names and search words in 11 languages), `placeFacets` and `placeTagsMatching`. / 場所の種類を追加しました。国、行政区画、都市、まとまり、廃止された国、予約コードの地域のすべてに `tags` が付き、`/places` から語彙の `TAGS`（11言語の名前と検索語）、`placeFacets`、`placeTagsMatching` を使えます。
+- `searchPlaces` finds a kind ("island countries", "首都", "県") in any of those languages, and takes `tag` and `kinds`. / `searchPlaces` が「island countries」「首都」「県」のような種類を各言語で探せるようになり、`tag` と `kinds` を指定できます。
+
+### Changed
+
+- `PlaceHit` can also be a subdivision, withdrawn country, reserved place or grouping. These appear only when a tag phrase, `tag` or `kinds` asks for them; check `kind` before reading `city`. / `PlaceHit` は行政区画、廃止された国、予約コードの地域、まとまりの場合もあります。種類の語句、`tag`、`kinds` で指定したときだけ返ります。`city` を読む前に `kind` を確認してください。
+
 ## [1.22.0] - 2026-12-15
 
 ### Added
