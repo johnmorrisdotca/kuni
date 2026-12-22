@@ -40,6 +40,8 @@ The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every
 A country:
 
 ```ts
+import type { SubdivisionType } from "@johnmorrisdotca/kuni/subdivisions";
+
 interface Country {
   alpha2: string;                 // "JP"
   alpha3: string;                 // "JPN"
@@ -65,6 +67,8 @@ interface Country {
 A subdivision:
 
 ```ts
+import type { SubdivisionType } from "@johnmorrisdotca/kuni/subdivisions";
+
 interface Subdivision {
   code: string;                   // "JP-13", always the full ISO 3166-2 code
   country: string;                // "JP"

@@ -32,6 +32,7 @@ states.filter((one) => one.type === "state").length;   // 50; DC and the six out
 ```ts
 import { loadSubdivisions } from "@johnmorrisdotca/kuni/load";
 
+const form = { country: "JP" };                          // what a form holds
 const regions = await loadSubdivisions(form.country);   // [] for a country with none, null for a code that is not one
 ```
 
