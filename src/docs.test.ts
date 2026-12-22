@@ -26,26 +26,18 @@ import * as subdivisions from "./subdivisions.ts";
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { name: string; version: string; exports: Record<string, unknown>; files: string[] };
 const readme = readFileSync("README.md", "utf8");
 
-// A README section's text, from its heading to the next heading of the same level.
-const section = (heading: string, level = "##") => {
-  const from = readme.indexOf(`\n${level} ${heading}\n`);
-  if (from < 0) throw new Error(`no "${level} ${heading}" in the README`);
-  const next = readme.indexOf(`\n${level} `, from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
-};
-
 describe("the README", () => {
   it("names every entry package.json exports, and no other", () => {
     const exported = Object.keys(pkg.exports).filter((key) => key !== "." && key !== "./package.json").map((key) => `${pkg.name}/${key.slice(2).replace("*", "<code>")}`);
-    const documented = readme + readFileSync("docs/guides/country-resources.md", "utf8");
+    const documented = readme + readFileSync("docs/guides/country-resources.md", "utf8") + readFileSync("docs/guides/entry-points.md", "utf8") + readFileSync("docs/guides/api.md", "utf8");
     for (const entry of exported) expect(documented, entry).toContain(`\`${entry}\``);
     // Any other entry the README names is one country's: /subdivisions/jp, /subdivisions/us.
     const named = [...readme.matchAll(/`(@johnmorrisdotca\/kuni\/[\w<>/-]+)`/g)].map((match) => match[1]);
     for (const entry of named) if (!exported.includes(entry)) expect(entry).toMatch(/^@johnmorrisdotca\/kuni\/((subdivisions|subdivision-facts)\/[a-z]{2}|names\/<language>|subdivision-names\/<language>)$/);
   });
 
-  it("names in its API table every runtime export of every entry", () => {
-    const table = section("API");
+  it("names in the API guide's table every runtime export of every entry", () => {
+    const table = readFileSync("docs/guides/api.md", "utf8");
     const rowOf = (entry: string) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
     for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/codes`, codes], [`${pkg.name}/subdivisions`, subdivisions], [`${pkg.name}/subdivision-reforms`, subdivisionReformsEntry], [`${pkg.name}/reserved`, reservedEntry], [`${pkg.name}/trivia`, triviaEntry], [`${pkg.name}/load`, load], [`${pkg.name}/facts`, facts], [`${pkg.name}/subdivision-facts`, subdivisionFacts], [`${pkg.name}/groupings`, groupingsEntry], [`${pkg.name}/withdrawn`, withdrawnEntry], [`${pkg.name}/capitals`, capitalsEntry], [`${pkg.name}/cities`, citiesEntry], [`${pkg.name}/places`, placesEntry], [`${pkg.name}/cities/capitals`, capitalCitiesEntry], [`${pkg.name}/cities/1m`, cities1mEntry], [`${pkg.name}/cities/100k`, cities100kEntry]] as const) {
       const row = rowOf(entry);
@@ -105,11 +97,12 @@ describe("the other documents", () => {
     const facts = JSON.parse(readFileSync("data-sources/wikidata-facts-2026-11-17.json", "utf8"));
     expect(facts.source).toBe("https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2");
     expect(facts.read).toBe("2026-11-17");
-    for (const file of ["NOTICE.md", "README.md", "data-sources/README.md"]) {
+    for (const file of ["NOTICE.md", "docs/guides/data-and-licences.md", "docs/guides/ja/data-and-licences.md", "data-sources/README.md"]) {
       const text = readFileSync(file, "utf8");
       expect(text, file).toContain("wikidata-facts-2026-11-17.json");
       expect(text, file).not.toContain("wikidata-facts-2026-10-09.json");
     }
+    expect(readme).not.toContain("wikidata-facts-2026-10-09.json");
   });
 
   it("carry the Unicode licence in NOTICE.md, which the package ships", () => {
