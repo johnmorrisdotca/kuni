@@ -283,7 +283,7 @@ const freezeCity = (row: CityRow, reading: string | null = null, place: CityPlac
  * ```ts
  * import type { CityName } from "@johnmorrisdotca/kuni/places";
  *
- * const tokyo: CityName = { id: "Q1490", name: { en: "Tokyo", ja: "東京都", jaShort: "東京" }, major: true };
+ * const tokyo: CityName = { id: "Q1490", name: { en: "Tokyo", ja: "東京都", jaShort: "東京" }, major: true, tags: ["city", "national-capital"] };
  * console.log(tokyo.name.jaShort);
  * ```
  */
