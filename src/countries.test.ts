@@ -68,6 +68,7 @@ describe("the countries", () => {
   it("carry what CLDR, Wikidata, countries-list and IANA say of Japan", () => {
     expect(country("JP")).toEqual({
       alpha2: "JP",
+      tags: ["country", "island", "island-country"],
       alpha3: "JPN",
       numeric: "392",
       kind: "iso",

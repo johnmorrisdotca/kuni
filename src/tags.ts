@@ -4,13 +4,20 @@ type TagLanguage = (typeof TAG_LANGUAGES)[number];
 
 type LocalTerms = Record<TagLanguage, readonly [string, string, ...string[]]>;
 
-const define = <Id extends string>(id: Id, reading: string, terms: LocalTerms, parent?: string) => {
+const define = <Id extends string>(id: Id, reading: string, terms: LocalTerms, parent?: "island" | "subdivision" | "city" | "grouping") => {
   const names = Object.fromEntries(TAG_LANGUAGES.map((lang) => [lang, terms[lang][0]])) as Record<TagLanguage, string>;
   const search = Object.fromEntries(TAG_LANGUAGES.map((lang) => [lang, Object.freeze(terms[lang].slice(1))])) as Record<TagLanguage, readonly string[]>;
   return Object.freeze({ id, ...names, reading, parent, search: Object.freeze(search) });
 };
 
-/** Place kinds, with display names, Japanese readings and search terms in all catalogue languages. */
+/** Place kinds, with display names, Japanese readings and search terms in all catalogue languages.
+ *
+ * @example
+ * ```ts
+ * import { TAGS } from "@johnmorrisdotca/kuni/places";
+ * console.log(TAGS.find((tag) => tag.id === "city")?.en); // "City"
+ * ```
+ */
 const TAGS = Object.freeze([
   define("country", "くに", {
     en: ["Country", "countries", "nations"], ja: ["国", "国家", "こっか"],
@@ -30,8 +37,8 @@ const TAGS = Object.freeze([
     "zh-Hans": ["旧国家", "历史国家"], "zh-Hant": ["舊國家", "歷史國家"], ko: ["옛 나라", "옛 국가"],
     pt: ["Antigo país", "antigos países"], ar: ["دولة سابقة", "دول سابقة"], ru: ["Бывшая страна", "бывшие страны"],
   }),
-  define("reserved-place", "よやくこーど", {
-    en: ["Reserved place", "reserved places", "reserved codes"], ja: ["予約コード", "予約コードの地域"],
+  define("reserved-place", "よやくこーどのちいき", {
+    en: ["Reserved place", "reserved places", "reserved codes"], ja: ["予約コードの地域", "予約コード"],
     fr: ["Lieu à code réservé", "codes réservés"], es: ["Lugar con código reservado", "códigos reservados"], de: ["Ort mit reserviertem Code", "reservierte Codes"],
     "zh-Hans": ["保留代码地区", "保留代码"], "zh-Hant": ["保留代碼地區", "保留代碼"], ko: ["예약 코드 지역", "예약 코드"],
     pt: ["Local com código reservado", "códigos reservados"], ar: ["مكان برمز محجوز", "رموز محجوزة"], ru: ["Место с зарезервированным кодом", "зарезервированные коды"],
@@ -43,7 +50,7 @@ const TAGS = Object.freeze([
     pt: ["Ilha", "ilhas", "arquipélagos"], ar: ["جزيرة", "جزر", "أرخبيل"], ru: ["Остров", "острова", "архипелаги"],
   }),
   define("island-country", "しまぐに", {
-    en: ["Island country", "island countries", "island nations"], ja: ["島国", "島の国", "しまのくに"],
+    en: ["Island country", "island countries", "island nations"], ja: ["島国", "島の国", "しまのくに", "shimaguni"],
     fr: ["Pays insulaire", "pays insulaires"], es: ["País insular", "países insulares"], de: ["Inselstaat", "Inselstaaten"],
     "zh-Hans": ["岛国", "岛屿国家"], "zh-Hant": ["島國", "島嶼國家"], ko: ["섬나라", "도서 국가"],
     pt: ["País insular", "países insulares"], ar: ["دولة جزرية", "دول جزرية"], ru: ["Островная страна", "островные государства"],
@@ -53,6 +60,12 @@ const TAGS = Object.freeze([
     fr: ["Pays sans littoral", "pays enclavé"], es: ["País sin litoral", "países sin litoral"], de: ["Binnenstaat", "Binnenstaaten"],
     "zh-Hans": ["内陆国", "内陆国家"], "zh-Hant": ["內陸國", "內陸國家"], ko: ["내륙국", "내륙 국가"],
     pt: ["País sem litoral", "países sem litoral"], ar: ["دولة حبيسة", "دول غير ساحلية"], ru: ["Страна без выхода к морю", "страны без выхода к морю"],
+  }),
+  define("uninhabited-place", "ひとがすんでいないばしょ", {
+    en: ["Uninhabited place", "uninhabited places"], ja: ["人が住んでいない場所", "無人の地域", "むじんのちいき"],
+    fr: ["Lieu inhabité", "lieux inhabités"], es: ["Lugar deshabitado", "lugares deshabitados"], de: ["Unbewohnter Ort", "unbewohnte Orte"],
+    "zh-Hans": ["无人居住地", "无人区"], "zh-Hant": ["無人居住地", "無人區"], ko: ["무인 지역", "사람이 살지 않는 곳"],
+    pt: ["Lugar desabitado", "lugares desabitados"], ar: ["مكان غير مأهول", "أماكن غير مأهولة"], ru: ["Необитаемое место", "необитаемые места"],
   }),
   define("subdivision", "ぎょうせいくかく", {
     en: ["Subdivision", "subdivisions", "administrative divisions"], ja: ["行政区画", "行政区分", "ぎょうせいくぶん"],
@@ -79,7 +92,7 @@ const TAGS = Object.freeze([
     pt: ["Província", "províncias"], ar: ["مقاطعة", "مقاطعات"], ru: ["Провинция", "провинции"],
   }, "subdivision"),
   define("prefecture", "けん", {
-    en: ["Prefecture", "prefectures", "Japanese prefectures"], ja: ["県", "都道府県", "とどうふけん"],
+    en: ["Prefecture", "prefectures"], ja: ["県", "都道府県", "とどうふけん", "todofuken"],
     fr: ["Préfecture", "préfectures"], es: ["Prefectura", "prefecturas"], de: ["Präfektur", "Präfekturen"],
     "zh-Hans": ["县", "都道府县"], "zh-Hant": ["縣", "都道府縣"], ko: ["현", "도도부현"],
     pt: ["Prefeitura", "prefeituras"], ar: ["محافظة", "محافظات"], ru: ["Префектура", "префектуры"],
@@ -103,19 +116,19 @@ const TAGS = Object.freeze([
     pt: ["Cidade", "cidades"], ar: ["مدينة", "مدن"], ru: ["Город", "города"],
   }),
   define("national-capital", "しゅと", {
-    en: ["National capital", "national capitals", "capital city", "capital cities", "capitals"], ja: ["首都", "国の首都", "くにのしゅと"],
+    en: ["National capital", "national capitals", "capital city", "capital cities", "capitals"], ja: ["首都", "国の首都", "くにのしゅと", "shuto"],
     fr: ["Capitale nationale", "capitales", "capitale"], es: ["Capital nacional", "capitales nacionales", "capitales"], de: ["Hauptstadt", "Hauptstädte"],
     "zh-Hans": ["首都", "国都"], "zh-Hant": ["首都", "國都"], ko: ["수도", "나라의 수도"],
     pt: ["Capital nacional", "capitais nacionais", "capitais"], ar: ["عاصمة", "عواصم"], ru: ["Столица государства", "столицы", "столица"],
   }, "city"),
-  define("regional-capital", "ちほうのちゅうしんとし", {
-    en: ["Regional capital", "regional capitals", "state capitals", "provincial capitals"], ja: ["地方の中心都市", "州都", "しゅうと", "県庁所在地", "けんちょうしょざいち"],
+  define("regional-capital", "ちほうのぎょうせいのちゅうしんち", {
+    en: ["Regional capital", "regional capitals", "state capitals", "provincial capitals"], ja: ["地方の行政の中心地", "州都", "しゅうと", "県庁所在地", "けんちょうしょざいち"],
     fr: ["Capitale régionale", "chefs-lieux"], es: ["Capital regional", "capitales regionales"], de: ["Regionalhauptstadt", "Landeshauptstädte"],
     "zh-Hans": ["地区首府", "省会"], "zh-Hant": ["地區首府", "省會"], ko: ["지역 수도", "도청 소재지"],
     pt: ["Capital regional", "capitais regionais"], ar: ["عاصمة إقليمية", "عواصم إقليمية"], ru: ["Региональная столица", "административные центры"],
   }, "city"),
-  define("grouping", "くくり", {
-    en: ["Grouping", "groupings", "groups of places"], ja: ["まとまり", "地域のくくり"],
+  define("grouping", "まとまり", {
+    en: ["Grouping", "groupings", "groups of places"], ja: ["まとまり", "地域のくくり", "くくり"],
     fr: ["Groupement", "groupements"], es: ["Agrupación", "agrupaciones"], de: ["Gebietsgruppe", "Gebietsgruppen"],
     "zh-Hans": ["地区分组", "区域组"], "zh-Hant": ["地區分組", "區域組"], ko: ["지역 분류", "지역 그룹"],
     pt: ["Agrupamento", "agrupamentos"], ar: ["مجموعة أماكن", "مجموعات أماكن"], ru: ["Группировка", "группы мест"],

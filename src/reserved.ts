@@ -5,6 +5,8 @@
 // picker built from `countries()` never offers one, and a lookup in the main entry never returns one.
 // docs/reserved.md says where each record comes from.
 
+import { RESERVED_TAGS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import { RESERVED_READ, RESERVED_ROWS } from "./data/reserved.data";
 import type { ReservedRow } from "./rows";
 
@@ -46,6 +48,8 @@ type ReservedKind = (typeof RESERVED_KINDS)[number];
  * ```
  */
 interface ReservedPlace {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** A name for it in kebab case that does not change: "ascension-island", "somaliland". */
   id: string;
   /** Its two letters, "AC" or "XA"; absent for a de-facto place, which has none. */
@@ -89,6 +93,7 @@ interface ReservedPlacesOptions {
 
 const expand = (row: ReservedRow): ReservedPlace => {
   const place: ReservedPlace = {
+    tags: RESERVED_TAGS[row.status],
     id: row.id,
     kind: row.kind,
     name: Object.freeze({ en: row.en, ja: row.ja }),

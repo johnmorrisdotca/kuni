@@ -22,6 +22,7 @@ const countryImports: Plugin = {
   setup(build) {
     const extension = build.initialOptions.format === "cjs" ? "cjs" : "js";
     build.onResolve({ filter: /^\.\/element\.js$/ }, () => ({ path: `./element.${extension}`, external: true }));
+    build.onResolve({ filter: /^\.\/(subdivisions|reserved|withdrawn)\.js$/ }, (args) => ({ path: `${args.path.slice(0, -3)}.${extension}`, external: true }));
     build.onResolve({ filter: /^\.\/cities\/(capitals|1m|100k|15k|where)\.js$/ }, (args) => ({ path: `${args.path.slice(0, -3)}.${extension}`, external: true }));
     build.onResolve({ filter: /^\.\.\/(subdivisions|subdivision-facts|cities)\/([a-z]{2}|names-[a-z]{2}|(capitals|100k)-[a-z0-9-]+)\.js$/ }, (args) => ({
       path: `./${args.path.split("/")[1]}/${basename(args.path, ".js")}.${extension}`,
