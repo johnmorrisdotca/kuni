@@ -40,7 +40,9 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
 
 Kuni is the country list every site ends up keeping for itself, kept once, with what a form, a profile page or a map quiz asks of it: the 250 countries with their ISO 3166-1 codes, and their 5,050 ISO 3166-2 subdivisions (Japan's prefectures, the American states, Canada's provinces and territories, France's regions and departments), all named in English, with Japanese where a source has it. Beside the names, in entries of their own so a page that only names countries does not carry them: each country's capital, population and area with the year each is for, coordinates, land borders, driving side and calendar conventions; each subdivision's capital, population and area; and 108 groupings, from the continents and the EU to Japan's eight regions; and, in a list of its own so no country picker shows them, the 31 countries that were withdrawn from ISO 3166-1 (the Soviet Union, Yugoslavia, Czechoslovakia, East Germany, Zaire) with the codes they held and what came after. The names are Unicode CLDR's, with Wikidata filling the gaps, so they are the same on a server and in a browser, which `Intl.DisplayNames` is not. It looks a country up by what somebody typed (Holland, ＵＳＡ, にほん, 米国) and a region by its code or its name. It works in [the demo](https://johnmorrisdotca.github.io/kuni/) with nothing to install.
 
-## In 30 seconds
+Kuni は、どのサイトも結局は自分で持つことになる国の一覧を、一か所にまとめたものです。入力欄、プロフィールのページ、地図クイズで必要になるものも入っています。250の国と ISO 3166-1 のコード、そして5,050の ISO 3166-2 の行政区画（日本の都道府県、アメリカの州、カナダの州と準州、フランスの地域圏と県）があり、すべて英語の名前を持ち、資料にあるものは日本語の名前も持ちます。名前のほかに、次のものが別々のエントリーポイントに入っているので、国の名前だけを出すページは余分なものを読み込みません。各国の首都、人口と面積（それぞれいつの値かを含みます）、座標、陸の国境、車が走る側、暦の習慣。各行政区画の首都、人口、面積。大陸や EU から日本の八地方まで、108のまとまり。さらに、ISO 3166-1 から廃止された31の国（ソビエト連邦、ユーゴスラビア、チェコスロバキア、東ドイツ、ザイール）と、その当時のコードと後継の国は、国の選択欄に出ないように別の一覧にしています。名前は Unicode CLDR のもので、足りないところは Wikidata で補っています。そのため、`Intl.DisplayNames` と違って、サーバーでもブラウザーでも同じ名前になります。人が入力した言葉（Holland、ＵＳＡ、にほん、米国）から国を探し、コードや名前から地域を探せます。何もインストールせずに[デモ](https://johnmorrisdotca.github.io/kuni/)で試せます。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/kuni
@@ -57,6 +59,8 @@ country("JP")?.callingCode;               // "+81"
 
 The figures and the groupings are entries of their own:
 
+国のデータとまとまりは、それぞれ別のエントリーポイントです。
+
 ```ts
 import { facts } from "@johnmorrisdotca/kuni/facts";
 import { membersOf } from "@johnmorrisdotca/kuni/groupings";
@@ -66,9 +70,13 @@ facts("FR")?.borders;                    // ["AD", "BE", "BR", "CH", "DE", "ES",
 membersOf("eu", { on: "2019-06-30" });   // the 28, the United Kingdom among them
 ```
 
-A day answers only for members whose joining day a source gives (`membersOf("brics", { on: "2015-01-01" })` leaves out Egypt, Ethiopia, Iran and the United Arab Emirates); `unknownMembersOf` lists the members whose day is not known (see 7. Groupings).
+A day answers only for members whose joining day a source gives (`membersOf("brics", { on: "2015-01-01" })` leaves out Egypt, Ethiopia, Iran and the United Arab Emirates); `unknownMembersOf` lists the members whose day is not known (see [Using the data](docs/guides/using-the-data.md)).
+
+日付を指定すると、資料に加盟日がある国だけが答えに入ります（`membersOf("brics", { on: "2015-01-01" })` には、エジプト、エチオピア、イラン、アラブ首長国連邦は入りません）。加盟日が分からない国は `unknownMembersOf` が一覧にします（[データの使い方](docs/guides/ja/using-the-data.md)を見てください）。
 
 One country's subdivisions are an entry of their own, so a page that needs Japan's prefectures carries Japan's and no other:
+
+1つの国の行政区画は、それだけで1つのエントリーポイントです。日本の都道府県が必要なページは、日本の分だけを読み込み、ほかの国の分は読み込みません。
 
 ```ts
 import prefectures from "@johnmorrisdotca/kuni/subdivisions/jp";
@@ -79,46 +87,45 @@ prefectures[12];      // { code: "JP-13", name: { en: "Tokyo", ja: "東京都" }
 
 Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 
-## Who it is for
+スコープ付きの名前でインストールしてください。npm にあるスコープなしの `kuni` は、別の人のパッケージです。
+
+## Who it is for / こんな人のために
 
 - **Forms and profiles** that ask where somebody lives: a country select in either language, a state or prefecture select under it, and a free-text box whose "UK" or "Holland" still resolves to a code.
+  **入力欄とプロフィール**：住んでいる場所を聞くフォーム向けです。どちらの言語でも使える国の選択欄、その下の州や都道府県の選択欄、そして「UK」や「Holland」と書いてもコードが分かる自由入力欄を作れます。
 - **Sites rendered on a server and hydrated in a browser**, where `Intl.DisplayNames` spells some countries differently in Node and in Chromium and the page does not match itself.
+  **サーバーで表示してブラウザーで引き継ぐサイト**：`Intl.DisplayNames` は Node と Chromium で一部の国の表記が違うため、ページの内容が食い違います。
 - **Japanese-language pages** that need アメリカ合衆国 and オンタリオ州, the four kinds of Japanese prefecture (都道府県), and prefecture readings in kana.
+  **日本語のページ**：アメリカ合衆国やオンタリオ州という名前、4種類の都道府県の区分、かなで書いた都道府県の読みが必要なページ向けです。
 - **Maps, quizzes and data pipelines** that join their own figures to a country or a region by its ISO code, or want the capital, the population, the neighbours and the groupings a quiz asks about.
+  **地図、クイズ、データ処理**：自分の数値を ISO のコードで国や地域に結び付けたい場合や、クイズで聞く首都、人口、隣の国、まとまりがほしい場合に使えます。
 - **Old records**: a table that still says SU, YU, CS, DD or ZR, or an export from before 1993, which `withdrawn(code)` names and points to the countries that came after.
+  **古い記録**：今も SU、YU、CS、DD、ZR と書かれた表や、1993年より前に書き出したデータ向けです。`withdrawn(code)` がその国の名前を答え、後継の国を示します。
 - **Build scripts** in sister packages (a map that draws any grouping, a site with a page per prefecture) that read plain numbers, stable codes and as-of dates.
+  **姉妹パッケージのビルドスクリプト**（どのまとまりでも描く地図や、都道府県ごとのページがあるサイトなど）：そのままの数値、変わらないコード、いつ時点かの日付を読みます。
 
-## Features
+## Features / 機能
 
-### What's in it
+### What's in it / 中身
 
-- **Every country.** The 249 ISO 3166-1 codes and Kosovo (XK, user-assigned), each with alpha-2, alpha-3 and numeric codes, its flag, continent, UN M49 subregion, calling code, currencies, top-level domain, capital, time zones and languages.
-- **Every subdivision.** 5,050 ISO 3166-2 codes in 200 countries: 3,594 at the first level and 1,456 below it (France's departments in its regions, England's councils in England), each with its level and parent.
-- **English and Japanese names** from Unicode CLDR 48.2, with CLDR's short forms (UK, アメリカ) and variants (Ivory Coast, 象牙海岸). Japanese names for 3,542 of the 3,594 first-level subdivisions, with `null` where a name is unavailable.
-- **Country names in nine more languages** (`/names/<language>`): French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic and Russian, from CLDR, each its own small entry (about 4 kB gzip). [Country names in more languages](./docs/guides/country-names-in-more-languages.md).
-- **Subdivision names in six more languages** (`/subdivision-names/<language>`): French, Spanish, German, Simplified and Traditional Chinese and Korean, from Unicode CLDR (and, for Spanish, German and Chinese, Wikidata labels), each its own entry, each name saying where it came from. A name neither source has is `null`: no machine translation. [Subdivision names in more languages](./docs/guides/subdivision-names-in-more-languages.md).
-- **Found by what somebody typed.** Case, accents, full-width letters, half-width kana and hiragana or katakana are folded away, and the aliases people use (Holland, UK, Burma, 米国) are known.
-- **Kinds of place**: prefecture, state, province, region and some thirty more, read from Wikidata, with the Japanese word for each (県, 州, 省) where a country's names agree on one.
-- **Capitals.** English and Japanese names for 245 country capitals (東京, キーウ) and capital records for 4,193 subdivisions. The subdivision records include 3,758 Japanese names and 46 kana readings. [Subdivision facts](./docs/subdivision-facts.md).
-- **Facts with their dates** (`/facts`): population and area with their years where available, coordinates of the country and its capital, land borders (confirmed by Natural Earth's outlines, so islands have none), the side of the road it drives on, and CLDR's first day of the week, measurement system, paper size and clock. `distanceKm` between two points.
-- **Trivia** (`/trivia`): when each country began as Wikidata has it, the languages that are official there and its largest city by the people of the city itself, not its urban area (Sydney, Toronto; Rome, not Milan). [docs/trivia.md](docs/trivia.md) lists what is missing.
-- **Facts about subdivisions** (`/subdivision-facts`): each one's capital, population, area and coordinates, one country at a time; complete for Japan's 47 prefectures.
-- **Capitals with a role** (`/capitals`): for the nine countries with more than one capital city or a capital that `capital` does not name alone, each city with its role (official, administrative, legislative, judicial, seat, political or economic) as the country's own government or law gives it; `null` for every other country. `docs/capitals.md` lists them.
-- **Withdrawn countries** (`/withdrawn`): the 31 entries of ISO 3166-3 (SU, YU, CS, DD, ZR and the rest), each with the codes it held, its name in English and Japanese, the years the code was in force and the codes for what came after it. They are never in `countries()`, so a picker does not offer the Soviet Union; a lookup by an old code says what it was.
-- **Places outside ISO 3166-1** (`/reserved`): the 14 places with a code or a flag in common use that are no country: seven reserved codes (AC, CP, CQ, DG, EA, IC, TA), three user-assigned (XA, XC, XO) and four de-facto states, each with its names and the state it lies in or is claimed by. They are never in `countries()`. [docs/reserved.md](docs/reserved.md) lists them.
-- **Cities** (`/cities`): load capitals (`/cities/capitals`), cities of at least a million people (`/cities/1m`), cities of 100,000 to under a million (`/cities/100k`), or cities of 15,000 to under 100,000 (`loadCities("15k")`). Use `/cities/<code>` for one country's cities. Each record has an ID, names, coordinates and available facts such as population, time zone and elevation. `citySet` finds a city by ID or by its distance from a point. [City coverage](./docs/cities.md).
-- **Olympic codes**: `country(code).ioc` is the International Olympic Committee's three-letter code ("JPN", "GER" for Germany, "SUI" for Switzerland) for the 209 countries that have one.
-- **Groupings** (`/groupings`): the seven continents, the 30 UN M49 areas, 24 international bodies (the UN, the EU, the euro area, Schengen, NATO, ASEAN, the Francophonie and more) with the days members joined and left, 16 informal groupings (the Middle East, the Balkans, the Sahel) each with its definition, and regions inside a country (Japan's 地方, the US Census regions).
-- **Small where it matters.** The countries and lookups are 23.7 kB minified and gzipped; one country's subdivisions are their own entry (Japan's 47, measured separately) or a dynamic import.
-- **Typed, frozen, pure and the same everywhere.** ESM and CommonJS, types for both, no dependencies, no network and no `Intl`. Every export carries a doc comment with a runnable example, which an editor shows on hover and the tests run.
-- **A demo to use, not just to read.** A page for each country, two countries compared, every country in a sortable table, the groupings explorer, fourteen seeded quizzes, a country and region form widget with its code to copy, and the data's quality in the open, each at an address of its own and downloadable as CSV, JSON, text, a Markdown table or SQL: [the demo](https://johnmorrisdotca.github.io/kuni/).
-- **Never a guess.** A value no source gives is `null`, with the reason written down (`docs/facts.md`, `docs/subdivision-facts.md`, `docs/ja-gaps.md`), never a plausible filler.
+- Every ISO 3166-1 country and Kosovo, and their ISO 3166-2 subdivisions, with names in English and Japanese.
+  ISO 3166-1 のすべての国とコソボ、そして ISO 3166-2 の行政区画を、英語と日本語の名前で収めています。
+- Capitals, facts with their dates, cities, groupings, withdrawn countries and kinds of place, each in an entry of its own.
+  首都、日付の付いた国のデータ、都市、まとまり、廃止された国、場所の種類は、それぞれ別のエントリーポイントにあります。
+- Typed, frozen and pure, with no dependencies. A value no source gives is `null`, never a guess.
+  型があり、凍結され、副作用のない関数で、依存パッケージはありません。どの資料にもない値は `null` で、推測はしません。
+
+Each feature is described in [Features](docs/guides/features.md).
+
+それぞれの機能は[機能](docs/guides/ja/features.md)で説明しています。
 
 [Build a country or subdivision card](https://johnmorrisdotca.github.io/kuni/builder.html). The [embed guide](docs/embeds.md) covers its fields, properties and messages. Cards support per-place `colors` and `capital="off"` for the native Chizu map; capital text stays separate. [Map colours and markers](docs/embeds.md#map-colours-and-markers).
 
-## Use it in your project
+[国や行政区画のカードを作る](https://johnmorrisdotca.github.io/kuni/builder.html)ページがあります。項目、プロパティ、メッセージは[埋め込みのガイド（英語）](docs/embeds.md)にあります。カードは、標準の Chizu の地図に場所ごとの `colors` と `capital="off"` を指定できます。首都の文字は別に扱います。[地図の色とマーカー（英語）](docs/embeds.md#map-colours-and-markers)も見てください。
 
-### Install under another name
+## Use it in your project / プロジェクトで使う
+
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install countries@npm:@johnmorrisdotca/kuni
@@ -129,7 +136,7 @@ import { country } from "countries";
 console.log(country("JP")?.name.en);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/kuni
@@ -139,183 +146,15 @@ npm install @johnmorrisdotca/kuni
 
 It ships ES modules and CommonJS, with types for both and `sideEffects: false`. CommonJS is there because Node scripts and some packages that will read it (an address parser among them) want `require`; the rest of the family is ES modules only.
 
-### The entry points
+ES モジュールと CommonJS の両方があり、どちらにも型が付き、`sideEffects: false` です。CommonJS があるのは、Node のスクリプトや、これを読み込む一部のパッケージ（住所の解析ツールなど）が `require` を使うためです。このファミリーのほかのパッケージは ES モジュールだけです。
 
-| Entry | What it carries | Size (minified + gzip) |
-| --- | --- | --- |
-| `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 23.7 kB min+gzip |
-| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 291.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 291.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/codes` | The 250 codes and `isCountryCode`, nothing else | 0.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivisions/<code>` | One country's subdivisions, every level (`/subdivisions/jp`, `/subdivisions/us`, lower case) | 0.4–5.0 kB; Japan 1.5 kB |
-| `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`, one dynamic import per country | 97.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivisions` | All 5,050 subdivisions and the subdivision lookups | 89.0 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivision-reforms` | `subdivisionReforms`: a dated note of a rearrangement, over the current codes | 1.4 kB min+gzip |
-| `@johnmorrisdotca/kuni/facts` | Every country's population, area, coordinates, borders, driving side and conventions | 8.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/trivia` | `trivia(code)`: when a country began, its official languages, its largest city | 7.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/zones` | A subdivision's IANA time zone, and the zone at a point in a country | 26.9 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivision-facts` | `loadSubdivisionFacts(code)`, one dynamic import per country | 161.1 kB min+gzip |
-| `@johnmorrisdotca/kuni/subdivision-facts/<code>` | One country's subdivision facts (`/subdivision-facts/jp`) | 0.4–7.3 kB; Japan 2.4 kB |
-| `@johnmorrisdotca/kuni/groupings` | The 108 groupings and their lookups | 17.7 kB min+gzip |
-| `@johnmorrisdotca/kuni/withdrawn` | The 31 withdrawn countries (ISO 3166-3) and `withdrawn(code)` | 2.1 kB min+gzip |
-| `@johnmorrisdotca/kuni/capitals` | `capitalsOf(code)`: the capitals, each with its role, of the countries that have more than one capital city | 1.0 kB min+gzip |
-| `@johnmorrisdotca/kuni/reserved` | The 14 places outside ISO 3166-1 (reserved and user-assigned codes, de-facto states) and `reservedPlace(code)` | 1.5 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities(...tiers)`, `citiesOf(code)` and `cityById(id)`: the lookups, with no city in it | 4.2 kB min+gzip (the docs site's figure counts every tier, which load on demand) |
-| `@johnmorrisdotca/kuni/names/<language>` | The countries' names in one more language, from CLDR: French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic or Russian (`/names/fr`, `/names/zh-Hans`) | 4.0–4.4 kB gzip each |
-| `@johnmorrisdotca/kuni/subdivision-names/<language>` | The subdivisions' names in French, Spanish, German, Simplified or Traditional Chinese or Korean, from CLDR and Wikidata, each with its source (`/subdivision-names/es`) | 32–46 kB gzip each (docs/bundle-size.json) |
-| `@johnmorrisdotca/kuni/places` | `continents()`, `countriesOf(continent)`, `searchPlaces(text, { lang, limit, match, kinds, tag })`, `placeFacets` and `cityNamesOf(code)`, for a place chooser | 67.6 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/capitals` | Every capital, of a country or of a subdivision | 188.2 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/1m` | The cities of a million people or more (capitals too) | 34.7 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/100k` | Cities with 100,000 to under 1 million people (capitals too) | 210.4 kB min+gzip |
-| `@johnmorrisdotca/kuni/cities/<code>` | One country's cities, every tier together (`/cities/jp`) | 3.1–150 kB gzip (China the largest, then the United States, 124 kB); Japan 37 kB |
+### The entry points / エントリーポイント
 
-### 1. The countries
+Each kind of data has an entry point of its own, so a page carries only what it imports. [Entry points](docs/guides/entry-points.md) lists every one with what it carries and its size, and [Using the data](docs/guides/using-the-data.md) shows the countries, subdivisions, facts, groupings, withdrawn countries, cities and search by kind of place, with an example of each.
 
-```ts
-import { countries, country, countryByName } from "@johnmorrisdotca/kuni";
+データの種類ごとにエントリーポイントがあるので、ページは読み込んだものだけを持ちます。[エントリーポイント](docs/guides/ja/entry-points.md)には、すべての内容と大きさがあります。[データの使い方](docs/guides/ja/using-the-data.md)では、国、行政区画、国のデータ、まとまり、廃止された国、都市、場所の種類での検索を、それぞれ例を付けて説明しています。
 
-country("jp");                      // alpha-2 in either case, "JPN" or "392" too
-countryByName("cote d'ivoire");     // Côte d'Ivoire, CI
-countries({ order: "ja" });         // in Japanese order, by reading where a name is in kanji
-country("DE")?.ioc;                 // "GER", the Olympic committee's code (absent where Wikidata gives none)
-```
-
-### 2. One country's subdivisions
-
-```ts
-import states from "@johnmorrisdotca/kuni/subdivisions/us";
-// const { SUBDIVISIONS } = require("@johnmorrisdotca/kuni/subdivisions/us");
-
-states.filter((one) => one.type === "state").length;   // 50; DC and the six outlying areas make 57
-```
-
-### 3. Loaded when they are wanted
-
-```ts
-import { loadSubdivisions } from "@johnmorrisdotca/kuni/load";
-
-const regions = await loadSubdivisions(form.country);   // [] for a country with none, null for a code that is not one
-```
-
-### 4. Every subdivision, on a server
-
-```ts
-import { subdivision, subdivisionByName, subdivisions, subdivisionTypeLabel } from "@johnmorrisdotca/kuni/subdivisions";
-
-subdivisionByName("オンタリオ州", { country: "CA" })?.code;   // "CA-ON"
-subdivisions("FR")?.length;                                  // 26 regions and overseas parts
-subdivisions("FR", { level: "all" })?.length;                // 124, with the departments
-subdivisionTypeLabel("JP-13", "ja");                         // "都"
-```
-
-### 5. The facts about a country
-
-```ts
-import { allFacts, distanceKm, facts, FACTS_READ } from "@johnmorrisdotca/kuni/facts";
-
-const japan = facts("JP")!;
-japan.population;     // 123366734
-japan.populationYear; // 2025, the same year for every country but the ones Wikidata fills in
-japan.areaKm2;        // 377973.68
-japan.capitalPoint;   // { lat: 35.69, lon: 139.69 }
-japan.borders;        // [], an island
-japan.drivingSide;    // "left"
-japan.weekStart;      // "sun"
-Math.round(distanceKm(japan.capitalPoint!, facts("GB")!.capitalPoint!)); // 9558
-FACTS_READ;           // "2026-10-09", the day Wikidata was read
-```
-
-Every population is the World Bank's Population, total (SP.POP.TOTL, CC BY 4.0) for 2025, so countries compare (India is ahead of China). `populationSource` says which. Kosovo, the Palestinian Territories, Taiwan, Western Sahara and a country the series does not give keep Wikidata's figure and year. Every other figure is Wikidata's, as it stood on the day in `FACTS_READ`. Antarctica has `population: null`, and an island `borders: []`; `docs/facts.md` lists every gap.
-
-A few countries have more than one capital city. `capital` stays one name; `capitalsOf` (the `/capitals` entry) gives each city and its role (`political` and `economic` as well as `official`, `administrative`, `legislative`, `judicial` and `seat`), as the country's own government or law says (the page and the line are in `docs/capitals.md`), and `null` for every country without an entry:
-
-```ts
-import { capitalsOf } from "@johnmorrisdotca/kuni/capitals";
-
-capitalsOf("ZA")?.map((one) => `${one.name.en} ${one.role}`); // ["Pretoria administrative", "Cape Town legislative", "Bloemfontein judicial"]
-capitalsOf("JP");                                            // null
-```
-
-### 6. The facts about subdivisions
-
-```ts
-import { loadSubdivisionFacts } from "@johnmorrisdotca/kuni/subdivision-facts";
-import prefectures from "@johnmorrisdotca/kuni/subdivision-facts/jp";
-
-prefectures[0].capital;     // { en: "Sapporo", ja: "札幌市", reading: "さっぽろし" }
-prefectures[12].population; // 14264798, for 2022
-(await loadSubdivisionFacts("US"))?.find((one) => one.code === "US-CA")?.capital?.en; // "Sacramento"
-```
-
-### 7. Groupings
-
-```ts
-import { grouping, groupings, groupingsOf, membersOf, unknownMembersOf } from "@johnmorrisdotca/kuni/groupings";
-
-grouping("eu")?.name.ja;                                  // "欧州連合"
-grouping("eu")?.others?.filter((one) => one.status === "candidate").length; // 9
-membersOf("eu", { on: "2019-06-30" })?.includes("GB");     // true
-membersOf("brics", { on: "2015-01-01" })?.includes("EG");  // false: Egypt joined in 2024
-unknownMembersOf("brics", { on: "2015-01-01" });          // ["ID"]: no day is given for Indonesia; not counted as a member
-membersOf("g7", { on: "1975-06-01" });                    // []: the page gives 1975 only, so the six are unknown that day
-unknownMembersOf("g7", { on: "1975-06-01" });             // ["DE", "FR", "GB", "IT", "JP", "US"]
-membersOf("g7", { on: "1975-12-31" })?.includes("DE");    // true: a year counts from its end
-groupingsOf("NO", { kind: "membership" }).map((one) => one.id); // ["un", "schengen", "eea", "nato", "oecd", "nordic-council"]
-membersOf("jp-kanto");                                    // ["JP-08", ..., "JP-14"]
-groupings({ kind: "informal" }).map((one) => one.id);     // ["middle-east", "latin-america", ...]
-```
-
-Each grouping has `definition`, `source` (name, address and licence) and `asOf`; an informal one has `informal: true` and, where definitions disagree, a `note`. `docs/groupings.md` cross-checks the bodies' lists against Wikidata and says what each grouping follows.
-
-### 8. Withdrawn countries
-
-```ts
-import { withdrawn, withdrawnCountries } from "@johnmorrisdotca/kuni/withdrawn";
-
-withdrawn("SU")[0].name.en;          // "Soviet Union" (also by "SUHH", "SUN" or "810")
-withdrawn("SU")[0].until;            // "1992"
-withdrawn("YU")[0].successors;       // ["CS"]: ISO's new code, itself withdrawn (below)
-withdrawn("CS").map((one) => one.code); // ["CSXX", "CSHH"]: Serbia and Montenegro, then Czechoslovakia
-withdrawn("BY")[0].reusedBy;         // "BY": the Byelorussian SSR's code is Belarus's now
-withdrawnCountries().length;         // 31
-```
-
-The 31 are the entries of ISO 3166-3, whose codes, years and successors are the published list's, transcribed once and pinned whole by a test; their names in English and Japanese are Wikidata's (property P773). A successor is exactly the new code ISO lists, and may itself be withdrawn: Yugoslavia's is `CS`, which `withdrawn("CS")` answers as Serbia and Montenegro first and Czechoslovakia after. [docs/withdrawn.md](./docs/withdrawn.md) says how, and lists their Japanese names for review. They are a list of their own: `country("SU")` is still `null`, `isCountryCode("SU")` is still `false` and `countries()` never holds them. A lookup by a code answers every withdrawn country that held it, the last one first, and an empty list for anything else; a record whose alpha-2 code a current country holds now (`BY`, `AI`, `BQ`, `GE`, `SK`) says so in `reusedBy`.
-
-### 9. Cities
-
-```ts
-import { citySet, citiesOf, cityById } from "@johnmorrisdotca/kuni/cities";
-import { countriesOf, searchPlaces } from "@johnmorrisdotca/kuni/places";
-import { capitalCities } from "@johnmorrisdotca/kuni/cities/capitals";
-import { cities1m } from "@johnmorrisdotca/kuni/cities/1m";
-
-const world = citySet(capitalCities(), cities1m());   // tiers joined; each is its own import
-world.byId("Q90")?.name.ja;                           // "パリ"
-world.inCountry("JP").length;                         // the Japanese capitals and cities of a million or more
-world.nearest({ lat: 48.8566, lon: 2.3522 })?.city.name.en; // "Paris", for a "you are here" marker
-
-const japan = await citiesOf("JP");          // one country's cities, every tier, fetched when asked for
-const paris = await cityById("Q90");                  // one city by its id (tiers loaded until it is found)
-countriesOf("OC");                                    // the countries of a continent, from the groupings
-(await searchPlaces("パリ", { lang: "ja" }))[0].label; // "パリ": English, Japanese or native names, accents and kana folded
-```
-
-A capital can appear in `capitals` and in its population tier. `citySet` keeps each city once. `id` is the Wikidata item (`"Q90"`), or `"ne:<number>"` where only Natural Earth has the place. A merged ID still resolves to the city it became. `name.ja` and `name.native` are optional. `name.jaShort` is the short Japanese name a map labels a city by (東京 for 東京都, 大阪 for 大阪市), beside the full `name.ja`. `timeZone` is the IANA zone a page gives a date formatter to show the time there (`timeZoneEstimated` is true where it is the nearest zone.tab city's or the subdivision's choice, not named by a source); `elevation` is the height above sea level in whole metres, left out where Wikidata has none; a city's languages are its country's, `country(city.country).languages`. [Use the cities](./docs/guides/cities.md) has the rest.
-
-### Search by kind of place
-
-```ts
-import { placeFacets, searchPlaces } from "@johnmorrisdotca/kuni/places";
-
-(await searchPlaces("島国"))[0].tags;                                  // ["country", "island", "island-country"]
-(await searchPlaces("", { country: "JP", tag: "prefecture" })).length; // 20, the default limit
-(await placeFacets("", { country: "JP", tag: "prefecture" })).total;   // 47
-```
-
-Every country, subdivision, city, grouping, withdrawn and reserved place has `tags`: its kind and the broader kinds. `TAGS` is the vocabulary, with names and search words in English, Japanese, French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic and Russian. `searchPlaces` finds a whole tag phrase in any of them, after exact names and codes. `tag` keeps records with any of the tags given, `kinds` chooses the record types, `placeFacets` counts matches per tag and `placeTagsMatching` says which tags a phrase names.
-
-### In a page, with no bundler
+### In a page, with no bundler / ビルドツールなしでページに入れる
 
 ```html
 <script type="module">
@@ -324,9 +163,11 @@ Every country, subdivision, city, grouping, withdrawn and reserved place has `ta
 </script>
 ```
 
-### A card in a framework
+### A card in a framework / フレームワークでカードを使う
 
 React 19:
+
+React 19 の場合：
 
 ```jsx
 import "@johnmorrisdotca/kuni/element/define";
@@ -334,6 +175,8 @@ export function Japan() { return <kuni-card code="JP" fields="name flag map capi
 ```
 
 Configure Vue's template compiler with `isCustomElement: tag => tag.startsWith("kuni-")`:
+
+Vue のテンプレートコンパイラーには `isCustomElement: tag => tag.startsWith("kuni-")` を設定します。
 
 ```vue
 <script setup>
@@ -351,15 +194,21 @@ import "@johnmorrisdotca/kuni/element/define";
 
 The `@johnmorrisdotca/kuni/element` entry exports the class and `defineCard(tag?)`; `@johnmorrisdotca/kuni/element/define` registers the tag. Both are safe to import on a server. The builder also supplies plain HTML, Vue, Svelte, Angular and iframe examples.
 
-## Every way to use it
+`@johnmorrisdotca/kuni/element` のエントリーポイントは、クラスと `defineCard(tag?)` を公開します。`@johnmorrisdotca/kuni/element/define` はタグを登録します。どちらもサーバーで読み込んでも安全です。カードを作るページでは、HTML、Vue、Svelte、Angular、iframe の例も出せます。
+
+## Every way to use it / 使い方のいろいろ
 
 The [demo](https://johnmorrisdotca.github.io/kuni/), the [docs](https://johnmorrisdotca.github.io/kuni/docs/) (English and Japanese) and the [embed page](https://johnmorrisdotca.github.io/kuni/embed/). Each way below is a tested file in [`examples/`](./examples) (`pnpm test:usage`).
 
+[デモ](https://johnmorrisdotca.github.io/kuni/)、[ドキュメント](https://johnmorrisdotca.github.io/kuni/docs/)（英語と日本語）、[埋め込みのページ](https://johnmorrisdotca.github.io/kuni/embed/)があります。下の使い方はどれも、[`examples/`](./examples) にあるテスト済みのファイルです（`pnpm test:usage`）。
+
 Guides: [script tag](./docs/guides/html-and-cdn.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte, Angular](./docs/guides/frameworks.md), [iframe](./docs/guides/embed-in-an-iframe.md), [TypeScript and Node](./docs/guides/typescript-and-node.md).
 
-## Examples
+ガイド：[script タグ](./docs/guides/ja/html-and-cdn.md)、[Vite と webpack](./docs/guides/ja/bundlers.md)、[React、Vue、Svelte、Angular](./docs/guides/ja/frameworks.md)、[iframe](./docs/guides/ja/embed-in-an-iframe.md)、[TypeScript と Node](./docs/guides/ja/typescript-and-node.md)。
 
-### A country select, in either language
+## Examples / 使用例
+
+### A country select, in either language / どちらの言語でも使える国の選択欄
 
 ```ts
 import { countries } from "@johnmorrisdotca/kuni";
@@ -368,7 +217,7 @@ const options = (lang: "en" | "ja") =>
   countries({ order: lang }).map((one) => ({ value: one.alpha2, label: `${one.flag} ${one.name[lang]}` }));
 ```
 
-### A state or prefecture select that follows it
+### A state or prefecture select that follows it / 国に合わせて変わる州や都道府県の選択欄
 
 ```ts
 import { loadSubdivisions } from "@johnmorrisdotca/kuni/load";
@@ -381,7 +230,9 @@ async function regionOptions(countryCode: string, lang: "en" | "ja") {
 
 The Japanese name is `null` where no source has one, so the fallback to English is the page's choice, made in the open.
 
-### What somebody typed into a free-text country box
+どの資料にも日本語の名前がないときは `null` になります。そこで英語を出すかどうかは、ページ側がはっきり決めます。
+
+### What somebody typed into a free-text country box / 自由入力の国の欄に入力された言葉
 
 ```ts
 import { countryByName } from "@johnmorrisdotca/kuni";
@@ -392,7 +243,7 @@ for (const typed of ["UK", "the Netherlands", "ＵＳＡ", "にほん", "Burma",
 // UK GB · the Netherlands NL · ＵＳＡ US · にほん JP · Burma MM · Narnia (keep their words, no flag)
 ```
 
-### A name that is two places
+### A name that is two places / 2つの場所にある名前
 
 ```ts
 import { subdivisionByName, subdivisionsByName } from "@johnmorrisdotca/kuni/subdivisions";
@@ -401,7 +252,6 @@ subdivisionByName("Punjab");                       // null: it is in India and i
 subdivisionsByName("Punjab").map((one) => one.code); // ["IN-PB", "PK-PB"]
 subdivisionByName("Punjab", { country: "PK" })?.code; // "PK-PB"
 ```
-
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kuni/main/docs/images/find-desk-dark.webp">
@@ -427,14 +277,14 @@ subdivisionByName("Punjab", { country: "PK" })?.code; // "PK-PB"
 </picture>
 <br><em>The search panel shows all countries using the typed calling code, currency or domain.</em>
 
-### Validate an exact country code
+### Validate an exact country code / 国コードが正しいか確かめる
 
 ```ts
 import { isCountryCode } from "@johnmorrisdotca/kuni/codes";
 console.log(isCountryCode("JP"),isCountryCode("jp"));
 ```
 
-### Read a dated country figure
+### Read a dated country figure / 日付の付いた国の数値を読む
 
 ```ts
 import { facts,FACTS_READ } from "@johnmorrisdotca/kuni/facts";
@@ -446,223 +296,103 @@ console.log(FACTS_READ,japan?.population,japan?.populationYear);
 
 The [documentation](https://johnmorrisdotca.github.io/kuni/docs/) provides paired guides, local search and checked examples. The [complete country-resource catalogue](docs/guides/country-resources.md) names every existing per-country import, including subdivisions and their facts.
 
-The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every export of every entry point with its signature and its comment. `pnpm docs:site` retains the index anchors and builds individual reference pages from source, so the documentation stays with the code.
+[ドキュメント](https://johnmorrisdotca.github.io/kuni/docs/)には、英語と日本語のガイド、ページ内の検索、確認済みの例があります。[国ごとのデータの一覧（全部）](docs/guides/ja/country-resources.md)には、行政区画とそのデータを含め、国ごとのすべての import 先があります。
 
-| Entry | Exports |
-| --- | --- |
-| `@johnmorrisdotca/kuni` | `country`, `countries`, `countryByName`, `countryName`, `dependenciesOf`, `flag`, `continentName`, `continentReading`, `subregionName`, `fold`, `foldKana`, `isCountryCode`, `COUNTRY_CODES`, `COUNTRY_STATUSES`, `CONTINENTS`, `LANGUAGES`, `VERSION`, and the types `Country`, `CountryCode`, `CountryStatus`, `Continent`, `Language`, `CountriesOptions`, `CountryOrder`, `CountryNameOptions`, `Subdivision` and `SubdivisionType` |
-| `@johnmorrisdotca/kuni/codes` | `COUNTRY_CODES`, `isCountryCode` and the type `CountryCode` |
-| `@johnmorrisdotca/kuni/subdivisions` | `subdivisions`, `allSubdivisions`, `subdivision`, `subdivisionByShortCode`, `subdivisionByName`, `subdivisionsByName`, `subdivisionByFormerCode`, `subdivisionsByFormerCode`, `subdivisionTypeLabel`, `SUBDIVISION_TYPES`, and the types `Subdivision`, `SubdivisionType`, `Level`, `SubdivisionsOptions` and `SubdivisionByNameOptions` |
-| `@johnmorrisdotca/kuni/subdivision-reforms` | `subdivisionReforms`, and the types `SubdivisionReform` and `SubdivisionReformUnit` |
-| `@johnmorrisdotca/kuni/subdivisions/<code>` | the country's list as the default export and as `SUBDIVISIONS` |
-| `@johnmorrisdotca/kuni/load` | `loadSubdivisions` and the type `Subdivision` |
-| `@johnmorrisdotca/kuni/facts` | `facts`, `allFacts`, `distanceKm`, `FACTS_READ`, and the types `CountryFacts`, `LatLon`, `DrivingSide`, `WeekStart`, `MeasurementSystem`, `PaperSize` and `HourCycle` |
-| `@johnmorrisdotca/kuni/trivia` | `trivia`, `allTrivia`, `TRIVIA_READ`, `CountryTrivia` |
-| `@johnmorrisdotca/kuni/zones` | `subdivisionTimeZone`, `timeZoneAt`, and the type `ZoneAnswer` |
-| `@johnmorrisdotca/kuni/subdivision-facts` | `loadSubdivisionFacts`, and the types `SubdivisionFacts` and `LatLon` |
-| `@johnmorrisdotca/kuni/subdivision-facts/<code>` | the country's subdivision facts as the default export and as `SUBDIVISION_FACTS` |
-| `@johnmorrisdotca/kuni/withdrawn` | `withdrawn`, `withdrawnCountries`, `WITHDRAWN_READ` and the type `WithdrawnCountry` |
-| `@johnmorrisdotca/kuni/capitals` | `capitalsOf`, `CAPITALS_READ`, and the types `CountryCapital` and `CapitalRole` |
-| `@johnmorrisdotca/kuni/reserved` | `reservedPlace`, `reservedPlaces`, `RESERVED_KINDS`, `RESERVED_READ`, and the types `ReservedPlace`, `ReservedKind` and `ReservedPlacesOptions` |
-| `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities`, `citiesOf`, `cityById`, `CITY_TIERS`, and the types `City`, `CityAt`, `CitySet`, `CitySource`, `CityTier` and `NearestOptions` |
-| `@johnmorrisdotca/kuni/names/fr`, `@johnmorrisdotca/kuni/names/es`, `@johnmorrisdotca/kuni/names/de`, `@johnmorrisdotca/kuni/names/zh-Hans`, `@johnmorrisdotca/kuni/names/zh-Hant`, `@johnmorrisdotca/kuni/names/ko`, `@johnmorrisdotca/kuni/names/pt`, `@johnmorrisdotca/kuni/names/ar`, `@johnmorrisdotca/kuni/names/ru` | each: `names` (also the default export), with `countryName`, `countryVariants`, `countryByName`, `countries` and `fold`, and the types `Names`, `NamedCountry`, `NamesLanguage`, `NamesListOptions` and `NamesNameOptions` |
-| `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko` | each: `names` (also the default export), with `subdivisionName`, `subdivisionNameSource`, `subdivisionsByName`, `subdivisionByName`, `subdivisionsOf`, `count` and `fold`, and the types `SubdivisionNames`, `NamedSubdivision`, `NameSource`, `SubdivisionNamesLanguage` and `SubdivisionNamesSearchOptions` |
-| `@johnmorrisdotca/kuni/places` | `continents`, `countriesOf`, `searchPlaces`, `placeFacets`, `placeTagsMatching`, `TAGS`, `cityNamesOf`, and the types `CityName`, `PlaceContinent`, `PlaceFacets`, `PlaceHit`, `PlaceKind`, `PlaceTag`, `PlaceTagId` and `SearchPlacesOptions` |
-| `@johnmorrisdotca/kuni/cities/capitals` | `capitalCities`, `CITIES_READ` |
-| `@johnmorrisdotca/kuni/cities/1m` | `cities1m`, `CITIES_READ` |
-| `@johnmorrisdotca/kuni/cities/100k` | `cities100k`, `CITIES_READ` |
-| `@johnmorrisdotca/kuni/cities/<code>` | the country's cities as the default export and as `CITIES` |
-| `@johnmorrisdotca/kuni/groupings` | `groupings`, `grouping`, `groupingsOf`, `membersOf`, `unknownMembersOf`, `GROUPING_KINDS`, and the types `Grouping`, `GroupingKind`, `GroupingMember`, `GroupingName`, `GroupingOther`, `GroupingSource`, `GroupingStatus`, `GroupingsOptions` and `GroupingDateOptions` |
+The [API guide](docs/guides/api.md) lists the runtime exports of every entry point and the shape of a country, a subdivision, the facts and a grouping. The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every export with its signature.
 
-A country:
+[API のガイド](docs/guides/ja/api.md)には、すべてのエントリーポイントが公開しているものと、国、行政区画、国のデータ、まとまりの形があります。[API リファレンス](https://johnmorrisdotca.github.io/kuni/api.html)には、公開しているものがすべて、型と一緒に並んでいます。
 
-```ts
-interface Country {
-  alpha2: string;                 // "JP"
-  alpha3: string;                 // "JPN"
-  numeric: string;                // "392"
-  kind: "iso" | "user";           // "user" for Kosovo, XK
-  name: { en: string; ja: string; local?: string };   // local: its own name, "Deutschland"
-  shortName?: { en?: string; ja?: string };           // "UK", アメリカ
-  reading?: string;               // hiragana, where the Japanese name is in kanji: "にほん"
-  flag: string;                   // the flag emoji
-  continent: "AF" | "AN" | "AS" | "EU" | "NA" | "OC" | "SA";   // from UN M49; Antarctica by hand
-  subregion?: string;             // UN M49: "030", Eastern Asia
-  callingCode?: string;           // "+81"; "+1" for every member of the North American plan
-  currency?: string[];            // ["JPY"]
-  tld?: string;                   // "jp"; "uk" for GB
-  capital?: { en: string; ja: string };   // "Tokyo", 東京
-  zones?: string[];               // ["Asia/Tokyo"]
-  languages?: string[];           // ["ja"]
-  subdivisionType?: SubdivisionType;   // "prefecture"
-  aliases?: string[];             // other names it goes by
-}
-```
-
-A subdivision:
-
-```ts
-interface Subdivision {
-  code: string;                   // "JP-13", always the full ISO 3166-2 code
-  country: string;                // "JP"
-  shortCode: string;              // "13"
-  type: SubdivisionType | null;   // "metropolis"; null where no source says
-  level: 1 | 2 | 3;
-  parent?: string;                // "FR-IDF" for FR-75C, below the first level
-  name: { en: string; ja: string | null };
-  reading?: string;               // Japan's prefectures: "とうきょうと"
-}
-```
-
-The facts about a country:
-
-```ts
-interface CountryFacts {
-  alpha2: string;                 // "JP"
-  population: number | null;      // 123366734; null with no permanent population
-  populationYear: number | null;  // 2025
-  populationSource: "World Bank SP.POP.TOTL" | "Wikidata" | null;
-  areaKm2: number | null;         // 377973.68
-  areaYear: number | null;        // where Wikidata gives one
-  areaOf: "whole" | "land" | null;
-  point: { lat: number; lon: number } | null;         // Wikidata's point for the country, not a computed centroid
-  capitalPoint: { lat: number; lon: number } | null;
-  borders: readonly string[];     // land borders, alpha-2; [] for an island
-  drivingSide: "left" | "right" | null;
-  weekStart: "mon" | "sun" | "sat" | "fri";
-  measurement: "metric" | "US" | "UK";
-  paper: "A4" | "US-Letter";
-  hourCycle: "h12" | "h23";
-}
-```
-
-A grouping:
-
-```ts
-interface Grouping {
-  id: string;                     // "eu", "m49-030", "continent-as", "middle-east", "jp-kanto"
-  kind: "continent" | "m49" | "membership" | "informal" | "subdivision";
-  name: { en: string; ja: string };
-  shortName?: { en?: string; ja?: string };   // "EU"
-  reading?: string;               // "おうしゅうれんごう"
-  otherNames?: readonly { en: string; ja: string; reading?: string }[];   // Kansai (関西地方) for the Kinki region
-  informal: boolean;
-  country?: string;               // for regions inside a country: "JP"
-  parent?: string;                // for UN M49: "m49-142"
-  sets?: readonly string[];       // for regions inside a country: the divisions it is part of
-  members: readonly string[];     // alpha-2 codes, or ISO 3166-2 inside a country
-  periods?: readonly { code: string; since: string | null; until: string | null }[];   // bodies only
-  others?: readonly { code: string; status: "candidate" | "associate" | "observer" | "suspended" }[];
-  definition: string;
-  note?: string;
-  source: { name: string; url: string; licence: string };
-  asOf: string;                   // "2026-10-09"
-}
-```
-
-Every function is pure and every object it hands out is frozen. A code or a name that is not one gives `null` (or an empty list), never a near miss.
-
-## Theming
+## Theming / 見た目の設定
 
 The data and lookup entries leave styling to the host page. The optional `<kuni-card>` supports `theme="light"`, `theme="dark"` and `theme="auto"`, plus per-region map colours. [Card and embed guide](./docs/guides/country-card-and-embeds.md).
 
-## Limits
+データと検索のエントリーポイントは、見た目をページ側に任せます。任意で使える `<kuni-card>` は `theme="light"`、`theme="dark"`、`theme="auto"` と、地域ごとの地図の色に対応しています。[カードと埋め込みのガイド](./docs/guides/ja/country-card-and-embeds.md)を見てください。
 
-| Limit | Value | Where |
-| --- | --- | --- |
-| Countries | 250: the 249 ISO 3166-1 codes and XK | `COUNTRY_CODES` |
-| Subdivisions | 5,050 in 200 countries; 3,594 at level 1, 1,456 at level 2, none at level 3 | `allSubdivisions` |
-| Japanese names of subdivisions | 3,542 of 3,594 at level 1 (3,376 from CLDR, 65 overrides, 101 from Wikidata); 4,766 of all 5,050 | `name.ja`, [docs/ja-gaps.md](./docs/ja-gaps.md) |
-| Kinds of place | known for 4,745 of 5,050; the rest are `null` | `type` |
-| Readings in kana | Japan's 47 prefectures, and the 53 country names written with kanji | `reading` |
-| Capitals | 245 of 250 countries, each in English and Japanese. 4,193 of 5,050 subdivisions (3,080 of 3,594 at the first level), 46 with kana readings | `capital`, `SubdivisionFacts.capital` |
-| Population | 249 of 250 countries, 247 with a year; 4,293 of 5,050 subdivisions | `/facts`, `/subdivision-facts` |
-| Area | 250 of 250 countries; 4,403 of 5,050 subdivisions | `areaKm2` |
-| Coordinates | 250 of 250 countries, 245 capitals; 4,810 of 5,050 subdivisions | `point`, `capitalPoint` |
-| Land borders | 327 pairs; 166 countries have one or more, 84 (islands, and Antarctica) none | `borders` |
-| Trivia | inception 224 of 250, official languages 246, largest city 236 | `/trivia` |
-| Olympic codes | 209 of 250 countries | `ioc` |
-| Withdrawn countries | the 31 of ISO 3166-3, each with a successor | `/withdrawn` |
-| Places outside ISO 3166-1 | 14, 12 with a parent | `/reserved` |
-| Groupings | 7 continents, 30 UN M49 areas, 24 bodies, 16 informal, 31 inside a country | `/groupings` |
-| Languages | English and Japanese | `LANGUAGES` |
+## Limits / 上限
 
-Extra translations are available through `/names/<language>` and `/subdivision-names/<language>`. CLDR marks nearly all of its Japanese subdivision names "provisional"; where Wikidata names a place differently, CLDR's name is kept and the difference listed in [docs/disagreements.md](./docs/disagreements.md) (226 of 4,313 compared) for review. CLDR's trailing brackets are taken off by a rule listed in [docs/name-rules.md](./docs/name-rules.md). The Japanese names a reviewer found wrong (56) and the English names that failed the check against Wikidata's labels (59) are corrected by hand, with their reasons, in [docs/disagreements.md](./docs/disagreements.md). Where ISO 3166-2 has changed since CLDR's release (Norway's counties of 2024), the codes follow ISO.
+Not every place has every value. [Limits and coverage](docs/guides/limits.md) counts what is there and what is missing.
 
-## Accessibility
+すべての場所にすべての値があるわけではありません。[上限と収録範囲](docs/guides/ja/limits.md)に、あるものと足りないものの数をまとめています。
+
+## Accessibility / アクセシビリティ
 
 The lookup API gives a page names, codes and readings that a screen reader can say and a person can find by typing.
 
-- **Names in the reader's language.** Every country and nearly every first-level subdivision has a Japanese name, and Japan's prefectures and the kanji country names have readings in hiragana, for furigana or for a screen reader.
-- **Forgiving search.** A person who types in kana, in full-width letters or without accents still finds the place.
-- **Flags are never the only label.** A flag is an emoji that many screen readers say only as two letters; the demo always writes the name beside it.
-- **In the demo's views**, the country page's outline has a label naming the country, every table has column headers (the table of every country sorts from its headers, which are buttons and say which way they sort), a quiz's answer is said in words as well as colour, and the time in each zone is text, not a moving picture.
-- **In the demo**, every panel is a labelled region, each box has a label, the answers are `aria-live`, the list of subdivisions is a real table with column headers, every control is at least 44 pixels square, and the page fits a phone at 390 pixels.
-- **Not yet.** The demo's colours have not been measured against WCAG contrast ratios, and its Japanese has not been read by a native reader (see [Languages](#languages)).
+検索の API は、画面読み上げが読める名前、コード、読みをページに渡します。人は入力して探せます。
 
-## Browser and runtime support
+Every country and nearly every first-level subdivision has a Japanese name, and search accepts kana, full-width letters and words without accents. [Accessibility](docs/guides/accessibility.md) says what is done and what is not yet.
+
+すべての国と、ほぼすべての第1階層の行政区画に日本語の名前があります。検索はかな、全角文字、アクセント記号なしの言葉も受け付けます。できていることと、まだできていないことは[アクセシビリティ](docs/guides/ja/accessibility.md)にあります。
+
+## Browser and runtime support / ブラウザーと実行環境
 
 The package is data and plain functions, so it runs anywhere JavaScript does: any browser with ES2022 and Unicode property escapes in regular expressions, and Node. Building it from source and running its data scripts needs Node 24 or later, which runs TypeScript as it is; CI tests on Node 24 on Linux, macOS and Windows. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit at a phone's width.
 
-## Languages
+このパッケージはデータとふつうの関数なので、JavaScript が動くところならどこでも動きます。ES2022 と、正規表現の Unicode プロパティエスケープに対応したブラウザー、そして Node です。ソースからのビルドとデータ用スクリプトの実行には Node 24 以降が必要です（TypeScript をそのまま実行できます）。CI は Linux、macOS、Windows の Node 24 でテストします。デモは、本物の Chromium でスマートフォンの幅（タッチ操作）と机の画面の幅、WebKit でスマートフォンの幅で動かして確かめています。
+
+## Languages / 言語
 
 Every country is named in English and Japanese. Subdivision and city records include Japanese names where available. The country names, the subdivision names and the kinds of place in Japanese come from Unicode CLDR and Wikidata. A few strings are written for this package: the aliases (米国, 英国, 豪州), the readings of the 53 country names written with kanji and of two prefectures, the Japanese type words the build looks for, and the demo's own words. The subdivision names have been read through by a strong, but not a native, reader of Japanese, who corrected 56 of them. A further 15 names come from Japan's Ministry of Foreign Affairs and its embassies. The sources and four open questions are in [docs/disagreements.md](./docs/disagreements.md). **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/kuni/issues/new?template=fix-a-translation.md) for fixing a name or a line.
 
-## Roadmap
+すべての国に英語と日本語の名前があります。行政区画と都市の記録にも、日本語の名前があるものがあります。日本語の国名、行政区画の名前、場所の種類は、Unicode CLDR と Wikidata のものです。一部の言葉は、このパッケージのために書きました。別名（米国、英国、豪州）、漢字で書く53の国名と2つの県の読み、ビルドが探す日本語の種類の言葉、デモの文章です。行政区画の名前は、日本語がよく読める人（母語話者ではありません）が通して読み、56件を直しました。ほかに15件は、日本の外務省と在外公館の表記です。資料と、まだ決まっていない4つの点は[表記の違いの一覧（英語）](docs/disagreements.md)にあります。**日本語：あります。母語話者の確認はまだです。直しを歓迎します。** デモのすべての行は、英語と並べて[日本語の文言の一覧](docs/strings-ja.md)にあります。名前や行を直すための [issue のひな形](https://github.com/johnmorrisdotca/kuni/issues/new?template=fix-a-translation.md)もあります。
+
+## Roadmap / 今後の予定
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/kuni/issues):
 
+まだないものは次のとおりです。どれも [issue](https://github.com/johnmorrisdotca/kuni/issues) を歓迎します。
+
 - Each subdivision's name in its own language and script (Wikidata P1705).
+  各行政区画の、その土地の言語と文字での名前（Wikidata P1705）。
 - The remaining Japanese subdivision names, when a source identifies the same administrative unit. [Coverage report](./docs/ja-gaps.md).
+  残りの行政区画の日本語の名前（同じ行政区画を指す資料が見つかったとき）。[収録状況のレポート（英語）](./docs/ja-gaps.md)。
 
 [Chizu](https://github.com/johnmorrisdotca/chizu) provides geometry. For SVG flags, pass the same alpha-2 or subdivision code to [Hata](https://johnmorrisdotca.github.io/hata/).
 
+図形は [Chizu](https://github.com/johnmorrisdotca/chizu) が提供します。SVG の旗には、同じ alpha-2 コードや行政区画のコードを [Hata](https://johnmorrisdotca.github.io/hata/) に渡します。
+
 Left out on purpose: geometry (see Chizu above), and any data under a share-alike or GPL licence.
 
-## Architecture
+あえて入れていないもの：図形（上の Chizu を見てください）と、継承ライセンス（share-alike）や GPL のデータです。
+
+## Architecture / 設計
 
 The [architecture guide](docs/guides/architecture.md) retains the complete original source tree and explanation of data generation, lazy loading and public boundaries. Each native country resource keeps its existing file and runtime data.
 
-## Data and licences
+[設計のガイド](docs/guides/ja/architecture.md)には、元のソースの構成の全体と、データの生成、必要なときの読み込み、公開する範囲の説明があります。国ごとのデータは、今のファイルと実行時のデータのままです。
 
-| What | From | Licence |
-| --- | --- | --- |
-| Country names, short and variant forms, codes, currencies, continents (UN M49) and subregions | Unicode CLDR 48.2 (`cldr-core`, `cldr-localenames-full`) | Unicode-3.0 |
-| Subdivision codes, names, levels and parents | Unicode CLDR 48.2 (`common/subdivisions`, validity and containment) | Unicode-3.0 |
-| Japanese names CLDR lacks, prefecture readings, calling codes, kinds of place | Wikidata, a snapshot of 2026-10-09 | CC0 |
-| Own names, capitals, languages | countries-list 3.4.1 | MIT |
-| Time zones and top-level domains | IANA tzdb 2026e `zone.tab`, IANA's TLD list | Public domain; a list of facts |
-| Population, one year (2025); four disputed rows and the gaps stay Wikidata's | World Bank, World Development Indicators, SP.POP.TOTL, read 2026-11-23 | CC BY 4.0 |
-| Capitals in Japanese, coordinates, area, driving side, borders, subdivisions' capitals and figures, and the dates members joined bodies | Wikidata, the dump of 2026-11-17 (`data-sources/wikidata-facts-2026-11-17.json`) | CC0 |
-| Land borders, confirmed | Natural Earth 5.1.2 admin-0 at 1:50m, as drawn by Chizu 1.0.2 (a development dependency of the build, never of the package) | Public domain (Natural Earth); MIT (Chizu) |
-| First day of the week, measurement system, paper size, clock; UN M49; the UN's members | Unicode CLDR 48.2 (`cldr-core`) | Unicode-3.0 |
-| The bodies' members, the informal groupings and the regions inside a country | written for this package from each body's own list, with reading dates (`scripts/groupings-config.ts`) | MIT; lists of facts |
-| IOC codes, and the withdrawn countries' names | Wikidata, a snapshot of 2026-10-10 (`data-sources/wikidata-codes-2026-10-10.json`) | CC0 |
-| The places outside ISO 3166-1 | IANA's Language Subtag Registry, Unicode CLDR 48.2, Wikidata (2026-11-17) and country-flag-icons 1.6.20 | A list of facts; Unicode-3.0; CC0; MIT |
-| The cities: names, coordinates, populations with dates, countries, subdivisions, capitals | Wikidata, a snapshot of 2026-11-11 (`data-sources/wikidata-cities-2026-11-11.json`) | CC0 |
-| The cities: a Japanese name, a population or a point Wikidata lacks, capital classes, and the places Wikidata has no item for | Natural Earth 5.1.2 10m Populated Places, from its own release (`data-sources/natural-earth-populated-places-5.1.2.json`) | Public domain |
-| The cities' time zones | IANA's tzdb 2026e `zone.tab` and Wikidata's zones of the subdivisions, as `/zones` has them (not Natural Earth's TIMEZONE column) | Public domain; CC0 |
-| The cities' elevations | Wikidata, a snapshot of 2026-11-13 (`data-sources/wikidata-city-elevations-2026-11-13.json`) | CC0 |
-| The withdrawn countries' codes, years and successors | ISO 3166-3's published list, transcribed once (`scripts/withdrawn-config.ts`) | A list of facts |
-| Aliases, a few readings and 56 corrected Japanese subdivision names | written for this package | MIT |
+## Data and licences / データとライセンス
+
+[Data and licences](docs/guides/data-and-licences.md) is a table of every kind of data, where it came from and its licence.
+
+[データとライセンス](docs/guides/ja/data-and-licences.md)は、データの種類ごとの出どころとライセンスの表です。
 
 [NOTICE.md](./NOTICE.md) carries the Unicode licence text and says what was changed, and [data-sources/README.md](./data-sources/README.md) says where every input came from and how to refresh it. Nothing under ODbL, CC BY-SA or the GPL is used, so the dataset is shipped under MIT with those notices.
 
-## The name
+[NOTICE.md](./NOTICE.md) には Unicode のライセンスの全文と、変更した内容があります。[data-sources/README.md](./data-sources/README.md) には、すべての入力データの出どころと更新の方法があります。ODbL、CC BY-SA、GPL のものは使っていないので、データはこれらの表示を付けて MIT で配布しています。
+
+## The name / 名前
 
 *Kuni* (国) is Japanese for "country": a nation, as in 国境 (*kokkyō*, a border) and 外国 (*gaikoku*, abroad). It is also the old word for a province, the 国 of Japan's former provinces (武蔵国, *Musashi no kuni*), and, in お国はどちらですか, "where are you from?", the place somebody calls home. The one word covers both halves of the data: the countries, and the regions inside them. ([Wiktionary: 国](https://en.wiktionary.org/wiki/国), which gives "country, nation" and "province".)
 
-## Where it comes from, and where it is used
+*くに*（国）は日本語で「国」を意味します。国境（こっきょう）や外国（がいこく）の「国」です。昔の日本の地方の区分を指す言葉でもあり（武蔵国、むさしのくに）、「お国はどちらですか」では出身地を指します。この1語で、データの両方の部分、つまり国と、その中の地域を表せます。（[Wiktionary: 国](https://en.wiktionary.org/wiki/国)には、「country, nation」と「province」の意味があります。）
+
+## Where it comes from, and where it is used / 生まれた理由と、使われている場所
 
 Kuni was written because several sites by the same author each kept their own country list: codes typed out by hand, names from `Intl.DisplayNames` that differed between the server and the browser, a few dozen aliases, and three separate tables of Japan's prefectures. It is the one list they can share.
 
-### Used by
+Kuni は、同じ作者のいくつかのサイトが、それぞれ自分の国の一覧を持っていたことから生まれました。手で打ち込んだコード、サーバーとブラウザーで違う `Intl.DisplayNames` の名前、数十の別名、そして日本の都道府県の表が3つありました。Kuni は、それらが共有できる1つの一覧です。
+
+### Used by / 使っているところ
 
 - **[REST in Pieces](https://github.com/spxis/rest-in-pieces)**, a fake-data REST service, serves Kuni's countries (with their Olympic codes and withdrawn codes), subdivisions and groupings as an API, so a form or a test can fetch real country and region data without installing anything.
+  **[REST in Pieces](https://github.com/spxis/rest-in-pieces)** は架空データの REST サービスです。Kuni の国（オリンピックのコードと廃止コードを含みます）、行政区画、まとまりを API として配るので、フォームやテストは何もインストールせずに本物の国と地域のデータを取得できます。
 
 Using Kuni in something else? Open an *Add my project* issue and we will add you.
 
-### The family
+Kuni をほかで使っていますか。*Add my project* の issue を開いてください。こちらに追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Kuni is one of forty-three packages, each made for the same site, each at
@@ -745,7 +475,7 @@ Kuni is one of forty-three packages, each made for the same site, each at
 **This package is Kuni.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 `pnpm check` runs Biome, strict TypeScript, the build, Vitest with coverage floors, and the package check. `pnpm test:demo` runs Playwright, including screenshots and axe.
 
@@ -771,14 +501,20 @@ pnpm data:report
 pnpm docs:make
 ```
 
-## Contributing
+## Contributing / 貢献
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md); the commands are under [Development](#development), and the rules for the data are in its own section. Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security concern is for the [security policy](./SECURITY.md), not a public issue.
+See [CONTRIBUTING.md](./CONTRIBUTING.md); the commands are under [Development](#development--開発), and the rules for the data are in its own section. Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security concern is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[CONTRIBUTING.md](./CONTRIBUTING.md) を見てください。コマンドは[開発](#development--開発)にあり、データの決まりは専用の節にあります。[行動規範](./CODE_OF_CONDUCT.md)を守ってください。セキュリティの心配ごとは、公開の issue ではなく[セキュリティの方針](./SECURITY.md)に従ってください。
+
+## Changes / 変更の記録
 
 See [CHANGELOG.md](./CHANGELOG.md) for release notes.
 
-## Licence
+リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にあります。
+
+## Licence / ライセンス
 
 MIT, © John Morris. The data is made from Unicode CLDR (Unicode-3.0), Wikidata (CC0), countries-list (MIT), IANA (public domain) and, for confirming land borders, Natural Earth (public domain), credited with their terms in [NOTICE.md](./NOTICE.md), which ships with the package.
+
+MIT、© John Morris。データは Unicode CLDR（Unicode-3.0）、Wikidata（CC0）、countries-list（MIT）、IANA（パブリックドメイン）から作り、陸の国境の確認には Natural Earth（パブリックドメイン）を使っています。それぞれの条件は、パッケージに入っている [NOTICE.md](./NOTICE.md) に記しています。
