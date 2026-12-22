@@ -23,7 +23,7 @@ French and Korean were added afterwards, to complete the eight-language set (Eng
 
 ## What a native reader should check
 
-`docs/subdivision-names.md` lists the figures, every name left out with its reason, and the Wikidata-only names (a human has not seen them). Japanese is not involved: John does not read Spanish, German or Chinese either, so the review is for a native reader, and the entries say so in the guide.
+`docs/subdivision-names.md` lists the figures, every name left out with its reason, and the Wikidata-only names (a human has not seen them). Japanese is not involved: the owner does not read Spanish, German or Chinese either, so the review is for a native reader, and the entries say so in the guide.
 
 ## Not done
 
