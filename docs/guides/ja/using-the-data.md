@@ -2,7 +2,7 @@
 title: データの使い方
 section: how-to
 order: 32
-description: 国、行政区画、国のデータ、グループ、廃止された国、都市、場所の種類での検索の例です。
+description: 国、行政区画、国のデータ、地域グループ、廃止された国、都市、場所の種類での検索の例です。
 ---
 
 ## データの使い方
@@ -85,7 +85,7 @@ prefectures[12].population; // 14264798, for 2022
 (await loadSubdivisionFacts("US"))?.find((one) => one.code === "US-CA")?.capital?.en; // "Sacramento"
 ```
 
-### 7. まとまり
+### 7. 地域グループ
 
 ```ts
 import { grouping, groupings, groupingsOf, membersOf, unknownMembersOf } from "@johnmorrisdotca/kuni/groupings";
@@ -103,7 +103,7 @@ membersOf("jp-kanto");                                    // ["JP-08", ..., "JP-
 groupings({ kind: "informal" }).map((one) => one.id);     // ["middle-east", "latin-america", ...]
 ```
 
-各まとまりには、`definition`、`source`（名前、アドレス、ライセンス）、`asOf` があります。非公式のものは `informal: true` で、定義が分かれる場合は `note` もあります。`docs/groupings.md` では、国際機関の一覧を Wikidata と照らし合わせ、各まとまりが何に従うかを説明しています。
+各地域グループには、`definition`、`source`（名前、アドレス、ライセンス）、`asOf` があります。非公式のものは `informal: true` で、定義が分かれる場合は `note` もあります。`docs/groupings.md` では、国際的な枠組みの一覧を Wikidata と照らし合わせ、各地域グループが何に従うかを説明しています。
 
 ### 8. 廃止された国
 
@@ -151,4 +151,4 @@ import { placeFacets, searchPlaces } from "@johnmorrisdotca/kuni/places";
 (await placeFacets("", { country: "JP", tag: "prefecture" })).total;   // 47
 ```
 
-すべての国、行政区画、都市、まとまり、廃止された場所、予約された場所に `tags` があります。そのものの種類と、より広い種類です。`TAGS` はその語の一覧で、英語、日本語、フランス語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語、ポルトガル語、アラビア語、ロシア語の名前と検索語があります。`searchPlaces` は、名前とコードの完全一致を先にして、これらの言語のタグの言葉全体でも見つけます。`tag` は指定したタグのどれかを持つ記録を残し、`kinds` は記録の型を選び、`placeFacets` はタグごとの件数を数え、`placeTagsMatching` は言葉がどのタグを指すかを返します。
+すべての国、行政区画、都市、地域グループ、昔の国や地域、国の一覧にない地域に `tags` があります。そのものの種類と、より広い種類です。`TAGS` はその語の一覧で、英語、日本語、フランス語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語、ポルトガル語、アラビア語、ロシア語の名前と検索語があります。`searchPlaces` は、名前とコードの完全一致を先にして、これらの言語のタグの言葉全体でも見つけます。`tag` は指定したタグのどれかを持つ記録を残し、`kinds` は記録の型を選び、`placeFacets` はタグごとの件数を数え、`placeTagsMatching` は言葉がどのタグを指すかを返します。

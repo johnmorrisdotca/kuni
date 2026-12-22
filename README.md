@@ -5,7 +5,8 @@
 <p align="center"><strong>Kuni 国: every country and its states, provinces and prefectures, with ISO 3166 codes and names in English and Japanese.</strong><br>
 A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one country at a time, for JavaScript and TypeScript. Look up a country or a region by code or by what somebody typed, in either language, and load only the countries you need.</p>
 
-<p align="center" lang="ja">世界の国と、州・県・省などの行政区画を、ISO 3166のコードと英語・日本語の名前で収めた、依存パッケージのないTypeScriptデータセット。</p>
+<p align="center" lang="ja">世界の国と、州・県・省などの行政区画を、ISO 3166のコードと英語・日本語の名前で収めた、依存パッケージのないTypeScriptデータセット。<br>
+Unicode CLDR と Wikidata がもとで、1か国ずつ読み込めます。JavaScript と TypeScript で使えます。国や地域は、コードか、入力された言葉（英語でも日本語でも）で調べられ、必要な国だけを読み込めます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kuni/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kuni/actions/workflows/ci.yml/badge.svg"></a>
@@ -40,7 +41,7 @@ A typed, zero-dependency dataset from Unicode CLDR and Wikidata, loaded one coun
 
 Kuni is the country list every site ends up keeping for itself, kept once, with what a form, a profile page or a map quiz asks of it: the 250 countries with their ISO 3166-1 codes, and their 5,050 ISO 3166-2 subdivisions (Japan's prefectures, the American states, Canada's provinces and territories, France's regions and departments), all named in English, with Japanese where a source has it. Beside the names, in entries of their own so a page that only names countries does not carry them: each country's capital, population and area with the year each is for, coordinates, land borders, driving side and calendar conventions; each subdivision's capital, population and area; and 108 groupings, from the continents and the EU to Japan's eight regions; and, in a list of its own so no country picker shows them, the 31 countries that were withdrawn from ISO 3166-1 (the Soviet Union, Yugoslavia, Czechoslovakia, East Germany, Zaire) with the codes they held and what came after. The names are Unicode CLDR's, with Wikidata filling the gaps, so they are the same on a server and in a browser, which `Intl.DisplayNames` is not. It looks a country up by what somebody typed (Holland, ＵＳＡ, にほん, 米国) and a region by its code or its name. It works in [the demo](https://johnmorrisdotca.github.io/kuni/) with nothing to install.
 
-Kuni は、どのサイトも結局は自分で持つことになる国の一覧を、一か所にまとめたものです。入力欄、プロフィールのページ、地図クイズで必要になるものも入っています。250の国と ISO 3166-1 のコード、そして5,050の ISO 3166-2 の行政区画（日本の都道府県、アメリカの州、カナダの州と準州、フランスの地域圏と県）があり、すべて英語の名前を持ち、資料にあるものは日本語の名前も持ちます。名前のほかに、次のものが別々のエントリーポイントに入っているので、国の名前だけを出すページは余分なものを読み込みません。各国の首都、人口と面積（それぞれいつの値かを含みます）、座標、陸の国境、車が走る側、暦の習慣。各行政区画の首都、人口、面積。大陸や EU から日本の八地方まで、108のまとまり。さらに、ISO 3166-1 から廃止された31の国（ソビエト連邦、ユーゴスラビア、チェコスロバキア、東ドイツ、ザイール）と、その当時のコードと後継の国は、国の選択欄に出ないように別の一覧にしています。名前は Unicode CLDR のもので、足りないところは Wikidata で補っています。そのため、`Intl.DisplayNames` と違って、サーバーでもブラウザーでも同じ名前になります。人が入力した言葉（Holland、ＵＳＡ、にほん、米国）から国を探し、コードや名前から地域を探せます。何もインストールせずに[デモ](https://johnmorrisdotca.github.io/kuni/)で試せます。
+Kuni は、どのサイトも結局は自分で持つことになる国の一覧を、一か所にまとめたものです。入力欄、プロフィールのページ、地図クイズで必要になるものも入っています。250の国と ISO 3166-1 のコード、そして5,050の ISO 3166-2 の行政区画（日本の都道府県、アメリカの州、カナダの州と準州、フランスの地域圏と県）があり、すべて英語の名前を持ち、資料にあるものは日本語の名前も持ちます。名前のほかに、次のものが別々のエントリーポイントに入っているので、国の名前だけを出すページは余分なものを読み込みません。各国の首都、人口と面積（それぞれいつの値かを含みます）、座標、陸の国境、車が走る側、暦の習慣。各行政区画の首都、人口、面積。大陸や EU から日本の八地方まで、108の地域グループ。さらに、ISO 3166-1 から廃止された31の国（ソビエト連邦、ユーゴスラビア、チェコスロバキア、東ドイツ、ザイール）と、その当時のコードと後継の国は、国の選択欄に出ないように別の一覧にしています。名前は Unicode CLDR のもので、足りないところは Wikidata で補っています。そのため、`Intl.DisplayNames` と違って、サーバーでもブラウザーでも同じ名前になります。人が入力した言葉（Holland、ＵＳＡ、にほん、米国）から国を探し、コードや名前から地域を探せます。何もインストールせずに[デモ](https://johnmorrisdotca.github.io/kuni/)で試せます。
 
 ## In 30 seconds / 30秒で始める
 
@@ -59,7 +60,7 @@ country("JP")?.callingCode;               // "+81"
 
 The figures and the groupings are entries of their own:
 
-国のデータとまとまりは、それぞれ別のエントリーポイントです。
+国のデータと地域グループは、それぞれ別のエントリーポイントです。
 
 ```ts
 import { facts } from "@johnmorrisdotca/kuni/facts";
@@ -98,11 +99,11 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 - **Japanese-language pages** that need アメリカ合衆国 and オンタリオ州, the four kinds of Japanese prefecture (都道府県), and prefecture readings in kana.
   **日本語のページ**：アメリカ合衆国やオンタリオ州という名前、4種類の都道府県の区分、かなで書いた都道府県の読みが必要なページ向けです。
 - **Maps, quizzes and data pipelines** that join their own figures to a country or a region by its ISO code, or want the capital, the population, the neighbours and the groupings a quiz asks about.
-  **地図、クイズ、データ処理**：自分の数値を ISO のコードで国や地域に結び付けたい場合や、クイズで聞く首都、人口、隣の国、まとまりがほしい場合に使えます。
+  **地図、クイズ、データ処理**：自分の数値を ISO のコードで国や地域に結び付けたい場合や、クイズで聞く首都、人口、隣の国、地域グループがほしい場合に使えます。
 - **Old records**: a table that still says SU, YU, CS, DD or ZR, or an export from before 1993, which `withdrawn(code)` names and points to the countries that came after.
   **古い記録**：今も SU、YU、CS、DD、ZR と書かれた表や、1993年より前に書き出したデータ向けです。`withdrawn(code)` がその国の名前を答え、後継の国を示します。
 - **Build scripts** in sister packages (a map that draws any grouping, a site with a page per prefecture) that read plain numbers, stable codes and as-of dates.
-  **姉妹パッケージのビルドスクリプト**（どのまとまりでも描く地図や、都道府県ごとのページがあるサイトなど）：そのままの数値、変わらないコード、いつ時点かの日付を読みます。
+  **姉妹パッケージのビルドスクリプト**（どの地域グループでも描く地図や、都道府県ごとのページがあるサイトなど）：そのままの数値、変わらないコード、いつ時点かの日付を読みます。
 
 ## Features / 機能
 
@@ -111,7 +112,7 @@ Install the scoped name: the unscoped `kuni` on npm is somebody else's package.
 - Every ISO 3166-1 country and Kosovo, and their ISO 3166-2 subdivisions, with names in English and Japanese.
   ISO 3166-1 のすべての国とコソボ、そして ISO 3166-2 の行政区画を、英語と日本語の名前で収めています。
 - Capitals, facts with their dates, cities, groupings, withdrawn countries and kinds of place, each in an entry of its own.
-  首都、日付の付いた国のデータ、都市、まとまり、廃止された国、場所の種類は、それぞれ別のエントリーポイントにあります。
+  首都、日付の付いた国のデータ、都市、地域グループ、廃止された国、場所の種類は、それぞれ別のエントリーポイントにあります。
 - Typed, frozen and pure, with no dependencies. A value no source gives is `null`, never a guess.
   型があり、凍結され、副作用のない関数で、依存パッケージはありません。どの資料にもない値は `null` で、推測はしません。
 
@@ -152,7 +153,7 @@ ES モジュールと CommonJS の両方があり、どちらにも型が付き�
 
 Each kind of data has an entry point of its own, so a page carries only what it imports. [Entry points](docs/guides/entry-points.md) lists every one with what it carries and its size, and [Using the data](docs/guides/using-the-data.md) shows the countries, subdivisions, facts, groupings, withdrawn countries, cities and search by kind of place, with an example of each.
 
-データの種類ごとにエントリーポイントがあるので、ページは読み込んだものだけを持ちます。[エントリーポイント](docs/guides/ja/entry-points.md)には、すべての内容と大きさがあります。[データの使い方](docs/guides/ja/using-the-data.md)では、国、行政区画、国のデータ、まとまり、廃止された国、都市、場所の種類での検索を、それぞれ例を付けて説明しています。
+データの種類ごとにエントリーポイントがあるので、ページは読み込んだものだけを持ちます。[エントリーポイント](docs/guides/ja/entry-points.md)には、すべての内容と大きさがあります。[データの使い方](docs/guides/ja/using-the-data.md)では、国、行政区画、国のデータ、地域グループ、廃止された国、都市、場所の種類での検索を、それぞれ例を付けて説明しています。
 
 ### In a page, with no bundler / ビルドツールなしでページに入れる
 
@@ -300,7 +301,7 @@ The [documentation](https://johnmorrisdotca.github.io/kuni/docs/) provides paire
 
 The [API guide](docs/guides/api.md) lists the runtime exports of every entry point and the shape of a country, a subdivision, the facts and a grouping. The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every export with its signature.
 
-[API のガイド](docs/guides/ja/api.md)には、すべてのエントリーポイントが公開しているものと、国、行政区画、国のデータ、まとまりの形があります。[API リファレンス](https://johnmorrisdotca.github.io/kuni/api.html)には、公開しているものがすべて、型と一緒に並んでいます。
+[API のガイド](docs/guides/ja/api.md)には、すべてのエントリーポイントが公開しているものと、国、行政区画、国のデータ、地域グループの形があります。[API リファレンス](https://johnmorrisdotca.github.io/kuni/api.html)には、公開しているものがすべて、型と一緒に並んでいます。
 
 ## Theming / 見た目の設定
 
@@ -353,13 +354,13 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 
 Left out on purpose: geometry (see Chizu above), and any data under a share-alike or GPL licence.
 
-あえて入れていないもの：図形（上の Chizu を見てください）と、継承ライセンス（share-alike）や GPL のデータです。
+あえて入れていないもの：図形（上の Chizu を見てください）と、改変版にも同じライセンスを求める（share-alike）データや、GPL のデータです。
 
 ## Architecture / 設計
 
 The [architecture guide](docs/guides/architecture.md) retains the complete original source tree and explanation of data generation, lazy loading and public boundaries. Each native country resource keeps its existing file and runtime data.
 
-[設計のガイド](docs/guides/ja/architecture.md)には、元のソースの構成の全体と、データの生成、必要なときの読み込み、公開する範囲の説明があります。国ごとのデータは、今のファイルと実行時のデータのままです。
+[設計のガイド](docs/guides/ja/architecture.md)では、データの生成、必要なときの読み込み、公開する範囲を説明しています。ソースの構成の全体は[英語のガイド](docs/guides/architecture.md)にあります。国ごとのデータは、今のファイルと実行時のデータのままです。
 
 ## Data and licences / データとライセンス
 
@@ -386,7 +387,7 @@ Kuni は、同じ作者のいくつかのサイトが、それぞれ自分の国
 ### Used by / 使っているところ
 
 - **[REST in Pieces](https://github.com/spxis/rest-in-pieces)**, a fake-data REST service, serves Kuni's countries (with their Olympic codes and withdrawn codes), subdivisions and groupings as an API, so a form or a test can fetch real country and region data without installing anything.
-  **[REST in Pieces](https://github.com/spxis/rest-in-pieces)** は架空データの REST サービスです。Kuni の国（オリンピックのコードと廃止コードを含みます）、行政区画、まとまりを API として配るので、フォームやテストは何もインストールせずに本物の国と地域のデータを取得できます。
+  **[REST in Pieces](https://github.com/spxis/rest-in-pieces)** は架空データの REST サービスです。Kuni の国（オリンピックのコードと廃止コードを含みます）、行政区画、地域グループを API として配るので、フォームやテストは何もインストールせずに本物の国と地域のデータを取得できます。
 
 Using Kuni in something else? Open an *Add my project* issue and we will add you.
 

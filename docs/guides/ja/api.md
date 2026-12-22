@@ -18,7 +18,7 @@ description: すべてのエントリーポイントの公開しているもの�
 | `@johnmorrisdotca/kuni/subdivisions` | `subdivisions`、`allSubdivisions`、`subdivision`、`subdivisionByShortCode`、`subdivisionByName`、`subdivisionsByName`、`subdivisionByFormerCode`、`subdivisionsByFormerCode`、`subdivisionTypeLabel`、`SUBDIVISION_TYPES` と、型 `Subdivision`、`SubdivisionType`、`Level`、`SubdivisionsOptions`、`SubdivisionByNameOptions` |
 | `@johnmorrisdotca/kuni/subdivision-reforms` | `subdivisionReforms` と、型 `SubdivisionReform`、`SubdivisionReformUnit` |
 | `@johnmorrisdotca/kuni/subdivisions/<code>` | その国の一覧。デフォルトエクスポートと `SUBDIVISIONS` の両方です |
-| **日本語のページ**：アメリカ合衆国やオンタリオ州という名前、4種類の都道府県の区分、かなで書いた都道府県の読みが必要なページ向けです。 | `loadSubdivisions` と型 `Subdivision` |
+| `@johnmorrisdotca/kuni/load` | `loadSubdivisions` と型 `Subdivision` |
 | `@johnmorrisdotca/kuni/facts` | `facts`、`allFacts`、`distanceKm`、`FACTS_READ` と、型 `CountryFacts`、`LatLon`、`DrivingSide`、`WeekStart`、`MeasurementSystem`、`PaperSize`、`HourCycle` |
 | `@johnmorrisdotca/kuni/trivia` | `trivia`, `allTrivia`, `TRIVIA_READ`, `CountryTrivia` |
 | `@johnmorrisdotca/kuni/zones` | `subdivisionTimeZone`、`timeZoneAt` と型 `ZoneAnswer` |
@@ -99,7 +99,7 @@ interface CountryFacts {
 }
 ```
 
-まとまりの形：
+地域グループの形：
 
 ```ts
 interface Grouping {
