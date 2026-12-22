@@ -98,7 +98,7 @@ const TAGS = Object.freeze([
     pt: ["Prefeitura", "prefeituras"], ar: ["محافظة", "محافظات"], ru: ["Префектура", "префектуры"],
   }, "subdivision"),
   define("district", "く", {
-    en: ["District", "districts", "counties"], ja: ["区", "行政区", "ぎょうせいく"],
+    en: ["District", "districts", "counties"], ja: ["区", "行政区", "ぎょうせいく", "郡", "ぐん"],
     fr: ["District", "districts"], es: ["Distrito", "distritos"], de: ["Bezirk", "Bezirke"],
     "zh-Hans": ["区", "行政分区"], "zh-Hant": ["區", "行政分區"], ko: ["구", "자치구"],
     pt: ["Distrito", "distritos"], ar: ["دائرة", "دوائر"], ru: ["Район", "районы"],
@@ -141,10 +141,30 @@ const TAGS = Object.freeze([
   }, "grouping"),
 ]);
 
-/** The vocabulary ID found in a place's tags. */
+/**
+ * The vocabulary ID found in a place's tags.
+ *
+ * @example
+ * ```ts
+ * import { placeTagsMatching, type PlaceTagId } from "@johnmorrisdotca/kuni/places";
+ *
+ * const found: readonly PlaceTagId[] = placeTagsMatching("首都");
+ * console.log(found[0]); // "national-capital"
+ * ```
+ */
 type PlaceTagId = (typeof TAGS)[number]["id"];
 
-/** A kind of place, with its localized names and search terms. */
+/**
+ * A kind of place, with its localized names and search terms.
+ *
+ * @example
+ * ```ts
+ * import { TAGS, type PlaceTag } from "@johnmorrisdotca/kuni/places";
+ *
+ * const capital: PlaceTag = TAGS.find((tag) => tag.id === "national-capital")!;
+ * console.log(capital.ja); // "首都"
+ * ```
+ */
 type PlaceTag = Readonly<Record<TagLanguage, string> & {
   id: PlaceTagId;
   reading: string;

@@ -107,7 +107,17 @@ type PlaceHit = {
   | { kind: "grouping"; grouping: Grouping }
 );
 
-/** A record kind available in the place catalogue. */
+/**
+ * A record kind available in the place catalogue.
+ *
+ * @example
+ * ```ts
+ * import { searchPlaces, type PlaceKind } from "@johnmorrisdotca/kuni/places";
+ *
+ * const kinds: PlaceKind[] = ["grouping"];
+ * console.log((await searchPlaces("European Union", { kinds }))[0].kind); // "grouping"
+ * ```
+ */
 type PlaceKind = PlaceHit["kind"];
 
 /**
@@ -316,7 +326,17 @@ const searchPlaces = async (text: string, options: SearchPlacesOptions = {}): Pr
   return scored.slice(0, limit).map((one) => one.hit);
 };
 
-/** Counts before the search result limit is applied. */
+/**
+ * Counts before the search result limit is applied.
+ *
+ * @example
+ * ```ts
+ * import { placeFacets, type PlaceFacets } from "@johnmorrisdotca/kuni/places";
+ *
+ * const japan: PlaceFacets = await placeFacets("", { country: "JP", tag: "prefecture" });
+ * console.log(japan.tags.prefecture); // 47
+ * ```
+ */
 interface PlaceFacets {
   /** Number of matching catalogue records. */
   total: number;
