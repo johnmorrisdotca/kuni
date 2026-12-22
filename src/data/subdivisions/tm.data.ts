@@ -9,6 +9,7 @@ const TM: SubdivisionTable = {
   country: "TM",
   types: ["city","region"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["region","subdivision"]],
   rows: `A|Ahal|アハル州|1
 B|Balkan|バルカン州|1
 D|Daşoguz|ダショグズ州|1

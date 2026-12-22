@@ -9,6 +9,7 @@ const BF: SubdivisionTable = {
   country: "BF",
   types: ["province","region"],
   typesJa: [null,null],
+  tags: [["province","subdivision"],["region","subdivision"]],
   rows: `01|Boucle du Mouhoun|ブクル・デュ・ムウン地方|1
 02|Cascades|カスカード地方|1
 03|Centre|中部地方|1

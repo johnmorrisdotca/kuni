@@ -9,6 +9,7 @@ const GA: SubdivisionTable = {
   country: "GA",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `1|Estuaire|エスチュエール州|0
 2|Haut-Ogooué|オートオゴウェ州|0
 3|Moyen-Ogooué|モワイエン・オゴウェ州|0

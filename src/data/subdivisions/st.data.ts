@@ -9,6 +9,7 @@ const ST: SubdivisionTable = {
   country: "ST",
   types: ["district"],
   typesJa: ["県"],
+  tags: [["district","subdivision"]],
   rows: `01|Água Grande|アグア・グランデ県|0
 02|Cantagalo|カンタガロ県|0
 03|Caué|カウエ県|0

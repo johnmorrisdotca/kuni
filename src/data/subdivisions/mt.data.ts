@@ -9,6 +9,7 @@ const MT: SubdivisionTable = {
   country: "MT",
   types: ["city","municipality"],
   typesJa: [null,null],
+  tags: [["city","subdivision"],["municipality","subdivision"]],
   rows: `01|Attard|アタード|0
 02|Balzan|バルツァーン
 03|Birgu|ビルグ|0

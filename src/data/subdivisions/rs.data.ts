@@ -9,6 +9,7 @@ const RS: SubdivisionTable = {
   country: "RS",
   types: ["autonomous-region","district"],
   typesJa: [null,null],
+  tags: [["region","subdivision"],["district","subdivision"]],
   rows: `00|Beograd|ベオグラード|1
 01|North Bačka|北バチュカ郡|1|VO
 02|Central Banat|中央バナト郡|1|VO

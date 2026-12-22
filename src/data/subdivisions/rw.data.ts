@@ -9,6 +9,7 @@ const RW: SubdivisionTable = {
   country: "RW",
   types: ["capital-district","province"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `01|Kigali|キガリ|0
 02|Eastern|東部州|1
 03|Northern|北部州|1

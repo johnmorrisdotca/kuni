@@ -4,6 +4,8 @@
 // `countries()` never shows the Soviet Union, and a lookup in the main entry never returns one. docs/withdrawn.md says
 // where each record comes from and what was filled by hand.
 
+import { WITHDRAWN_TAGS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import { WITHDRAWN_READ, WITHDRAWN_ROWS } from "./data/withdrawn.data";
 import type { WithdrawnRow } from "./rows";
 
@@ -19,6 +21,8 @@ import type { WithdrawnRow } from "./rows";
  * ```
  */
 interface WithdrawnCountry {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** The four-letter ISO 3166-3 code: "SUHH" for the Soviet Union. Its first two letters are the alpha-2 code. */
   code: string;
   /** The ISO 3166-1 alpha-2 code it held: "SU". */
@@ -49,6 +53,7 @@ interface WithdrawnCountry {
 
 const expand = (row: WithdrawnRow): WithdrawnCountry => {
   const country: WithdrawnCountry = {
+    tags: WITHDRAWN_TAGS,
     code: row.code,
     alpha2: row.alpha2,
     name: Object.freeze({ en: row.en, ja: row.ja }),

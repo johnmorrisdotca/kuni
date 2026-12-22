@@ -9,6 +9,7 @@ const ME: SubdivisionTable = {
   country: "ME",
   types: ["municipality"],
   typesJa: [null],
+  tags: [["municipality","subdivision"]],
   rows: `01|Andrijevica|アンドリイェヴィツァ|0
 02|Bar|バール|0
 03|Berane|ベラネ|0

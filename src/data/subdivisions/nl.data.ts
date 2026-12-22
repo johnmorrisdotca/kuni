@@ -9,6 +9,7 @@ const NL: SubdivisionTable = {
   country: "NL",
   types: ["country","province","state","territory"],
   typesJa: [null,"州",null,null],
+  tags: [["subdivision"],["province","subdivision"],["state","subdivision"],["subdivision","territory"]],
   rows: `AW|Aruba|アルバ|2
 BQ1|Bonaire|ボネール島|3
 BQ2|Saba|サバ島|3

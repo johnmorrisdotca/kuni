@@ -4,6 +4,8 @@
 //
 // Every lookup is pure and locale-free: no Intl, no network, the same answer on a server and in a browser.
 
+import { COUNTRY_TAG_GROUPS } from "./data/place-tags.data";
+import type { PlaceTagId } from "./tags";
 import { COUNTRY_CODES, isCountryCode } from "./codes";
 import type { CountryCode } from "./codes";
 import { CONTINENT_NAMES, CONTINENT_READINGS, COUNTRY_ROWS, STATUS_ROWS, STATUS_TYPES, SUBREGION_NAMES } from "./data/countries.data";
@@ -81,7 +83,9 @@ let tables: Tables | null = null;
 
 const build = (): Tables => {
   const standings = expandStandings(STATUS_ROWS, STATUS_TYPES);
-  const list = deepFreeze(COUNTRY_ROWS.map((row) => expandCountry(row, standings.get(row[0]))));
+  const tags = new Map<string, readonly PlaceTagId[]>();
+  for (const [codes, kinds] of COUNTRY_TAG_GROUPS) for (const code of codes.split(" ")) tags.set(code, kinds);
+  const list = deepFreeze(COUNTRY_ROWS.map((row) => expandCountry(row, tags.get(row[0])!, standings.get(row[0]))));
   const byCode = new Map<string, Country>();
   const byName = new Map<string, Country>();
   for (const country of list) {

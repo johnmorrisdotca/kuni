@@ -65,7 +65,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `tab_country` | Country | 国のページ |
 | `tab_compare` | Compare | 比べる |
 | `tab_table` | All countries | すべての国 |
-| `tab_groupings` | Groupings | グループ |
+| `tab_groupings` | Groupings | 地域グループ |
 | `tab_quiz` | Quiz | クイズ |
 | `tab_form` | Form widget | フォーム部品 |
 | `tab_quality` | Data quality | データの品質 |
@@ -85,8 +85,8 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `search_none` | No country uses that. Try +81, EUR or .jp. | その国番号・通貨・ドメインを使っている国はありません。+81、EUR、.jp などで試してみてください。 |
 | `search_count` | {count} countries | {count}か国 |
 | `title_country` | A country, all of it | ひとつの国のすべて |
-| `blurb_country` | Everything Kuni knows of one country: its names with their readings, its outline (drawn by Chizu) with the capital marked, its figures with the year each is for, its neighbours, the groupings it is in, and the time now in each of its time zones. | ひとつの国についてKuniが持つ情報をすべて表示します。読みがなつきの国名、首都に印をつけた輪郭（Chizuで描画）、対象年つきの統計、隣国、所属するグループ、各タイムゾーンの現在時刻です。 |
-| `help_country` | Pick a country. Its neighbours and groupings are links to their own pages. | 国を選びます。隣国やグループを押すと、そのページに移ります。 |
+| `blurb_country` | Everything Kuni knows of one country: its names with their readings, its outline (drawn by Chizu) with the capital marked, its figures with the year each is for, its neighbours, the groupings it is in, and the time now in each of its time zones. | ひとつの国についてKuniが持つ情報をすべて表示します。読みがなつきの国名、首都に印をつけた輪郭（Chizuで描画）、対象年つきの統計、隣国、所属する地域グループ、各タイムゾーンの現在時刻です。 |
+| `help_country` | Pick a country. Its neighbours and groupings are links to their own pages. | 国を選びます。隣国や地域グループを押すと、そのページに移ります。 |
 | `outline_loading` | Drawing the outline… | 輪郭を描いています… |
 | `outline_none` | Chizu draws no outline of this one on its own. | Chizuには、この国・地域だけの輪郭はありません。 |
 | `outline_of` | The outline of {name}, with its capital marked | {name}の輪郭（首都に印） |
@@ -143,27 +143,27 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `same` | the same | 同じ |
 | `differ` | different | 違う |
 | `title_table` | Every country | すべての国の一覧 |
-| `blurb_table` | All 250 countries in one table. Type to filter, narrow by continent or by grouping, press a heading to sort, and download what is on show. | 250の国と地域をひとつの表にまとめています。入力して絞り込み、大陸やグループで絞り、見出しを押して並べ替え、表示中の行をダウンロードできます。 |
+| `blurb_table` | All 250 countries in one table. Type to filter, narrow by continent or by grouping, press a heading to sort, and download what is on show. | 250の国と地域をひとつの表にまとめています。入力して絞り込み、大陸や地域グループで絞り、見出しを押して並べ替え、表示中の行をダウンロードできます。 |
 | `help_table_filter` | Type part of a name, in English or Japanese, a code or a capital. | 英語か日本語の名前の一部、コード、首都名を入力します。 |
-| `help_table_narrow` | Keep one continent, or the members of one grouping. | 大陸、またはグループの加盟国だけを表示します。 |
+| `help_table_narrow` | Keep one continent, or the members of one grouping. | 大陸、または地域グループの加盟国だけを表示します。 |
 | `filter` | Filter | 絞り込み |
-| `grouping` | Grouping | グループ |
+| `grouping` | Grouping | 地域グループ |
 | `all_continents` | Every continent | すべての大陸 |
 | `all_groupings` | Every country | すべての国 |
 | `col_country` | Country | 国 |
 | `col_area` | Area (km²) | 面積（km²） |
 | `col_subdivision` | Subdivision | 行政区画 |
 | `table_count` | {count} countries on show. | {count}か国を表示中。 |
-| `title_groupings` | Groupings | 国のグループ |
-| `blurb_groupings` | Continents, UN regions, international bodies, informal groupings such as the Middle East, and the regions inside a country, each with its members, its definition and its source. For a body, its members on any day. | 大陸、国連の地域区分、国際機関、中東のような非公式のグループ、国内の地方区分を、加盟国・定義・出典とともに表示します。国際機関は、日付を指定してその日の加盟国も見られます。 |
-| `help_grouping` | Pick a grouping. Members are links to their own pages. | グループを選びます。加盟国を押すと、その国のページに移ります。 |
+| `title_groupings` | Groupings | 地域グループ |
+| `blurb_groupings` | Continents, UN regions, international bodies, informal groupings such as the Middle East, and the regions inside a country, each with its members, its definition and its source. For a body, its members on any day. | 大陸、国連の地域区分、国際機関、中東のような非公式の地域グループ、国内の地方区分を、加盟国・定義・出典とともに表示します。国際機関は、日付を指定してその日の加盟国も見られます。 |
+| `help_grouping` | Pick a grouping. Members are links to their own pages. | 地域グループを選びます。加盟国を押すと、その国のページに移ります。 |
 | `help_grouping_day` | For an international body, pick a day to see its members on that day. | 国際機関の場合、日付を選ぶとその日の加盟国を表示します。 |
 | `on_day` | On | 日付 |
 | `today` | Today | 今日 |
 | `kind_continent` | Continents | 大陸 |
 | `kind_m49` | UN M49 regions | 国連M49の地域 |
 | `kind_membership` | International bodies | 国際機関 |
-| `kind_informal` | Informal groupings | 非公式のグループ |
+| `kind_informal` | Informal groupings | 非公式の地域グループ |
 | `kind_subdivision` | Regions inside a country | 国内の地方区分 |
 | `informal` | informal | 非公式 |
 | `source` | Source | 出典 |
@@ -276,7 +276,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `kindone_continent` | continent | 大陸 |
 | `kindone_m49` | UN M49 region | 国連M49の地域 |
 | `kindone_membership` | international body | 国際機関 |
-| `kindone_informal` | informal grouping | 非公式のグループ |
+| `kindone_informal` | informal grouping | 非公式の地域グループ |
 | `kindone_subdivision` | regions inside a country | 国内の地方区分 |
 | `q_islands` | Beside these, {count} countries have no land border, each listed with its reason: islands, and Antarctica. Their borders are an empty list, which is a fact, not a gap. | このほか、{count}の国と地域は陸上の国境がなく、それぞれ理由を記しています（島国・島しょ地域と南極）。国境は空のリストで、欠けている値ではありません。 |
 | `also_called` | Also called | 別名 |

@@ -9,6 +9,7 @@ const GH: SubdivisionTable = {
   country: "GH",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `AA|Greater Accra|グレーター・アクラ州|0
 AF|Ahafo|アハフォ州|0
 AH|Ashanti|アシャンティ州|0

@@ -5,7 +5,7 @@ order: 18
 description: Load the world's cities in tiers, look one up by id, list a country's, and find the city nearest to a point.
 ---
 
-Load the tiers your page needs. A city can belong to both `capitals` and its population tier. `citySet` keeps each city once. The capital roles are `"national"` for the primary national capital, `"alternate"` for an alternate capital, and `"subdivision"` for a subdivision capital. The [coverage report](../cities.md) counts what each tier contains, and the README's entry table gives its size.
+Load the tiers your page needs. A city can belong to both `capitals` and its population tier. `citySet` keeps each city once. The capital roles are `"national"` for the primary national capital, `"alternate"` for an alternate capital, and `"subdivision"` for a subdivision capital. The [coverage report](../cities.md) counts what each tier contains, and [Entry points](./entry-points.md) gives its size.
 
 | Import | Holds |
 | --- | --- |

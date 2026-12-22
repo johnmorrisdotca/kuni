@@ -9,6 +9,7 @@ const GB: SubdivisionTable = {
   country: "GB",
   types: ["borough","city","council-area","country","county","district","parish","principal-area","region","unitary-authority"],
   typesJa: [null,null,null,null,null,null,null,null,null,null],
+  tags: [["district","subdivision"],["city","subdivision"],["district","subdivision"],["subdivision"],["district","subdivision"],["district","subdivision"],["subdivision"],["subdivision"],["region","subdivision"],["municipality","subdivision"]],
   rows: `ABC|Armagh, Banbridge and Craigavon|アーマー・シティ・バンブリッジ・アンド・クレイガヴォン||NIR
 ABD|Aberdeenshire|アバディーンシャー|2|SCT
 ABE|Aberdeen|アバディーン|2|SCT

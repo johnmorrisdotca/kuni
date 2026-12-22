@@ -9,6 +9,7 @@ const BQ: SubdivisionTable = {
   country: "BQ",
   types: ["territory"],
   typesJa: [null],
+  tags: [["subdivision","territory"]],
   rows: `BO|Bonaire|ボネール島|0
 SA|Saba|サバ島|0
 SE|Sint Eustatius|シント・ユースタティウス島|0`,

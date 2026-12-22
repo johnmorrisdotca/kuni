@@ -9,6 +9,7 @@ const NR: SubdivisionTable = {
   country: "NR",
   types: ["capital-district","district"],
   typesJa: ["地区","地区"],
+  tags: [["district","subdivision"],["district","subdivision"]],
   rows: `01|Aiwo|アイウォ地区|1
 02|Anabar|アナバー地区|1
 03|Anetan|アネタン地区|1

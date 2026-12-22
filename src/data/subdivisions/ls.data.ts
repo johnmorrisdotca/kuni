@@ -9,6 +9,7 @@ const LS: SubdivisionTable = {
   country: "LS",
   types: ["district"],
   typesJa: ["県"],
+  tags: [["district","subdivision"]],
   rows: `A|Maseru|マセル県|0
 B|Butha-Buthe|ブータ・ブーテ県|0
 C|Leribe|レリベ県|0

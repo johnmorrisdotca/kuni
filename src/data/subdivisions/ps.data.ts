@@ -9,6 +9,7 @@ const PS: SubdivisionTable = {
   country: "PS",
   types: ["governorate"],
   typesJa: [null],
+  tags: [["subdivision"]],
   rows: `BTH|Bethlehem|ベツレヘム|0
 DEB|Deir al-Balah|ディール・バラフ|0
 GZA|Gaza|ガザ県|0

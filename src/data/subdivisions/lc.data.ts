@@ -9,6 +9,7 @@ const LC: SubdivisionTable = {
   country: "LC",
   types: ["city","district","quarter"],
   typesJa: [null,null,"地区"],
+  tags: [["city","subdivision"],["district","subdivision"],["subdivision"]],
   rows: `01|Anse la Raye|アンス・ラ・レイ地区|2
 02|Castries|カストリーズ地区|2
 03|Choiseul|ショゼール地区|2

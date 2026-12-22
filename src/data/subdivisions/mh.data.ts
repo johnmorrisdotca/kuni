@@ -9,6 +9,7 @@ const MH: SubdivisionTable = {
   country: "MH",
   types: ["city","island"],
   typesJa: [null,null],
+  tags: [["city","subdivision"],["island","subdivision"]],
   rows: `ALK|Ailuk Atoll|アイルック環礁||T
 ALL|Ailinglaplap Atoll|アイリングラップ環礁||L
 ARN|Arno|アルノ環礁||T

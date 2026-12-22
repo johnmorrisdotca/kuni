@@ -9,6 +9,7 @@ const CH: SubdivisionTable = {
   country: "CH",
   types: ["canton","city","state"],
   typesJa: ["州","準州","州"],
+  tags: [["subdivision"],["city","subdivision"],["state","subdivision"]],
   rows: `AG|Aargau|アールガウ州|0
 AI|Appenzell Innerrhoden|アッペンツェル・インナーローデン準州|2
 AR|Appenzell Ausserrhoden|アッペンツェル・アウサーローデン準州|2

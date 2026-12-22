@@ -9,6 +9,7 @@ const GM: SubdivisionTable = {
   country: "GM",
   types: ["region"],
   typesJa: [null],
+  tags: [["region","subdivision"]],
   rows: `B|Banjul|バンジュール|0
 L|Lower River Division|ガンビア川下流地方|0
 M|Central River Division|ガンビア川中流地方|0

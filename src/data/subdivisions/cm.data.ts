@@ -9,6 +9,7 @@ const CM: SubdivisionTable = {
   country: "CM",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `AD|Adamawa|アダマワ州|0
 CE|Centre|中央州|0
 EN|Far North|極北州|0

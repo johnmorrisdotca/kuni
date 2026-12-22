@@ -9,6 +9,7 @@ const JP: SubdivisionTable = {
   country: "JP",
   types: ["circuit","metropolis","prefecture","urban-prefecture"],
   typesJa: ["道","都","県","府"],
+  tags: [["prefecture","subdivision"],["prefecture","subdivision"],["prefecture","subdivision"],["prefecture","subdivision"]],
   rows: `01|Hokkaidō|北海道|0||ほっかいどう
 02|Aomori|青森県|2||あおもりけん
 03|Iwate|岩手県|2||いわてけん

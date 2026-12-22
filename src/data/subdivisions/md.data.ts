@@ -9,6 +9,7 @@ const MD: SubdivisionTable = {
   country: "MD",
   types: ["district","municipality"],
   typesJa: ["県",null],
+  tags: [["district","subdivision"],["municipality","subdivision"]],
   rows: `AN|Anenii Noi|アネニイ・ノイ県|0
 BA|Bălţi|バルツィ|1
 BD|Bender|ベンデル|1

@@ -9,6 +9,7 @@ const AF: SubdivisionTable = {
   country: "AF",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `BAL|Balkh|バルフ州|0
 BAM|Bamyan|バーミヤーン州|0
 BDG|Badghis|バードギース州|0

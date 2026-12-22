@@ -9,6 +9,7 @@ const BN: SubdivisionTable = {
   country: "BN",
   types: ["district"],
   typesJa: ["地区"],
+  tags: [["district","subdivision"]],
   rows: `BE|Belait|ブライト地区|0
 BM|Brunei-Muara|ブルネイ・ムアラ地区|0
 TE|Temburong|テンブロン地区|0

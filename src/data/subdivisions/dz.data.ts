@@ -9,6 +9,7 @@ const DZ: SubdivisionTable = {
   country: "DZ",
   types: ["province"],
   typesJa: ["県"],
+  tags: [["province","subdivision"]],
   rows: `01|Adrar|アドラール県|0
 02|Chlef|シュレフ県|0
 03|Laghouat|ラグアット県|0

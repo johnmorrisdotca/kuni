@@ -20,6 +20,9 @@ import { join } from "node:path";
 import { refreshDataDocs, writeDocumentedFile } from "./data-docs.ts";
 
 import { CONTINENTS, SUBDIVISION_TYPES } from "../src/types.ts";
+import type { PlaceTagId } from "../src/tags.ts";
+import type { SubdivisionType } from "../src/types.ts";
+import { countryTags, expandTags, subdivisionTags } from "./place-tags.ts";
 import {
   CALLING_CODE_OVERRIDES,
   CITY_READING_FILLS,
@@ -521,8 +524,9 @@ for (const country of countries) {
 // how, scripts/status-config.ts lists the exceptions.
 const statusFile = manifest.files.find((file) => file.path.startsWith("wikidata-status-"));
 if (statusFile === undefined) throw new Error("No status snapshot in data-sources/sources.json: run pnpm data:status");
+const statusSnapshot = JSON.parse(readSource(manifest, statusFile.path).text) as StatusSnapshot;
 const statuses = buildStatus({
-  snapshot: JSON.parse(readSource(manifest, statusFile.path).text) as StatusSnapshot,
+  snapshot: statusSnapshot,
   countries: countries.map((country) => ({ alpha2: country.alpha2, en: country.en })),
   itemOf: facts.itemOf,
   unMembers: new Set(territoryContainment.UN._contains),
@@ -879,6 +883,38 @@ const statusRows = statuses.records.flatMap((record) => {
 
   return [[record.alpha2, STATUS_LETTERS[record.status], record.sovereign ?? "", type].join("|").replace(/\|+$/, "")];
 });
+
+// Shared tag lists keep the catalogue compact, including the separately loaded city and subdivision entries.
+const writePlaceTags = (): void => {
+  const countryGroups = new Map<string, { tags: PlaceTagId[]; codes: string[] }>();
+  for (const country of statuses.records) {
+    const tags = countryTags(country, statusSnapshot, facts.itemOf.get(country.alpha2));
+    const key = tags.join(" ");
+    const group = countryGroups.get(key) ?? { tags, codes: [] };
+    group.codes.push(country.alpha2);
+    countryGroups.set(key, group);
+  }
+
+  const frozenTags = (tags: PlaceTagId[]) => `/* @__PURE__ */ Object.freeze(${literal(tags)} as const)`;
+  const tagList = (...ids: PlaceTagId[]) => frozenTags(expandTags(...ids));
+  const subdivisionTagIds = [...new Set(SUBDIVISION_TYPES.flatMap(subdivisionTags))].sort();
+  writeDocumentedFile(
+    join(OUT_DATA, "place-tags.data.ts"),
+    header("Place tags, grouped by the source kinds used by each catalogue.", [
+      `Wikidata (CC0), the snapshot data-sources/${statusFile.path}: countries' instance-of classes`,
+      "scripts/facts-config.ts: the reviewed reasons for missing land borders",
+      "scripts/place-tags.ts: the mapping from source kinds to search tags",
+    ]) +
+      `const COUNTRY_TAG_GROUPS = [\n${[...countryGroups.values()].map(({ tags, codes }) => `  [${literal(codes.join(" "))}, ${frozenTags(tags)}],`).join("\n")}\n] as const;\n\n` +
+      `const CITY_TAGS = [${[tagList("city"), tagList("national-capital"), tagList("regional-capital"), tagList("city")].join(", ")}] as const;\n` +
+      `const GROUPING_TAGS = { geographic: ${tagList("grouping", "region")}, membership: ${tagList("international-grouping")}, informal: ${tagList("grouping")} };\n` +
+      `const RESERVED_TAGS = { territory: ${tagList("reserved-place", "territory")}, uninhabited: ${tagList("reserved-place", "uninhabited-place")}, disputed: ${tagList("reserved-place")} };\n` +
+      `const SUBDIVISION_TAG_IDS = ${frozenTags(subdivisionTagIds)};\n` +
+      `const SUBDIVISION_TAGS = ${tagList("subdivision")};\n` +
+      `const WITHDRAWN_TAGS = ${tagList("former-country")};\n\n` +
+      "export { CITY_TAGS, COUNTRY_TAG_GROUPS, GROUPING_TAGS, RESERVED_TAGS, SUBDIVISION_TAG_IDS, SUBDIVISION_TAGS, WITHDRAWN_TAGS };\n",
+  );
+};
 
 const writeCountries = (): void => {
   const codes = countries.map((country) => country.alpha2);
@@ -1619,7 +1655,7 @@ const writeSubdivisions = (): void => {
         `${WIKIDATA_SOURCE}: kinds of place${records.some((record) => record.jaFrom === "wikidata") ? ", Japanese names CLDR lacks" : ""}${records.some((record) => record.reading !== null) ? ", readings" : ""}`,
       ]) +
         'import type { SubdivisionTable } from "../../rows";\n\n' +
-        `const ${constant}: SubdivisionTable = {\n  country: ${literal(country.alpha2)},\n  types: ${literal(types)},\n  typesJa: ${literal(typesJa)},\n  rows: \`${rows.join("\n")}\`,\n};\n\n` +
+        `const ${constant}: SubdivisionTable = {\n  country: ${literal(country.alpha2)},\n  types: ${literal(types)},\n  typesJa: ${literal(typesJa)},\n  tags: ${literal(types.map((type) => subdivisionTags(type as SubdivisionType)))},\n  rows: \`${rows.join("\n")}\`,\n};\n\n` +
         `export { ${constant} };\n`,
     );
     writeDocumentedFile(
@@ -1820,6 +1856,7 @@ if (REPORT) {
 } else {
   mkdirSync(OUT_DATA, { recursive: true });
   writeCountries();
+  writePlaceTags();
   writeSubdivisions();
   writeDisagreements();
   writeNameRules();

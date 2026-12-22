@@ -9,6 +9,7 @@ const DJ: SubdivisionTable = {
   country: "DJ",
   types: ["city","region"],
   typesJa: ["市","州"],
+  tags: [["city","subdivision"],["region","subdivision"]],
   rows: `AR|Arta|アルタ州|1
 AS|Ali Sabieh|アリ・サビエ州|1
 DI|Dikhil|ディキル州|1

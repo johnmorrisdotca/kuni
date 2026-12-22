@@ -9,6 +9,7 @@ const DK: SubdivisionTable = {
   country: "DK",
   types: ["region"],
   typesJa: ["地域"],
+  tags: [["region","subdivision"]],
   rows: `81|Northern Denmark|北ユラン地域|0
 82|Central Denmark|中央ユラン地域|0
 83|Southern Denmark|南デンマーク地域|0

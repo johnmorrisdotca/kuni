@@ -9,6 +9,7 @@ const AD: SubdivisionTable = {
   country: "AD",
   types: ["capital-district","parish"],
   typesJa: ["教区","教区"],
+  tags: [["district","subdivision"],["subdivision"]],
   rows: `02|Canillo|カニーリョ教区|1
 03|Encamp|アンカム教区|1
 04|La Massana|ラ・マサナ教区|1

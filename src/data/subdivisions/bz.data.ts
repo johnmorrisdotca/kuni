@@ -9,6 +9,7 @@ const BZ: SubdivisionTable = {
   country: "BZ",
   types: ["district"],
   typesJa: ["州"],
+  tags: [["district","subdivision"]],
   rows: `BZ|Belize|ベリーズ州|0
 CY|Cayo|カヨ州|0
 CZL|Corozal|コロザル州|0

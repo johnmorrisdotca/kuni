@@ -83,7 +83,7 @@ describe("searchPlaces", () => {
     const found = await searchPlaces("nice");
     expect(found[0]).toMatchObject({ kind: "city", label: "Nice" });
     const lon = await searchPlaces("lon");
-    const ranks = lon.map((one) => (one.kind === "city" ? one.city.name.en : one.country.name.en));
+    const ranks = lon.map((one) => (one.kind === "city" ? one.city.name.en : one.kind === "country" ? one.country.name.en : one.label));
     for (let at = 1; at < ranks.length; at += 1) {
       const a = ranks[at - 1]!.toLowerCase();
       const b = ranks[at]!.toLowerCase();
@@ -171,10 +171,10 @@ describe("searchPlaces from the start of a word", () => {
       const whole = await searchPlaces(text, { limit: 100 });
       const start = await searchPlaces(text, { limit: 100, match: "start" });
       const fromStart = whole.filter((hit) => {
-        const names = hit.kind === "city" ? [hit.city.name.en, hit.city.name.ja, hit.city.name.jaReading, hit.city.name.native] : [hit.country.name.en, hit.country.name.ja, hit.country.reading, hit.country.name.local, hit.country.alpha2, hit.country.alpha3];
+        const names = hit.kind === "city" ? [hit.city.name.en, hit.city.name.ja, hit.city.name.jaReading, hit.city.name.native] : hit.kind !== "country" ? [] : [hit.country.name.en, hit.country.name.ja, hit.country.reading, hit.country.name.local, hit.country.alpha2, hit.country.alpha3];
         return names.some((name) => name !== undefined && name !== null && ` ${fold(name)}`.includes(` ${fold(text)}`));
       });
-      const id = (hit: (typeof whole)[number]): string => (hit.kind === "city" ? hit.city.id : hit.country.alpha2);
+      const id = (hit: (typeof whole)[number]): string => (hit.kind === "city" ? hit.city.id : hit.kind === "country" ? hit.country.alpha2 : hit.label);
       expect(start.map(id), text).toEqual(fromStart.map(id).slice(0, start.length));
     }
   });

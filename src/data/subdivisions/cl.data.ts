@@ -9,6 +9,7 @@ const CL: SubdivisionTable = {
   country: "CL",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `AI|Aysén|アイセン・デル・ヘネラル・カルロス・イバニェス・デル・カンポ州|0
 AN|Antofagasta|アントファガスタ州|0
 AP|Arica y Parinacota|アリカ・イ・パリナコータ州|0

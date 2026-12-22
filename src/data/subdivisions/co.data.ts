@@ -9,6 +9,7 @@ const CO: SubdivisionTable = {
   country: "CO",
   types: ["capital-district","department","region"],
   typesJa: [null,"県","県"],
+  tags: [["district","subdivision"],["subdivision"],["region","subdivision"]],
   rows: `AMA|Amazonas|アマソナス県|1
 ANT|Antioquia|アンティオキア県|1
 ARA|Arauca|アラウカ県|1

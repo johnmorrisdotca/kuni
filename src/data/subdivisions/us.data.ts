@@ -9,6 +9,7 @@ const US: SubdivisionTable = {
   country: "US",
   types: ["capital-district","state","territory"],
   typesJa: ["特別区","州",null],
+  tags: [["district","subdivision"],["state","subdivision"],["subdivision","territory"]],
   rows: `AK|Alaska|アラスカ州|1
 AL|Alabama|アラバマ州|1
 AR|Arkansas|アーカンソー州|1

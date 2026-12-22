@@ -9,6 +9,7 @@ const PG: SubdivisionTable = {
   country: "PG",
   types: ["city","province"],
   typesJa: [null,"州"],
+  tags: [["city","subdivision"],["province","subdivision"]],
   rows: `CPK|Chimbu|シンブ州|1
 CPM|Central|中央州|1
 EBR|East New Britain|東ニューブリテン州|1

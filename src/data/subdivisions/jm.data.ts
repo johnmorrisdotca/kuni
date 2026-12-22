@@ -9,6 +9,7 @@ const JM: SubdivisionTable = {
   country: "JM",
   types: ["parish"],
   typesJa: ["教区"],
+  tags: [["subdivision"]],
   rows: `01|Kingston|キングストン教区|0
 02|Saint Andrew|セント・アンドリュー教区|0
 03|Saint Thomas|セント・トーマス教区|0

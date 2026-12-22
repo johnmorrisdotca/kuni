@@ -9,6 +9,7 @@ const FI: SubdivisionTable = {
   country: "FI",
   types: ["autonomous-region","region"],
   typesJa: [null,"県"],
+  tags: [["region","subdivision"],["region","subdivision"]],
   rows: `01|Åland Islands|オーランド諸島|0
 02|South Karelia|南カルヤラ県|1
 03|Southern Ostrobothnia|南ポフヤンマー県|1

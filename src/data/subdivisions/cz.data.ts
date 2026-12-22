@@ -9,6 +9,7 @@ const CZ: SubdivisionTable = {
   country: "CZ",
   types: ["capital-district","district","region"],
   typesJa: [null,null,"州"],
+  tags: [["district","subdivision"],["district","subdivision"],["region","subdivision"]],
   rows: `10|Prague, Hlavní mešto|プラハ|0|||PR
 20|Středočeský|中央ボヘミア州|2|||ST
 201|Benešov|ベネショフ郡|1|20

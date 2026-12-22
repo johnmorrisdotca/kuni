@@ -9,6 +9,7 @@ const SK: SubdivisionTable = {
   country: "SK",
   types: ["region"],
   typesJa: ["県"],
+  tags: [["region","subdivision"]],
   rows: `BC|Banská Bystrica|バンスカー・ビストリツァ県|0
 BL|Bratislava|ブラチスラヴァ県|0
 KI|Košice|コシツェ県|0

@@ -9,6 +9,7 @@ const GE: SubdivisionTable = {
   country: "GE",
   types: ["capital-district","republic"],
   typesJa: [null,null],
+  tags: [["district","subdivision"],["subdivision"]],
   rows: `AB|Abkhazia|アブハジア|1
 AJ|Adjara|アジャリア自治共和国
 GU|Guria|グリア州

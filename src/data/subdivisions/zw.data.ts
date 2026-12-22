@@ -9,6 +9,7 @@ const ZW: SubdivisionTable = {
   country: "ZW",
   types: ["province"],
   typesJa: ["州"],
+  tags: [["province","subdivision"]],
   rows: `BU|Bulawayo|ブラワヨ州|0
 HA|Harare|ハラレ州|0
 MA|Manicaland|マニカランド州|0

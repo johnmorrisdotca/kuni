@@ -6,7 +6,20 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-- **Djibouti and Somalia border each other** (`borders` in the facts). The outlines that confirm a land border now draw Somaliland with Somalia, as the UN counts it and as Somalia's area and population here already did. French Guiana's borders and Gibraltar's are now read from the outlines too, with the same result as before.
+## [1.23.0] - 2026-12-22
+
+### Added
+
+- Kinds of place: every country, subdivision, city, grouping, withdrawn and reserved record has `tags`, and `/places` exports the `TAGS` vocabulary (names and search words in 11 languages), `placeFacets` and `placeTagsMatching`. / 場所の種類を追加しました。国、行政区画、都市、まとまり、廃止された国や地域、ISO の国の一覧にない地域のすべてに `tags` が付き、`/places` から語彙の `TAGS`（11言語の名前と検索語）、`placeFacets`、`placeTagsMatching` を使えます。
+- `searchPlaces` finds a kind ("island countries", "首都", "県") in any of those languages, and takes `tag` and `kinds`. / `searchPlaces` が「island countries」「首都」「県」のような種類を各言語で探せるようになり、`tag` と `kinds` を指定できます。
+
+### Changed
+
+- Type change: `PlaceHit` can also be a subdivision, withdrawn country, reserved place or grouping, so TypeScript code that treats every hit that is not a city as a country no longer compiles. These appear only when a tag phrase, `tag` or `kinds` asks for them; check `kind` before reading `city` or `country`. / 型の変更: `PlaceHit` は行政区画、廃止された国や地域、ISO の国の一覧にない地域、地域グループの場合もあります。そのため、都市でない結果をすべて国として扱う TypeScript のコードはコンパイルできなくなります。これらは種類の語句、`tag`、`kinds` で指定したときだけ返ります。`city` や `country` を読む前に `kind` を確認してください。
+- Size: the tags make several entries larger (the main entry goes from 22.9 to 23.7 kB min+gzip), and the size limit in the tests for Japan's subdivisions rises from 3.25 to 3.5 KB. / サイズ: タグの追加でいくつかのエントリーポイントが大きくなりました（メインは 22.9 kB から 23.7 kB、min+gzip）。テストで決めている日本の行政区画のサイズの上限は 3.25 KB から 3.5 KB に上がりました。
+- **Djibouti and Somalia border each other** (`borders` in the facts). The outlines that confirm a land border now draw Somaliland with Somalia, as the UN counts it and as Somalia's area and population here already did. French Guiana's borders and Gibraltar's are now read from the outlines too, with the same result as before. / **ジブチとソマリアが国境を接するようになりました**（事実データの `borders`）。陸の国境の確認に使う地図の輪郭が、ソマリランドをソマリアに含めて描くようになりました。これは国連の数え方や、このパッケージのソマリアの面積と人口と同じです。フランス領ギアナとジブラルタルの国境も輪郭から読むようになりましたが、結果は以前と同じです。
+- The README is in English and Japanese, and its longer reference material is in guides under `docs/guides/`. / README を英語と日本語にし、詳しい内容は `docs/guides/` のガイドに移しました。
+- The demo calls groupings 地域グループ in Japanese, the same word as the tag. / デモの日本語では、まとまりをタグと同じ「地域グループ」と呼びます。
 
 ## [1.22.0] - 2026-12-15
 

@@ -9,6 +9,7 @@ const SY: SubdivisionTable = {
   country: "SY",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `DI|Damascus|ダマスカス県|0
 DR|Daraa|ダルアー県|0
 DY|Deir ez-Zor|デリゾール県|0

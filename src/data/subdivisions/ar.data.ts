@@ -9,6 +9,7 @@ const AR: SubdivisionTable = {
   country: "AR",
   types: ["capital-district","province"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["province","subdivision"]],
   rows: `A|Salta|サルタ州|1
 B|Buenos Aires Province|ブエノスアイレス州|1
 C|Buenos Aires|ブエノスアイレス|0

@@ -9,6 +9,7 @@ const EG: SubdivisionTable = {
   country: "EG",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `ALX|Alexandria|アレクサンドリア県|0
 ASN|Aswan|アスワン県|0
 AST|Asyut|アシュート県|0

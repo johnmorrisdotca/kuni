@@ -9,6 +9,7 @@ const MY: SubdivisionTable = {
   country: "MY",
   types: ["capital-district","state"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["state","subdivision"]],
   rows: `01|Johor|ジョホール州|1
 02|Kedah|ケダ州|1
 03|Kelantan|クランタン州|1

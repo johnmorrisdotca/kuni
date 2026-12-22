@@ -9,6 +9,7 @@ const TW: SubdivisionTable = {
   country: "TW",
   types: ["capital-district","city","county","municipality"],
   typesJa: ["市","市","県","市"],
+  tags: [["district","subdivision"],["city","subdivision"],["district","subdivision"],["municipality","subdivision"]],
   rows: `CHA|Changhua|彰化県|2
 CYI|Chiayi City|嘉義市|1
 CYQ|Chiayi County|嘉義県|2

@@ -2,29 +2,29 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 71187,
-      "gzip": 22936
+      "minified": 72465,
+      "gzip": 23712
     },
     "./codes": {
       "minified": 1356,
       "gzip": 631
     },
     "./subdivisions": {
-      "minified": 304035,
-      "gzip": 89550
+      "minified": 314314,
+      "gzip": 90600
     },
     "./subdivision-reforms": {
       "minified": 3219,
       "gzip": 1357
     },
     "./load": {
-      "minified": 797,
-      "gzip": 375,
+      "minified": 831,
+      "gzip": 392,
       "chunks": {
         "count": 201,
-        "minified": 324358,
-        "gzip": 135325,
-        "largestGzip": 4738
+        "minified": 334635,
+        "gzip": 139430,
+        "largestGzip": 4784
       }
     },
     "./facts": {
@@ -41,60 +41,60 @@
     },
     "./subdivision-facts": {
       "minified": 774,
-      "gzip": 478,
+      "gzip": 477,
       "chunks": {
         "count": 201,
-        "minified": 412853,
-        "gzip": 193394,
-        "largestGzip": 7185
+        "minified": 412865,
+        "gzip": 193095,
+        "largestGzip": 7183
       }
     },
     "./groupings": {
-      "minified": 89827,
-      "gzip": 17763
+      "minified": 90068,
+      "gzip": 17867
     },
     "./withdrawn": {
-      "minified": 6620,
-      "gzip": 2143
+      "minified": 6667,
+      "gzip": 2172
     },
     "./capitals": {
       "minified": 2307,
       "gzip": 1029
     },
     "./reserved": {
-      "minified": 6237,
-      "gzip": 1568
+      "minified": 6427,
+      "gzip": 1628
     },
     "./cities": {
       "minified": 605242,
-      "gzip": 206418,
+      "gzip": 206420,
       "chunks": {
         "count": 250,
-        "minified": 4032609,
-        "gzip": 1316709,
-        "largestGzip": 184970
+        "minified": 4032761,
+        "gzip": 1317027,
+        "largestGzip": 184972
       }
     },
     "./cities/capitals": {
-      "minified": 528212,
-      "gzip": 188174
+      "minified": 528366,
+      "gzip": 188212
     },
     "./cities/1m": {
-      "minified": 89225,
-      "gzip": 34315
+      "minified": 89379,
+      "gzip": 34362
     },
     "./cities/100k": {
-      "minified": 611339,
-      "gzip": 210363
+      "minified": 611493,
+      "gzip": 210425
     },
     "./places": {
-      "minified": 1478,
-      "gzip": 725,
+      "minified": 163,
+      "gzip": 139,
       "chunks": {
-        "count": 601,
-        "minified": 10071659,
-        "gzip": 3485558,
-        "largestGzip": 206419
+        "count": 1007,
+        "minified": 10487625,
+        "gzip": 3665316,
+        "largestGzip": 206448
       }
     },
     "./names/fr": {
@@ -159,1623 +159,1623 @@
     },
     "./element": {
       "minified": 774,
-      "gzip": 481,
+      "gzip": 480,
       "chunks": {
         "count": 401,
-        "minified": 841877,
-        "gzip": 365148,
-        "largestGzip": 41961
+        "minified": 853105,
+        "gzip": 369552,
+        "largestGzip": 41978
       }
     },
     "./element/define": {
       "minified": 774,
-      "gzip": 481,
+      "gzip": 480,
       "chunks": {
         "count": 401,
-        "minified": 841882,
-        "gzip": 365151,
-        "largestGzip": 41964
+        "minified": 853110,
+        "gzip": 369555,
+        "largestGzip": 41981
       }
     },
     "./subdivisions/ad": {
-      "minified": 1220,
-      "gzip": 668
-    },
-    "./subdivisions/ae": {
-      "minified": 1030,
-      "gzip": 625
-    },
-    "./subdivisions/af": {
-      "minified": 2444,
-      "gzip": 1045
-    },
-    "./subdivisions/ag": {
-      "minified": 1195,
-      "gzip": 622
-    },
-    "./subdivisions/al": {
-      "minified": 1255,
-      "gzip": 650
-    },
-    "./subdivisions/am": {
-      "minified": 1238,
-      "gzip": 672
-    },
-    "./subdivisions/ao": {
-      "minified": 1510,
-      "gzip": 745
-    },
-    "./subdivisions/ar": {
-      "minified": 1988,
-      "gzip": 929
-    },
-    "./subdivisions/at": {
-      "minified": 1210,
-      "gzip": 644
-    },
-    "./subdivisions/au": {
-      "minified": 1263,
-      "gzip": 693
-    },
-    "./subdivisions/az": {
-      "minified": 4517,
-      "gzip": 1762
-    },
-    "./subdivisions/ba": {
-      "minified": 876,
-      "gzip": 579
-    },
-    "./subdivisions/bb": {
-      "minified": 1388,
-      "gzip": 660
-    },
-    "./subdivisions/bd": {
-      "minified": 4746,
-      "gzip": 1712
-    },
-    "./subdivisions/be": {
-      "minified": 1577,
-      "gzip": 775
-    },
-    "./subdivisions/bf": {
-      "minified": 3401,
-      "gzip": 1465
-    },
-    "./subdivisions/bg": {
-      "minified": 2072,
-      "gzip": 947
-    },
-    "./subdivisions/bh": {
-      "minified": 783,
-      "gzip": 511
-    },
-    "./subdivisions/bi": {
-      "minified": 1456,
-      "gzip": 758
-    },
-    "./subdivisions/bj": {
-      "minified": 1147,
-      "gzip": 652
-    },
-    "./subdivisions/bn": {
-      "minified": 866,
-      "gzip": 525
-    },
-    "./subdivisions/bo": {
-      "minified": 1010,
-      "gzip": 602
-    },
-    "./subdivisions/bq": {
-      "minified": 800,
-      "gzip": 513
-    },
-    "./subdivisions/br": {
-      "minified": 2302,
-      "gzip": 1026
-    },
-    "./subdivisions/bs": {
-      "minified": 2677,
-      "gzip": 1102
-    },
-    "./subdivisions/bt": {
-      "minified": 1566,
-      "gzip": 786
-    },
-    "./subdivisions/bw": {
-      "minified": 1500,
-      "gzip": 766
-    },
-    "./subdivisions/by": {
-      "minified": 965,
-      "gzip": 578
-    },
-    "./subdivisions/bz": {
-      "minified": 924,
-      "gzip": 569
-    },
-    "./subdivisions/ca": {
-      "minified": 1603,
-      "gzip": 825
-    },
-    "./subdivisions/cd": {
-      "minified": 1888,
-      "gzip": 937
-    },
-    "./subdivisions/cf": {
-      "minified": 1598,
-      "gzip": 797
-    },
-    "./subdivisions/cg": {
-      "minified": 1280,
-      "gzip": 695
-    },
-    "./subdivisions/ch": {
-      "minified": 2260,
-      "gzip": 989
-    },
-    "./subdivisions/ci": {
-      "minified": 1431,
-      "gzip": 786
-    },
-    "./subdivisions/cl": {
-      "minified": 1921,
-      "gzip": 908
-    },
-    "./subdivisions/cm": {
-      "minified": 969,
-      "gzip": 589
-    },
-    "./subdivisions/cn": {
-      "minified": 2117,
-      "gzip": 1154
-    },
-    "./subdivisions/co": {
-      "minified": 2509,
-      "gzip": 1136
-    },
-    "./subdivisions/cr": {
-      "minified": 975,
-      "gzip": 586
-    },
-    "./subdivisions/cu": {
-      "minified": 1672,
-      "gzip": 860
-    },
-    "./subdivisions/cv": {
-      "minified": 2380,
-      "gzip": 1010
-    },
-    "./subdivisions/cy": {
-      "minified": 957,
-      "gzip": 569
-    },
-    "./subdivisions/cz": {
-      "minified": 4804,
-      "gzip": 2005
-    },
-    "./subdivisions/de": {
-      "minified": 1874,
-      "gzip": 880
-    },
-    "./subdivisions/dj": {
-      "minified": 909,
-      "gzip": 567
-    },
-    "./subdivisions/dk": {
-      "minified": 954,
-      "gzip": 559
-    },
-    "./subdivisions/dm": {
-      "minified": 1422,
-      "gzip": 634
-    },
-    "./subdivisions/do": {
-      "minified": 3145,
-      "gzip": 1350
-    },
-    "./subdivisions/dz": {
-      "minified": 3810,
-      "gzip": 1505
-    },
-    "./subdivisions/ec": {
-      "minified": 1993,
-      "gzip": 948
-    },
-    "./subdivisions/ee": {
-      "minified": 2984,
-      "gzip": 1497
-    },
-    "./subdivisions/eg": {
-      "minified": 2012,
-      "gzip": 963
-    },
-    "./subdivisions/er": {
-      "minified": 1048,
-      "gzip": 583
-    },
-    "./subdivisions/es": {
-      "minified": 4425,
-      "gzip": 1731
-    },
-    "./subdivisions/et": {
-      "minified": 1372,
-      "gzip": 779
-    },
-    "./subdivisions/fi": {
-      "minified": 1804,
-      "gzip": 840
-    },
-    "./subdivisions/fj": {
-      "minified": 1464,
-      "gzip": 804
-    },
-    "./subdivisions/fm": {
-      "minified": 795,
-      "gzip": 516
-    },
-    "./subdivisions/fr": {
-      "minified": 9201,
-      "gzip": 2865
-    },
-    "./subdivisions/ga": {
-      "minified": 1252,
-      "gzip": 642
-    },
-    "./subdivisions/gb": {
-      "minified": 19381,
-      "gzip": 5048
-    },
-    "./subdivisions/gd": {
-      "minified": 1189,
-      "gzip": 614
-    },
-    "./subdivisions/ge": {
-      "minified": 1571,
-      "gzip": 788
-    },
-    "./subdivisions/gh": {
-      "minified": 1521,
-      "gzip": 720
-    },
-    "./subdivisions/gl": {
-      "minified": 895,
-      "gzip": 558
-    },
-    "./subdivisions/gm": {
-      "minified": 1037,
-      "gzip": 587
-    },
-    "./subdivisions/gn": {
-      "minified": 2514,
-      "gzip": 1098
-    },
-    "./subdivisions/gq": {
-      "minified": 1140,
-      "gzip": 678
-    },
-    "./subdivisions/gr": {
-      "minified": 1303,
-      "gzip": 726
-    },
-    "./subdivisions/gt": {
-      "minified": 1886,
-      "gzip": 886
-    },
-    "./subdivisions/gw": {
-      "minified": 1052,
-      "gzip": 638
-    },
-    "./subdivisions/gy": {
-      "minified": 1600,
-      "gzip": 786
-    },
-    "./subdivisions/hn": {
-      "minified": 1682,
-      "gzip": 835
-    },
-    "./subdivisions/hr": {
-      "minified": 2313,
-      "gzip": 1041
-    },
-    "./subdivisions/ht": {
-      "minified": 1005,
-      "gzip": 597
-    },
-    "./subdivisions/hu": {
-      "minified": 3510,
-      "gzip": 1451
-    },
-    "./subdivisions/id": {
-      "minified": 3292,
-      "gzip": 1196
-    },
-    "./subdivisions/ie": {
-      "minified": 2131,
-      "gzip": 978
-    },
-    "./subdivisions/il": {
-      "minified": 922,
-      "gzip": 558
-    },
-    "./subdivisions/in": {
-      "minified": 3292,
-      "gzip": 1321
-    },
-    "./subdivisions/iq": {
-      "minified": 1637,
-      "gzip": 817
-    },
-    "./subdivisions/ir": {
-      "minified": 2659,
-      "gzip": 1032
-    },
-    "./subdivisions/is": {
-      "minified": 3982,
-      "gzip": 1682
-    },
-    "./subdivisions/it": {
-      "minified": 7906,
-      "gzip": 2784
-    },
-    "./subdivisions/jm": {
-      "minified": 1671,
-      "gzip": 748
-    },
-    "./subdivisions/jo": {
-      "minified": 1131,
-      "gzip": 640
-    },
-    "./subdivisions/jp": {
-      "minified": 3852,
-      "gzip": 1512
-    },
-    "./subdivisions/ke": {
-      "minified": 2610,
-      "gzip": 1243
-    },
-    "./subdivisions/kg": {
-      "minified": 1012,
-      "gzip": 605
-    },
-    "./subdivisions/kh": {
-      "minified": 2045,
-      "gzip": 940
-    },
-    "./subdivisions/ki": {
-      "minified": 805,
-      "gzip": 513
-    },
-    "./subdivisions/km": {
-      "minified": 786,
-      "gzip": 506
-    },
-    "./subdivisions/kn": {
-      "minified": 2546,
-      "gzip": 965
-    },
-    "./subdivisions/kp": {
-      "minified": 1203,
-      "gzip": 674
-    },
-    "./subdivisions/kr": {
-      "minified": 1506,
-      "gzip": 782
-    },
-    "./subdivisions/kw": {
-      "minified": 1009,
-      "gzip": 601
-    },
-    "./subdivisions/kz": {
-      "minified": 1857,
-      "gzip": 851
-    },
-    "./subdivisions/la": {
-      "minified": 1714,
-      "gzip": 826
-    },
-    "./subdivisions/lb": {
-      "minified": 1081,
-      "gzip": 617
-    },
-    "./subdivisions/lc": {
-      "minified": 1242,
-      "gzip": 681
-    },
-    "./subdivisions/li": {
-      "minified": 1161,
-      "gzip": 651
-    },
-    "./subdivisions/lk": {
-      "minified": 2374,
-      "gzip": 1094
-    },
-    "./subdivisions/lr": {
-      "minified": 1383,
-      "gzip": 708
-    },
-    "./subdivisions/ls": {
-      "minified": 1191,
-      "gzip": 663
-    },
-    "./subdivisions/lt": {
-      "minified": 3264,
-      "gzip": 1428
-    },
-    "./subdivisions/lu": {
-      "minified": 1374,
+      "minified": 1368,
       "gzip": 729
     },
-    "./subdivisions/lv": {
-      "minified": 2827,
-      "gzip": 1228
+    "./subdivisions/ae": {
+      "minified": 1151,
+      "gzip": 682
     },
-    "./subdivisions/ly": {
-      "minified": 1862,
-      "gzip": 862
+    "./subdivisions/af": {
+      "minified": 2576,
+      "gzip": 1103
     },
-    "./subdivisions/ma": {
-      "minified": 6317,
-      "gzip": 2365
+    "./subdivisions/ag": {
+      "minified": 1344,
+      "gzip": 681
     },
-    "./subdivisions/mc": {
-      "minified": 1304,
-      "gzip": 786
-    },
-    "./subdivisions/md": {
-      "minified": 2709,
-      "gzip": 1175
-    },
-    "./subdivisions/me": {
-      "minified": 1578,
-      "gzip": 843
-    },
-    "./subdivisions/mg": {
-      "minified": 985,
-      "gzip": 572
-    },
-    "./subdivisions/mh": {
-      "minified": 2086,
-      "gzip": 927
-    },
-    "./subdivisions/mk": {
-      "minified": 4748,
-      "gzip": 1842
-    },
-    "./subdivisions/ml": {
-      "minified": 1083,
-      "gzip": 643
-    },
-    "./subdivisions/mm": {
-      "minified": 1349,
-      "gzip": 718
-    },
-    "./subdivisions/mn": {
-      "minified": 1859,
-      "gzip": 869
-    },
-    "./subdivisions/mr": {
-      "minified": 1535,
-      "gzip": 776
-    },
-    "./subdivisions/mt": {
-      "minified": 3627,
-      "gzip": 1546
-    },
-    "./subdivisions/mu": {
-      "minified": 1446,
-      "gzip": 776
-    },
-    "./subdivisions/mv": {
-      "minified": 1821,
-      "gzip": 808
-    },
-    "./subdivisions/mw": {
-      "minified": 1838,
-      "gzip": 961
-    },
-    "./subdivisions/mx": {
-      "minified": 2443,
-      "gzip": 1137
-    },
-    "./subdivisions/my": {
-      "minified": 1388,
-      "gzip": 743
-    },
-    "./subdivisions/mz": {
-      "minified": 1132,
-      "gzip": 650
-    },
-    "./subdivisions/na": {
-      "minified": 1298,
-      "gzip": 703
-    },
-    "./subdivisions/ne": {
-      "minified": 969,
-      "gzip": 588
-    },
-    "./subdivisions/ng": {
-      "minified": 2091,
-      "gzip": 1009
-    },
-    "./subdivisions/ni": {
-      "minified": 1581,
-      "gzip": 828
-    },
-    "./subdivisions/nl": {
-      "minified": 1703,
-      "gzip": 842
-    },
-    "./subdivisions/no": {
-      "minified": 2280,
-      "gzip": 899
-    },
-    "./subdivisions/np": {
-      "minified": 940,
-      "gzip": 561
-    },
-    "./subdivisions/nr": {
-      "minified": 1311,
-      "gzip": 674
-    },
-    "./subdivisions/nz": {
-      "minified": 1821,
-      "gzip": 876
-    },
-    "./subdivisions/om": {
-      "minified": 1431,
+    "./subdivisions/al": {
+      "minified": 1387,
       "gzip": 714
     },
-    "./subdivisions/pa": {
-      "minified": 1418,
-      "gzip": 760
+    "./subdivisions/am": {
+      "minified": 1393,
+      "gzip": 733
     },
-    "./subdivisions/pe": {
-      "minified": 1914,
-      "gzip": 968
+    "./subdivisions/ao": {
+      "minified": 1642,
+      "gzip": 808
     },
-    "./subdivisions/pg": {
-      "minified": 1704,
-      "gzip": 875
+    "./subdivisions/ar": {
+      "minified": 2147,
+      "gzip": 993
     },
-    "./subdivisions/ph": {
-      "minified": 6432,
-      "gzip": 2284
+    "./subdivisions/at": {
+      "minified": 1362,
+      "gzip": 706
     },
-    "./subdivisions/pk": {
-      "minified": 1159,
-      "gzip": 665
+    "./subdivisions/au": {
+      "minified": 1420,
+      "gzip": 755
     },
-    "./subdivisions/pl": {
-      "minified": 1731,
-      "gzip": 852
+    "./subdivisions/az": {
+      "minified": 4746,
+      "gzip": 1837
     },
-    "./subdivisions/ps": {
-      "minified": 1447,
-      "gzip": 799
+    "./subdivisions/ba": {
+      "minified": 982,
+      "gzip": 629
     },
-    "./subdivisions/pt": {
-      "minified": 1690,
+    "./subdivisions/bb": {
+      "minified": 1509,
+      "gzip": 715
+    },
+    "./subdivisions/bd": {
+      "minified": 4894,
+      "gzip": 1765
+    },
+    "./subdivisions/be": {
+      "minified": 1734,
       "gzip": 837
     },
-    "./subdivisions/pw": {
-      "minified": 1429,
-      "gzip": 740
+    "./subdivisions/bf": {
+      "minified": 3558,
+      "gzip": 1527
     },
-    "./subdivisions/py": {
-      "minified": 1745,
-      "gzip": 840
+    "./subdivisions/bg": {
+      "minified": 2193,
+      "gzip": 1003
     },
-    "./subdivisions/qa": {
-      "minified": 1138,
-      "gzip": 668
+    "./subdivisions/bh": {
+      "minified": 904,
+      "gzip": 566
     },
-    "./subdivisions/ro": {
-      "minified": 2818,
-      "gzip": 1189
+    "./subdivisions/bi": {
+      "minified": 1588,
+      "gzip": 817
     },
-    "./subdivisions/rs": {
-      "minified": 2254,
-      "gzip": 1026
-    },
-    "./subdivisions/ru": {
-      "minified": 5659,
-      "gzip": 2048
-    },
-    "./subdivisions/rw": {
-      "minified": 816,
-      "gzip": 527
-    },
-    "./subdivisions/sa": {
-      "minified": 1223,
-      "gzip": 683
-    },
-    "./subdivisions/sb": {
-      "minified": 1133,
-      "gzip": 672
-    },
-    "./subdivisions/sc": {
-      "minified": 2372,
-      "gzip": 1031
-    },
-    "./subdivisions/sd": {
-      "minified": 1600,
-      "gzip": 743
-    },
-    "./subdivisions/se": {
-      "minified": 2002,
-      "gzip": 852
-    },
-    "./subdivisions/sg": {
-      "minified": 851,
-      "gzip": 528
-    },
-    "./subdivisions/sh": {
-      "minified": 822,
-      "gzip": 520
-    },
-    "./subdivisions/si": {
-      "minified": 13314,
-      "gzip": 4156
-    },
-    "./subdivisions/sk": {
-      "minified": 1090,
-      "gzip": 624
-    },
-    "./subdivisions/sl": {
-      "minified": 808,
-      "gzip": 507
-    },
-    "./subdivisions/sm": {
-      "minified": 1207,
-      "gzip": 660
-    },
-    "./subdivisions/sn": {
-      "minified": 1293,
-      "gzip": 710
-    },
-    "./subdivisions/so": {
-      "minified": 1487,
-      "gzip": 757
-    },
-    "./subdivisions/sr": {
-      "minified": 1080,
-      "gzip": 630
-    },
-    "./subdivisions/ss": {
-      "minified": 1283,
-      "gzip": 669
-    },
-    "./subdivisions/st": {
-      "minified": 974,
-      "gzip": 593
-    },
-    "./subdivisions/sv": {
-      "minified": 1448,
-      "gzip": 737
-    },
-    "./subdivisions/sy": {
-      "minified": 1286,
-      "gzip": 712
-    },
-    "./subdivisions/sz": {
-      "minified": 791,
-      "gzip": 519
-    },
-    "./subdivisions/td": {
-      "minified": 1900,
-      "gzip": 911
-    },
-    "./subdivisions/tg": {
-      "minified": 790,
-      "gzip": 524
-    },
-    "./subdivisions/th": {
-      "minified": 5370,
-      "gzip": 1787
-    },
-    "./subdivisions/tj": {
-      "minified": 950,
-      "gzip": 619
-    },
-    "./subdivisions/tl": {
-      "minified": 1292,
-      "gzip": 728
-    },
-    "./subdivisions/tm": {
-      "minified": 888,
-      "gzip": 552
-    },
-    "./subdivisions/tn": {
-      "minified": 1731,
-      "gzip": 858
-    },
-    "./subdivisions/to": {
-      "minified": 882,
-      "gzip": 541
-    },
-    "./subdivisions/tr": {
-      "minified": 4769,
-      "gzip": 1759
-    },
-    "./subdivisions/tt": {
-      "minified": 1878,
-      "gzip": 934
-    },
-    "./subdivisions/tv": {
-      "minified": 1026,
-      "gzip": 603
-    },
-    "./subdivisions/tw": {
-      "minified": 1466,
-      "gzip": 863
-    },
-    "./subdivisions/tz": {
-      "minified": 2122,
-      "gzip": 971
-    },
-    "./subdivisions/ua": {
-      "minified": 2877,
-      "gzip": 1168
-    },
-    "./subdivisions/ug": {
-      "minified": 6929,
-      "gzip": 2426
-    },
-    "./subdivisions/um": {
-      "minified": 1154,
-      "gzip": 650
-    },
-    "./subdivisions/us": {
-      "minified": 3772,
-      "gzip": 1563
-    },
-    "./subdivisions/uy": {
-      "minified": 1634,
-      "gzip": 831
-    },
-    "./subdivisions/uz": {
-      "minified": 1473,
-      "gzip": 783
-    },
-    "./subdivisions/vc": {
-      "minified": 1088,
-      "gzip": 605
-    },
-    "./subdivisions/ve": {
-      "minified": 1844,
-      "gzip": 946
-    },
-    "./subdivisions/vn": {
-      "minified": 4062,
-      "gzip": 1531
-    },
-    "./subdivisions/vu": {
-      "minified": 874,
-      "gzip": 540
-    },
-    "./subdivisions/wf": {
-      "minified": 743,
-      "gzip": 483
-    },
-    "./subdivisions/ws": {
-      "minified": 1280,
-      "gzip": 687
-    },
-    "./subdivisions/ye": {
-      "minified": 1600,
-      "gzip": 804
-    },
-    "./subdivisions/za": {
-      "minified": 1113,
-      "gzip": 639
-    },
-    "./subdivisions/zm": {
-      "minified": 1022,
-      "gzip": 609
-    },
-    "./subdivisions/zw": {
-      "minified": 1272,
-      "gzip": 645
-    },
-    "./subdivision-facts/ad": {
-      "minified": 1074,
-      "gzip": 638
-    },
-    "./subdivision-facts/ae": {
+    "./subdivisions/bj": {
       "minified": 1268,
-      "gzip": 742
+      "gzip": 707
     },
-    "./subdivision-facts/af": {
-      "minified": 3623,
-      "gzip": 1763
+    "./subdivisions/bn": {
+      "minified": 998,
+      "gzip": 581
     },
-    "./subdivision-facts/ag": {
-      "minified": 1157,
-      "gzip": 668
+    "./subdivisions/bo": {
+      "minified": 1131,
+      "gzip": 656
     },
-    "./subdivision-facts/al": {
-      "minified": 1542,
-      "gzip": 856
+    "./subdivisions/bq": {
+      "minified": 933,
+      "gzip": 571
     },
-    "./subdivision-facts/am": {
-      "minified": 1471,
-      "gzip": 826
+    "./subdivisions/br": {
+      "minified": 2458,
+      "gzip": 1088
     },
-    "./subdivision-facts/ao": {
-      "minified": 2088,
-      "gzip": 1150
+    "./subdivisions/bs": {
+      "minified": 2836,
+      "gzip": 1166
     },
-    "./subdivision-facts/ar": {
-      "minified": 3043,
-      "gzip": 1452
+    "./subdivisions/bt": {
+      "minified": 1698,
+      "gzip": 847
     },
-    "./subdivision-facts/at": {
-      "minified": 1250,
-      "gzip": 753
+    "./subdivisions/bw": {
+      "minified": 1655,
+      "gzip": 830
     },
-    "./subdivision-facts/au": {
-      "minified": 1230,
-      "gzip": 765
-    },
-    "./subdivision-facts/az": {
-      "minified": 6236,
-      "gzip": 2698
-    },
-    "./subdivision-facts/ba": {
-      "minified": 796,
-      "gzip": 527
-    },
-    "./subdivision-facts/bb": {
-      "minified": 972,
-      "gzip": 561
-    },
-    "./subdivision-facts/bd": {
-      "minified": 5409,
-      "gzip": 2422
-    },
-    "./subdivision-facts/be": {
-      "minified": 1688,
-      "gzip": 911
-    },
-    "./subdivision-facts/bf": {
-      "minified": 4547,
-      "gzip": 1934
-    },
-    "./subdivision-facts/bg": {
-      "minified": 2977,
-      "gzip": 1436
-    },
-    "./subdivision-facts/bh": {
-      "minified": 820,
-      "gzip": 532
-    },
-    "./subdivision-facts/bi": {
-      "minified": 1993,
-      "gzip": 1068
-    },
-    "./subdivision-facts/bj": {
-      "minified": 1404,
-      "gzip": 806
-    },
-    "./subdivision-facts/bn": {
-      "minified": 985,
-      "gzip": 600
-    },
-    "./subdivision-facts/bo": {
-      "minified": 1377,
-      "gzip": 805
-    },
-    "./subdivision-facts/bq": {
-      "minified": 860,
-      "gzip": 551
-    },
-    "./subdivision-facts/br": {
-      "minified": 3313,
-      "gzip": 1710
-    },
-    "./subdivision-facts/bs": {
-      "minified": 2520,
-      "gzip": 1231
-    },
-    "./subdivision-facts/bt": {
-      "minified": 2058,
-      "gzip": 1072
-    },
-    "./subdivision-facts/bw": {
-      "minified": 1562,
-      "gzip": 911
-    },
-    "./subdivision-facts/by": {
-      "minified": 1122,
-      "gzip": 687
-    },
-    "./subdivision-facts/bz": {
-      "minified": 1160,
-      "gzip": 696
-    },
-    "./subdivision-facts/ca": {
-      "minified": 1754,
-      "gzip": 1011
-    },
-    "./subdivision-facts/cd": {
-      "minified": 2543,
-      "gzip": 1316
-    },
-    "./subdivision-facts/cf": {
-      "minified": 1763,
-      "gzip": 1015
-    },
-    "./subdivision-facts/cg": {
-      "minified": 1428,
-      "gzip": 824
-    },
-    "./subdivision-facts/ch": {
-      "minified": 2767,
-      "gzip": 1409
-    },
-    "./subdivision-facts/ci": {
-      "minified": 1468,
-      "gzip": 868
-    },
-    "./subdivision-facts/cl": {
-      "minified": 2089,
-      "gzip": 1110
-    },
-    "./subdivision-facts/cm": {
-      "minified": 1378,
-      "gzip": 784
-    },
-    "./subdivision-facts/cn": {
-      "minified": 2949,
-      "gzip": 1585
-    },
-    "./subdivision-facts/co": {
-      "minified": 3393,
-      "gzip": 1761
-    },
-    "./subdivision-facts/cr": {
-      "minified": 1154,
-      "gzip": 704
-    },
-    "./subdivision-facts/cu": {
-      "minified": 2322,
-      "gzip": 1165
-    },
-    "./subdivision-facts/cv": {
-      "minified": 2658,
-      "gzip": 1213
-    },
-    "./subdivision-facts/cy": {
-      "minified": 974,
-      "gzip": 594
-    },
-    "./subdivision-facts/cz": {
-      "minified": 9571,
-      "gzip": 3486
-    },
-    "./subdivision-facts/de": {
-      "minified": 1982,
-      "gzip": 1098
-    },
-    "./subdivision-facts/dj": {
-      "minified": 975,
-      "gzip": 604
-    },
-    "./subdivision-facts/dk": {
-      "minified": 999,
-      "gzip": 616
-    },
-    "./subdivision-facts/dm": {
-      "minified": 1071,
+    "./subdivisions/by": {
+      "minified": 1118,
       "gzip": 634
     },
-    "./subdivision-facts/do": {
-      "minified": 4051,
-      "gzip": 1745
+    "./subdivisions/bz": {
+      "minified": 1056,
+      "gzip": 624
     },
-    "./subdivision-facts/dz": {
-      "minified": 5508,
-      "gzip": 2467
+    "./subdivisions/ca": {
+      "minified": 1763,
+      "gzip": 886
     },
-    "./subdivision-facts/ec": {
-      "minified": 2863,
-      "gzip": 1419
+    "./subdivisions/cd": {
+      "minified": 2074,
+      "gzip": 1005
     },
-    "./subdivision-facts/ee": {
-      "minified": 3582,
-      "gzip": 1742
+    "./subdivisions/cf": {
+      "minified": 1732,
+      "gzip": 855
     },
-    "./subdivision-facts/eg": {
-      "minified": 2898,
-      "gzip": 1491
+    "./subdivisions/cg": {
+      "minified": 1428,
+      "gzip": 760
     },
-    "./subdivision-facts/er": {
-      "minified": 960,
-      "gzip": 608
+    "./subdivisions/ch": {
+      "minified": 2428,
+      "gzip": 1055
     },
-    "./subdivision-facts/es": {
-      "minified": 5416,
-      "gzip": 2511
+    "./subdivisions/ci": {
+      "minified": 1594,
+      "gzip": 850
     },
-    "./subdivision-facts/et": {
-      "minified": 1360,
-      "gzip": 832
+    "./subdivisions/cl": {
+      "minified": 2051,
+      "gzip": 964
     },
-    "./subdivision-facts/fi": {
-      "minified": 2243,
-      "gzip": 1201
+    "./subdivisions/cm": {
+      "minified": 1099,
+      "gzip": 642
     },
-    "./subdivision-facts/fj": {
-      "minified": 1493,
-      "gzip": 782
+    "./subdivisions/cn": {
+      "minified": 2313,
+      "gzip": 1225
     },
-    "./subdivision-facts/fm": {
-      "minified": 893,
-      "gzip": 570
-    },
-    "./subdivision-facts/fr": {
-      "minified": 10796,
-      "gzip": 4471
-    },
-    "./subdivision-facts/ga": {
-      "minified": 1323,
-      "gzip": 789
-    },
-    "./subdivision-facts/gb": {
-      "minified": 19040,
-      "gzip": 7508
-    },
-    "./subdivision-facts/gd": {
-      "minified": 1147,
-      "gzip": 658
-    },
-    "./subdivision-facts/ge": {
-      "minified": 1527,
-      "gzip": 860
-    },
-    "./subdivision-facts/gh": {
-      "minified": 1694,
-      "gzip": 963
-    },
-    "./subdivision-facts/gl": {
-      "minified": 1001,
-      "gzip": 636
-    },
-    "./subdivision-facts/gm": {
-      "minified": 1066,
-      "gzip": 641
-    },
-    "./subdivision-facts/gn": {
-      "minified": 2224,
-      "gzip": 1156
-    },
-    "./subdivision-facts/gq": {
-      "minified": 1288,
-      "gzip": 754
-    },
-    "./subdivision-facts/gr": {
-      "minified": 1673,
-      "gzip": 949
-    },
-    "./subdivision-facts/gt": {
-      "minified": 2736,
-      "gzip": 1264
-    },
-    "./subdivision-facts/gw": {
-      "minified": 1415,
-      "gzip": 796
-    },
-    "./subdivision-facts/gy": {
-      "minified": 1451,
-      "gzip": 838
-    },
-    "./subdivision-facts/hn": {
-      "minified": 2267,
-      "gzip": 1131
-    },
-    "./subdivision-facts/hr": {
-      "minified": 2334,
+    "./subdivisions/co": {
+      "minified": 2682,
       "gzip": 1199
     },
-    "./subdivision-facts/ht": {
-      "minified": 1445,
+    "./subdivisions/cr": {
+      "minified": 1107,
+      "gzip": 643
+    },
+    "./subdivisions/cu": {
+      "minified": 1835,
+      "gzip": 925
+    },
+    "./subdivisions/cv": {
+      "minified": 2541,
+      "gzip": 1076
+    },
+    "./subdivisions/cy": {
+      "minified": 1089,
+      "gzip": 625
+    },
+    "./subdivisions/cz": {
+      "minified": 4988,
+      "gzip": 2072
+    },
+    "./subdivisions/de": {
+      "minified": 2026,
+      "gzip": 944
+    },
+    "./subdivisions/dj": {
+      "minified": 1062,
+      "gzip": 625
+    },
+    "./subdivisions/dk": {
+      "minified": 1084,
+      "gzip": 614
+    },
+    "./subdivisions/dm": {
+      "minified": 1543,
+      "gzip": 688
+    },
+    "./subdivisions/do": {
+      "minified": 3302,
+      "gzip": 1416
+    },
+    "./subdivisions/dz": {
+      "minified": 3942,
+      "gzip": 1565
+    },
+    "./subdivisions/ec": {
+      "minified": 2125,
+      "gzip": 1007
+    },
+    "./subdivisions/ee": {
+      "minified": 3170,
+      "gzip": 1576
+    },
+    "./subdivisions/eg": {
+      "minified": 2133,
+      "gzip": 1020
+    },
+    "./subdivisions/er": {
+      "minified": 1178,
+      "gzip": 642
+    },
+    "./subdivisions/es": {
+      "minified": 4636,
+      "gzip": 1811
+    },
+    "./subdivisions/et": {
+      "minified": 1529,
+      "gzip": 846
+    },
+    "./subdivisions/fi": {
+      "minified": 1959,
+      "gzip": 901
+    },
+    "./subdivisions/fj": {
+      "minified": 1640,
+      "gzip": 864
+    },
+    "./subdivisions/fm": {
+      "minified": 924,
+      "gzip": 572
+    },
+    "./subdivisions/fr": {
+      "minified": 9402,
+      "gzip": 2940
+    },
+    "./subdivisions/ga": {
+      "minified": 1384,
+      "gzip": 700
+    },
+    "./subdivisions/gb": {
+      "minified": 19721,
+      "gzip": 5143
+    },
+    "./subdivisions/gd": {
+      "minified": 1310,
+      "gzip": 668
+    },
+    "./subdivisions/ge": {
+      "minified": 1719,
+      "gzip": 851
+    },
+    "./subdivisions/gh": {
+      "minified": 1651,
+      "gzip": 773
+    },
+    "./subdivisions/gl": {
+      "minified": 1031,
+      "gzip": 616
+    },
+    "./subdivisions/gm": {
+      "minified": 1167,
+      "gzip": 639
+    },
+    "./subdivisions/gn": {
+      "minified": 2696,
+      "gzip": 1161
+    },
+    "./subdivisions/gq": {
+      "minified": 1297,
+      "gzip": 737
+    },
+    "./subdivisions/gr": {
+      "minified": 1458,
+      "gzip": 789
+    },
+    "./subdivisions/gt": {
+      "minified": 2007,
+      "gzip": 943
+    },
+    "./subdivisions/gw": {
+      "minified": 1232,
+      "gzip": 701
+    },
+    "./subdivisions/gy": {
+      "minified": 1730,
+      "gzip": 842
+    },
+    "./subdivisions/hn": {
+      "minified": 1803,
+      "gzip": 891
+    },
+    "./subdivisions/hr": {
+      "minified": 2468,
+      "gzip": 1111
+    },
+    "./subdivisions/ht": {
+      "minified": 1126,
+      "gzip": 651
+    },
+    "./subdivisions/hu": {
+      "minified": 3692,
+      "gzip": 1518
+    },
+    "./subdivisions/id": {
+      "minified": 3451,
+      "gzip": 1262
+    },
+    "./subdivisions/ie": {
+      "minified": 2290,
+      "gzip": 1048
+    },
+    "./subdivisions/il": {
+      "minified": 1028,
+      "gzip": 607
+    },
+    "./subdivisions/in": {
+      "minified": 3476,
+      "gzip": 1394
+    },
+    "./subdivisions/iq": {
+      "minified": 1758,
+      "gzip": 873
+    },
+    "./subdivisions/ir": {
+      "minified": 2791,
+      "gzip": 1092
+    },
+    "./subdivisions/is": {
+      "minified": 4193,
+      "gzip": 1754
+    },
+    "./subdivisions/it": {
+      "minified": 8142,
+      "gzip": 2863
+    },
+    "./subdivisions/jm": {
+      "minified": 1792,
+      "gzip": 804
+    },
+    "./subdivisions/jo": {
+      "minified": 1252,
+      "gzip": 694
+    },
+    "./subdivisions/jp": {
+      "minified": 4073,
+      "gzip": 1579
+    },
+    "./subdivisions/ke": {
+      "minified": 2742,
+      "gzip": 1311
+    },
+    "./subdivisions/kg": {
+      "minified": 1165,
+      "gzip": 664
+    },
+    "./subdivisions/kh": {
+      "minified": 2208,
+      "gzip": 1004
+    },
+    "./subdivisions/ki": {
+      "minified": 935,
+      "gzip": 570
+    },
+    "./subdivisions/km": {
+      "minified": 916,
+      "gzip": 562
+    },
+    "./subdivisions/kn": {
+      "minified": 2691,
+      "gzip": 1030
+    },
+    "./subdivisions/kp": {
+      "minified": 1389,
+      "gzip": 743
+    },
+    "./subdivisions/kr": {
+      "minified": 1712,
+      "gzip": 858
+    },
+    "./subdivisions/kw": {
+      "minified": 1130,
+      "gzip": 655
+    },
+    "./subdivisions/kz": {
+      "minified": 2037,
+      "gzip": 918
+    },
+    "./subdivisions/la": {
+      "minified": 1846,
+      "gzip": 886
+    },
+    "./subdivisions/lb": {
+      "minified": 1202,
+      "gzip": 673
+    },
+    "./subdivisions/lc": {
+      "minified": 1413,
+      "gzip": 747
+    },
+    "./subdivisions/li": {
+      "minified": 1324,
+      "gzip": 715
+    },
+    "./subdivisions/lk": {
+      "minified": 2533,
+      "gzip": 1160
+    },
+    "./subdivisions/lr": {
+      "minified": 1515,
+      "gzip": 771
+    },
+    "./subdivisions/ls": {
+      "minified": 1323,
+      "gzip": 720
+    },
+    "./subdivisions/lt": {
+      "minified": 3454,
+      "gzip": 1494
+    },
+    "./subdivisions/lu": {
+      "minified": 1495,
+      "gzip": 786
+    },
+    "./subdivisions/lv": {
+      "minified": 2986,
+      "gzip": 1294
+    },
+    "./subdivisions/ly": {
+      "minified": 2025,
+      "gzip": 927
+    },
+    "./subdivisions/ma": {
+      "minified": 6503,
+      "gzip": 2432
+    },
+    "./subdivisions/mc": {
+      "minified": 1475,
+      "gzip": 852
+    },
+    "./subdivisions/md": {
+      "minified": 2872,
+      "gzip": 1240
+    },
+    "./subdivisions/me": {
+      "minified": 1714,
+      "gzip": 902
+    },
+    "./subdivisions/mg": {
+      "minified": 1117,
+      "gzip": 625
+    },
+    "./subdivisions/mh": {
+      "minified": 2239,
+      "gzip": 988
+    },
+    "./subdivisions/mk": {
+      "minified": 4884,
+      "gzip": 1907
+    },
+    "./subdivisions/ml": {
+      "minified": 1240,
+      "gzip": 703
+    },
+    "./subdivisions/mm": {
+      "minified": 1531,
+      "gzip": 785
+    },
+    "./subdivisions/mn": {
+      "minified": 2018,
+      "gzip": 935
+    },
+    "./subdivisions/mr": {
+      "minified": 1665,
+      "gzip": 832
+    },
+    "./subdivisions/mt": {
+      "minified": 3786,
+      "gzip": 1613
+    },
+    "./subdivisions/mu": {
+      "minified": 1603,
+      "gzip": 839
+    },
+    "./subdivisions/mv": {
+      "minified": 1978,
+      "gzip": 877
+    },
+    "./subdivisions/mw": {
+      "minified": 1995,
+      "gzip": 1022
+    },
+    "./subdivisions/mx": {
+      "minified": 2599,
+      "gzip": 1200
+    },
+    "./subdivisions/my": {
+      "minified": 1544,
+      "gzip": 806
+    },
+    "./subdivisions/mz": {
+      "minified": 1295,
+      "gzip": 712
+    },
+    "./subdivisions/na": {
+      "minified": 1428,
+      "gzip": 762
+    },
+    "./subdivisions/ne": {
+      "minified": 1122,
+      "gzip": 646
+    },
+    "./subdivisions/ng": {
+      "minified": 2220,
+      "gzip": 1069
+    },
+    "./subdivisions/ni": {
+      "minified": 1727,
+      "gzip": 888
+    },
+    "./subdivisions/nl": {
+      "minified": 1903,
+      "gzip": 912
+    },
+    "./subdivisions/no": {
+      "minified": 2467,
+      "gzip": 969
+    },
+    "./subdivisions/np": {
+      "minified": 1072,
+      "gzip": 616
+    },
+    "./subdivisions/nr": {
+      "minified": 1470,
+      "gzip": 738
+    },
+    "./subdivisions/nz": {
+      "minified": 1976,
+      "gzip": 936
+    },
+    "./subdivisions/om": {
+      "minified": 1552,
+      "gzip": 770
+    },
+    "./subdivisions/pa": {
+      "minified": 1550,
+      "gzip": 820
+    },
+    "./subdivisions/pe": {
+      "minified": 2062,
+      "gzip": 1031
+    },
+    "./subdivisions/pg": {
+      "minified": 1859,
+      "gzip": 940
+    },
+    "./subdivisions/ph": {
+      "minified": 6616,
+      "gzip": 2356
+    },
+    "./subdivisions/pk": {
+      "minified": 1291,
+      "gzip": 722
+    },
+    "./subdivisions/pl": {
+      "minified": 1852,
+      "gzip": 907
+    },
+    "./subdivisions/ps": {
+      "minified": 1568,
+      "gzip": 857
+    },
+    "./subdivisions/pt": {
+      "minified": 1847,
+      "gzip": 899
+    },
+    "./subdivisions/pw": {
+      "minified": 1558,
       "gzip": 801
     },
-    "./subdivision-facts/hu": {
-      "minified": 3305,
-      "gzip": 1584
+    "./subdivisions/py": {
+      "minified": 1893,
+      "gzip": 902
     },
-    "./subdivision-facts/id": {
-      "minified": 3669,
-      "gzip": 1782
+    "./subdivisions/qa": {
+      "minified": 1324,
+      "gzip": 735
     },
-    "./subdivision-facts/ie": {
+    "./subdivisions/ro": {
+      "minified": 2975,
+      "gzip": 1257
+    },
+    "./subdivisions/rs": {
+      "minified": 2411,
+      "gzip": 1090
+    },
+    "./subdivisions/ru": {
+      "minified": 5860,
+      "gzip": 2116
+    },
+    "./subdivisions/rw": {
+      "minified": 975,
+      "gzip": 590
+    },
+    "./subdivisions/sa": {
+      "minified": 1355,
+      "gzip": 738
+    },
+    "./subdivisions/sb": {
+      "minified": 1288,
+      "gzip": 732
+    },
+    "./subdivisions/sc": {
+      "minified": 2504,
+      "gzip": 1093
+    },
+    "./subdivisions/sd": {
+      "minified": 1729,
+      "gzip": 803
+    },
+    "./subdivisions/se": {
+      "minified": 2134,
+      "gzip": 917
+    },
+    "./subdivisions/sg": {
+      "minified": 957,
+      "gzip": 577
+    },
+    "./subdivisions/sh": {
+      "minified": 928,
+      "gzip": 570
+    },
+    "./subdivisions/si": {
+      "minified": 13475,
+      "gzip": 4223
+    },
+    "./subdivisions/sk": {
+      "minified": 1220,
+      "gzip": 680
+    },
+    "./subdivisions/sl": {
+      "minified": 940,
+      "gzip": 565
+    },
+    "./subdivisions/sm": {
+      "minified": 1343,
+      "gzip": 717
+    },
+    "./subdivisions/sn": {
+      "minified": 1423,
+      "gzip": 767
+    },
+    "./subdivisions/so": {
+      "minified": 1617,
+      "gzip": 814
+    },
+    "./subdivisions/sr": {
+      "minified": 1212,
+      "gzip": 688
+    },
+    "./subdivisions/ss": {
+      "minified": 1412,
+      "gzip": 727
+    },
+    "./subdivisions/st": {
+      "minified": 1106,
+      "gzip": 650
+    },
+    "./subdivisions/sv": {
+      "minified": 1569,
+      "gzip": 796
+    },
+    "./subdivisions/sy": {
+      "minified": 1407,
+      "gzip": 769
+    },
+    "./subdivisions/sz": {
+      "minified": 921,
+      "gzip": 577
+    },
+    "./subdivisions/td": {
+      "minified": 2032,
+      "gzip": 970
+    },
+    "./subdivisions/tg": {
+      "minified": 920,
+      "gzip": 577
+    },
+    "./subdivisions/th": {
+      "minified": 5552,
+      "gzip": 1857
+    },
+    "./subdivisions/tj": {
+      "minified": 1107,
+      "gzip": 678
+    },
+    "./subdivisions/tl": {
+      "minified": 1444,
+      "gzip": 786
+    },
+    "./subdivisions/tm": {
+      "minified": 1041,
+      "gzip": 608
+    },
+    "./subdivisions/tn": {
+      "minified": 1852,
+      "gzip": 914
+    },
+    "./subdivisions/to": {
+      "minified": 1003,
+      "gzip": 592
+    },
+    "./subdivisions/tr": {
+      "minified": 4901,
+      "gzip": 1823
+    },
+    "./subdivisions/tt": {
+      "minified": 2041,
+      "gzip": 1008
+    },
+    "./subdivisions/tv": {
+      "minified": 1154,
+      "gzip": 659
+    },
+    "./subdivisions/tw": {
+      "minified": 1679,
+      "gzip": 937
+    },
+    "./subdivisions/tz": {
+      "minified": 2252,
+      "gzip": 1027
+    },
+    "./subdivisions/ua": {
+      "minified": 3037,
+      "gzip": 1231
+    },
+    "./subdivisions/ug": {
+      "minified": 7086,
+      "gzip": 2491
+    },
+    "./subdivisions/um": {
+      "minified": 1287,
+      "gzip": 708
+    },
+    "./subdivisions/us": {
+      "minified": 3956,
+      "gzip": 1633
+    },
+    "./subdivisions/uy": {
+      "minified": 1755,
+      "gzip": 886
+    },
+    "./subdivisions/uz": {
+      "minified": 1646,
+      "gzip": 848
+    },
+    "./subdivisions/vc": {
+      "minified": 1209,
+      "gzip": 661
+    },
+    "./subdivisions/ve": {
+      "minified": 2000,
+      "gzip": 1011
+    },
+    "./subdivisions/vn": {
+      "minified": 4217,
+      "gzip": 1596
+    },
+    "./subdivisions/vu": {
+      "minified": 1006,
+      "gzip": 597
+    },
+    "./subdivisions/wf": {
+      "minified": 849,
+      "gzip": 532
+    },
+    "./subdivisions/ws": {
+      "minified": 1412,
+      "gzip": 746
+    },
+    "./subdivisions/ye": {
+      "minified": 1721,
+      "gzip": 860
+    },
+    "./subdivisions/za": {
+      "minified": 1245,
+      "gzip": 696
+    },
+    "./subdivisions/zm": {
+      "minified": 1154,
+      "gzip": 667
+    },
+    "./subdivisions/zw": {
+      "minified": 1404,
+      "gzip": 701
+    },
+    "./subdivision-facts/ad": {
+      "minified": 1086,
+      "gzip": 645
+    },
+    "./subdivision-facts/ae": {
+      "minified": 1280,
+      "gzip": 748
+    },
+    "./subdivision-facts/af": {
+      "minified": 3635,
+      "gzip": 1771
+    },
+    "./subdivision-facts/ag": {
+      "minified": 1169,
+      "gzip": 676
+    },
+    "./subdivision-facts/al": {
+      "minified": 1554,
+      "gzip": 863
+    },
+    "./subdivision-facts/am": {
+      "minified": 1483,
+      "gzip": 833
+    },
+    "./subdivision-facts/ao": {
+      "minified": 2100,
+      "gzip": 1159
+    },
+    "./subdivision-facts/ar": {
+      "minified": 3055,
+      "gzip": 1462
+    },
+    "./subdivision-facts/at": {
+      "minified": 1262,
+      "gzip": 761
+    },
+    "./subdivision-facts/au": {
+      "minified": 1242,
+      "gzip": 774
+    },
+    "./subdivision-facts/az": {
+      "minified": 6248,
+      "gzip": 2706
+    },
+    "./subdivision-facts/ba": {
+      "minified": 808,
+      "gzip": 534
+    },
+    "./subdivision-facts/bb": {
+      "minified": 984,
+      "gzip": 569
+    },
+    "./subdivision-facts/bd": {
+      "minified": 5421,
+      "gzip": 2429
+    },
+    "./subdivision-facts/be": {
+      "minified": 1700,
+      "gzip": 919
+    },
+    "./subdivision-facts/bf": {
+      "minified": 4559,
+      "gzip": 1942
+    },
+    "./subdivision-facts/bg": {
+      "minified": 2989,
+      "gzip": 1444
+    },
+    "./subdivision-facts/bh": {
+      "minified": 832,
+      "gzip": 538
+    },
+    "./subdivision-facts/bi": {
+      "minified": 2005,
+      "gzip": 1075
+    },
+    "./subdivision-facts/bj": {
+      "minified": 1416,
+      "gzip": 814
+    },
+    "./subdivision-facts/bn": {
+      "minified": 997,
+      "gzip": 608
+    },
+    "./subdivision-facts/bo": {
+      "minified": 1389,
+      "gzip": 815
+    },
+    "./subdivision-facts/bq": {
+      "minified": 872,
+      "gzip": 558
+    },
+    "./subdivision-facts/br": {
+      "minified": 3325,
+      "gzip": 1717
+    },
+    "./subdivision-facts/bs": {
+      "minified": 2532,
+      "gzip": 1239
+    },
+    "./subdivision-facts/bt": {
+      "minified": 2070,
+      "gzip": 1081
+    },
+    "./subdivision-facts/bw": {
+      "minified": 1574,
+      "gzip": 917
+    },
+    "./subdivision-facts/by": {
+      "minified": 1134,
+      "gzip": 694
+    },
+    "./subdivision-facts/bz": {
+      "minified": 1172,
+      "gzip": 704
+    },
+    "./subdivision-facts/ca": {
+      "minified": 1766,
+      "gzip": 1019
+    },
+    "./subdivision-facts/cd": {
+      "minified": 2555,
+      "gzip": 1325
+    },
+    "./subdivision-facts/cf": {
+      "minified": 1775,
+      "gzip": 1023
+    },
+    "./subdivision-facts/cg": {
+      "minified": 1440,
+      "gzip": 832
+    },
+    "./subdivision-facts/ch": {
+      "minified": 2779,
+      "gzip": 1417
+    },
+    "./subdivision-facts/ci": {
+      "minified": 1480,
+      "gzip": 876
+    },
+    "./subdivision-facts/cl": {
+      "minified": 2101,
+      "gzip": 1119
+    },
+    "./subdivision-facts/cm": {
+      "minified": 1390,
+      "gzip": 792
+    },
+    "./subdivision-facts/cn": {
+      "minified": 2961,
+      "gzip": 1592
+    },
+    "./subdivision-facts/co": {
+      "minified": 3405,
+      "gzip": 1769
+    },
+    "./subdivision-facts/cr": {
+      "minified": 1166,
+      "gzip": 712
+    },
+    "./subdivision-facts/cu": {
+      "minified": 2334,
+      "gzip": 1174
+    },
+    "./subdivision-facts/cv": {
+      "minified": 2670,
+      "gzip": 1221
+    },
+    "./subdivision-facts/cy": {
+      "minified": 986,
+      "gzip": 603
+    },
+    "./subdivision-facts/cz": {
+      "minified": 9583,
+      "gzip": 3494
+    },
+    "./subdivision-facts/de": {
+      "minified": 1994,
+      "gzip": 1106
+    },
+    "./subdivision-facts/dj": {
+      "minified": 987,
+      "gzip": 611
+    },
+    "./subdivision-facts/dk": {
+      "minified": 1011,
+      "gzip": 622
+    },
+    "./subdivision-facts/dm": {
+      "minified": 1083,
+      "gzip": 641
+    },
+    "./subdivision-facts/do": {
+      "minified": 4063,
+      "gzip": 1754
+    },
+    "./subdivision-facts/dz": {
+      "minified": 5520,
+      "gzip": 2475
+    },
+    "./subdivision-facts/ec": {
       "minified": 2875,
       "gzip": 1428
     },
-    "./subdivision-facts/il": {
-      "minified": 1091,
-      "gzip": 662
-    },
-    "./subdivision-facts/in": {
-      "minified": 3584,
-      "gzip": 1744
-    },
-    "./subdivision-facts/iq": {
-      "minified": 2104,
-      "gzip": 1124
-    },
-    "./subdivision-facts/ir": {
-      "minified": 1400,
-      "gzip": 819
-    },
-    "./subdivision-facts/is": {
-      "minified": 3563,
-      "gzip": 1659
-    },
-    "./subdivision-facts/it": {
-      "minified": 10363,
-      "gzip": 4134
-    },
-    "./subdivision-facts/jm": {
-      "minified": 1949,
-      "gzip": 1021
-    },
-    "./subdivision-facts/jo": {
-      "minified": 1474,
-      "gzip": 844
-    },
-    "./subdivision-facts/jp": {
-      "minified": 5593,
-      "gzip": 2373
-    },
-    "./subdivision-facts/ke": {
-      "minified": 4144,
-      "gzip": 1977
-    },
-    "./subdivision-facts/kg": {
-      "minified": 1183,
-      "gzip": 706
-    },
-    "./subdivision-facts/kh": {
-      "minified": 2610,
-      "gzip": 1303
-    },
-    "./subdivision-facts/ki": {
-      "minified": 842,
-      "gzip": 560
-    },
-    "./subdivision-facts/km": {
-      "minified": 824,
-      "gzip": 532
-    },
-    "./subdivision-facts/kn": {
-      "minified": 2224,
-      "gzip": 1021
-    },
-    "./subdivision-facts/kp": {
-      "minified": 1426,
-      "gzip": 828
-    },
-    "./subdivision-facts/kr": {
-      "minified": 1705,
-      "gzip": 972
-    },
-    "./subdivision-facts/kw": {
-      "minified": 995,
-      "gzip": 610
-    },
-    "./subdivision-facts/kz": {
-      "minified": 2129,
-      "gzip": 1155
-    },
-    "./subdivision-facts/la": {
-      "minified": 2309,
-      "gzip": 1167
-    },
-    "./subdivision-facts/lb": {
-      "minified": 1139,
-      "gzip": 687
-    },
-    "./subdivision-facts/lc": {
-      "minified": 1142,
-      "gzip": 668
-    },
-    "./subdivision-facts/li": {
-      "minified": 1025,
-      "gzip": 604
-    },
-    "./subdivision-facts/lk": {
-      "minified": 3047,
-      "gzip": 1324
-    },
-    "./subdivision-facts/lr": {
-      "minified": 1886,
-      "gzip": 1045
-    },
-    "./subdivision-facts/ls": {
-      "minified": 1516,
-      "gzip": 838
-    },
-    "./subdivision-facts/lt": {
-      "minified": 6769,
-      "gzip": 2530
-    },
-    "./subdivision-facts/lu": {
-      "minified": 1531,
-      "gzip": 851
-    },
-    "./subdivision-facts/lv": {
-      "minified": 4139,
-      "gzip": 1859
-    },
-    "./subdivision-facts/ly": {
-      "minified": 2031,
-      "gzip": 1096
-    },
-    "./subdivision-facts/ma": {
-      "minified": 7984,
-      "gzip": 3342
-    },
-    "./subdivision-facts/mc": {
-      "minified": 964,
-      "gzip": 547
-    },
-    "./subdivision-facts/md": {
-      "minified": 3762,
-      "gzip": 1697
-    },
-    "./subdivision-facts/me": {
-      "minified": 2689,
-      "gzip": 1270
-    },
-    "./subdivision-facts/mg": {
-      "minified": 1099,
-      "gzip": 667
-    },
-    "./subdivision-facts/mh": {
-      "minified": 1419,
-      "gzip": 817
-    },
-    "./subdivision-facts/mk": {
-      "minified": 5810,
-      "gzip": 2526
-    },
-    "./subdivision-facts/ml": {
-      "minified": 1328,
-      "gzip": 827
-    },
-    "./subdivision-facts/mm": {
-      "minified": 1759,
-      "gzip": 987
-    },
-    "./subdivision-facts/mn": {
-      "minified": 2528,
-      "gzip": 1297
-    },
-    "./subdivision-facts/mr": {
-      "minified": 1863,
-      "gzip": 991
-    },
-    "./subdivision-facts/mt": {
-      "minified": 2960,
-      "gzip": 1184
-    },
-    "./subdivision-facts/mu": {
-      "minified": 1535,
-      "gzip": 866
-    },
-    "./subdivision-facts/mv": {
-      "minified": 1614,
-      "gzip": 915
-    },
-    "./subdivision-facts/mw": {
-      "minified": 2744,
-      "gzip": 1331
-    },
-    "./subdivision-facts/mx": {
-      "minified": 3744,
-      "gzip": 1898
-    },
-    "./subdivision-facts/my": {
-      "minified": 1857,
-      "gzip": 1014
-    },
-    "./subdivision-facts/mz": {
-      "minified": 1412,
-      "gzip": 828
-    },
-    "./subdivision-facts/na": {
-      "minified": 1887,
-      "gzip": 1025
-    },
-    "./subdivision-facts/ne": {
-      "minified": 1151,
-      "gzip": 702
-    },
-    "./subdivision-facts/ng": {
-      "minified": 3380,
-      "gzip": 1751
-    },
-    "./subdivision-facts/ni": {
-      "minified": 1760,
-      "gzip": 950
-    },
-    "./subdivision-facts/nl": {
-      "minified": 2181,
-      "gzip": 1142
-    },
-    "./subdivision-facts/no": {
-      "minified": 1662,
-      "gzip": 966
-    },
-    "./subdivision-facts/np": {
-      "minified": 1073,
-      "gzip": 659
-    },
-    "./subdivision-facts/nr": {
-      "minified": 1075,
-      "gzip": 584
-    },
-    "./subdivision-facts/nz": {
-      "minified": 2135,
-      "gzip": 1136
-    },
-    "./subdivision-facts/om": {
-      "minified": 1361,
-      "gzip": 788
-    },
-    "./subdivision-facts/pa": {
-      "minified": 1772,
-      "gzip": 998
-    },
-    "./subdivision-facts/pe": {
-      "minified": 2914,
-      "gzip": 1512
-    },
-    "./subdivision-facts/pg": {
-      "minified": 2053,
-      "gzip": 1151
-    },
-    "./subdivision-facts/ph": {
-      "minified": 8642,
-      "gzip": 3716
-    },
-    "./subdivision-facts/pk": {
-      "minified": 1200,
-      "gzip": 735
-    },
-    "./subdivision-facts/pl": {
-      "minified": 2003,
-      "gzip": 1095
-    },
-    "./subdivision-facts/ps": {
-      "minified": 1891,
-      "gzip": 1020
-    },
-    "./subdivision-facts/pt": {
-      "minified": 1745,
-      "gzip": 983
-    },
-    "./subdivision-facts/pw": {
-      "minified": 1408,
-      "gzip": 792
-    },
-    "./subdivision-facts/py": {
-      "minified": 2318,
-      "gzip": 1179
-    },
-    "./subdivision-facts/qa": {
-      "minified": 1142,
-      "gzip": 678
-    },
-    "./subdivision-facts/ro": {
-      "minified": 4493,
-      "gzip": 2048
-    },
-    "./subdivision-facts/rs": {
-      "minified": 3402,
-      "gzip": 1505
-    },
-    "./subdivision-facts/ru": {
-      "minified": 8176,
-      "gzip": 3711
-    },
-    "./subdivision-facts/rw": {
-      "minified": 948,
-      "gzip": 604
-    },
-    "./subdivision-facts/sa": {
-      "minified": 1564,
-      "gzip": 905
-    },
-    "./subdivision-facts/sb": {
-      "minified": 1168,
-      "gzip": 713
-    },
-    "./subdivision-facts/sc": {
-      "minified": 1255,
-      "gzip": 629
-    },
-    "./subdivision-facts/sd": {
-      "minified": 2083,
-      "gzip": 1160
-    },
-    "./subdivision-facts/se": {
-      "minified": 2426,
-      "gzip": 1207
-    },
-    "./subdivision-facts/sg": {
-      "minified": 701,
-      "gzip": 441
-    },
-    "./subdivision-facts/sh": {
-      "minified": 943,
-      "gzip": 567
-    },
-    "./subdivision-facts/si": {
-      "minified": 17242,
-      "gzip": 6442
-    },
-    "./subdivision-facts/sk": {
-      "minified": 1374,
-      "gzip": 774
-    },
-    "./subdivision-facts/sl": {
-      "minified": 885,
-      "gzip": 576
-    },
-    "./subdivision-facts/sm": {
-      "minified": 906,
-      "gzip": 551
-    },
-    "./subdivision-facts/sn": {
-      "minified": 1755,
-      "gzip": 961
-    },
-    "./subdivision-facts/so": {
-      "minified": 1835,
-      "gzip": 1044
-    },
-    "./subdivision-facts/sr": {
-      "minified": 1425,
-      "gzip": 810
-    },
-    "./subdivision-facts/ss": {
-      "minified": 1315,
-      "gzip": 802
-    },
-    "./subdivision-facts/st": {
-      "minified": 1204,
-      "gzip": 698
-    },
-    "./subdivision-facts/sv": {
-      "minified": 1955,
-      "gzip": 960
-    },
-    "./subdivision-facts/sy": {
-      "minified": 1702,
-      "gzip": 925
-    },
-    "./subdivision-facts/sz": {
-      "minified": 911,
-      "gzip": 571
-    },
-    "./subdivision-facts/td": {
-      "minified": 2337,
-      "gzip": 1206
-    },
-    "./subdivision-facts/tg": {
-      "minified": 932,
-      "gzip": 598
-    },
-    "./subdivision-facts/th": {
-      "minified": 7510,
-      "gzip": 3038
-    },
-    "./subdivision-facts/tj": {
-      "minified": 945,
-      "gzip": 606
-    },
-    "./subdivision-facts/tl": {
-      "minified": 1674,
-      "gzip": 906
-    },
-    "./subdivision-facts/tm": {
-      "minified": 1051,
-      "gzip": 649
-    },
-    "./subdivision-facts/tn": {
-      "minified": 2421,
-      "gzip": 1211
-    },
-    "./subdivision-facts/to": {
-      "minified": 949,
-      "gzip": 582
-    },
-    "./subdivision-facts/tr": {
-      "minified": 7284,
-      "gzip": 3068
-    },
-    "./subdivision-facts/tt": {
-      "minified": 1539,
-      "gzip": 850
-    },
-    "./subdivision-facts/tv": {
-      "minified": 860,
-      "gzip": 565
-    },
-    "./subdivision-facts/tw": {
-      "minified": 2234,
-      "gzip": 1211
-    },
-    "./subdivision-facts/tz": {
-      "minified": 3000,
+    "./subdivision-facts/ee": {
+      "minified": 3594,
+      "gzip": 1750
+    },
+    "./subdivision-facts/eg": {
+      "minified": 2910,
       "gzip": 1501
     },
-    "./subdivision-facts/ua": {
-      "minified": 2943,
-      "gzip": 1451
+    "./subdivision-facts/er": {
+      "minified": 972,
+      "gzip": 615
     },
-    "./subdivision-facts/ug": {
-      "minified": 7961,
-      "gzip": 3454
+    "./subdivision-facts/es": {
+      "minified": 5428,
+      "gzip": 2519
     },
-    "./subdivision-facts/um": {
-      "minified": 885,
-      "gzip": 553
+    "./subdivision-facts/et": {
+      "minified": 1372,
+      "gzip": 839
     },
-    "./subdivision-facts/us": {
-      "minified": 5733,
-      "gzip": 2704
+    "./subdivision-facts/fi": {
+      "minified": 2255,
+      "gzip": 1209
     },
-    "./subdivision-facts/uy": {
-      "minified": 2409,
-      "gzip": 1218
+    "./subdivision-facts/fj": {
+      "minified": 1505,
+      "gzip": 790
     },
-    "./subdivision-facts/uz": {
-      "minified": 1670,
-      "gzip": 964
+    "./subdivision-facts/fm": {
+      "minified": 905,
+      "gzip": 577
     },
-    "./subdivision-facts/vc": {
-      "minified": 1024,
+    "./subdivision-facts/fr": {
+      "minified": 10808,
+      "gzip": 4481
+    },
+    "./subdivision-facts/ga": {
+      "minified": 1335,
+      "gzip": 796
+    },
+    "./subdivision-facts/gb": {
+      "minified": 19052,
+      "gzip": 7518
+    },
+    "./subdivision-facts/gd": {
+      "minified": 1159,
+      "gzip": 664
+    },
+    "./subdivision-facts/ge": {
+      "minified": 1539,
+      "gzip": 867
+    },
+    "./subdivision-facts/gh": {
+      "minified": 1706,
+      "gzip": 972
+    },
+    "./subdivision-facts/gl": {
+      "minified": 1013,
+      "gzip": 643
+    },
+    "./subdivision-facts/gm": {
+      "minified": 1078,
+      "gzip": 649
+    },
+    "./subdivision-facts/gn": {
+      "minified": 2236,
+      "gzip": 1165
+    },
+    "./subdivision-facts/gq": {
+      "minified": 1300,
+      "gzip": 761
+    },
+    "./subdivision-facts/gr": {
+      "minified": 1685,
+      "gzip": 956
+    },
+    "./subdivision-facts/gt": {
+      "minified": 2748,
+      "gzip": 1273
+    },
+    "./subdivision-facts/gw": {
+      "minified": 1427,
+      "gzip": 804
+    },
+    "./subdivision-facts/gy": {
+      "minified": 1463,
+      "gzip": 845
+    },
+    "./subdivision-facts/hn": {
+      "minified": 2279,
+      "gzip": 1140
+    },
+    "./subdivision-facts/hr": {
+      "minified": 2346,
+      "gzip": 1207
+    },
+    "./subdivision-facts/ht": {
+      "minified": 1457,
+      "gzip": 809
+    },
+    "./subdivision-facts/hu": {
+      "minified": 3317,
+      "gzip": 1592
+    },
+    "./subdivision-facts/id": {
+      "minified": 3681,
+      "gzip": 1791
+    },
+    "./subdivision-facts/ie": {
+      "minified": 2887,
+      "gzip": 1437
+    },
+    "./subdivision-facts/il": {
+      "minified": 1103,
+      "gzip": 669
+    },
+    "./subdivision-facts/in": {
+      "minified": 3596,
+      "gzip": 1751
+    },
+    "./subdivision-facts/iq": {
+      "minified": 2116,
+      "gzip": 1132
+    },
+    "./subdivision-facts/ir": {
+      "minified": 1412,
+      "gzip": 827
+    },
+    "./subdivision-facts/is": {
+      "minified": 3575,
+      "gzip": 1666
+    },
+    "./subdivision-facts/it": {
+      "minified": 10375,
+      "gzip": 4142
+    },
+    "./subdivision-facts/jm": {
+      "minified": 1961,
+      "gzip": 1028
+    },
+    "./subdivision-facts/jo": {
+      "minified": 1486,
+      "gzip": 851
+    },
+    "./subdivision-facts/jp": {
+      "minified": 5605,
+      "gzip": 2383
+    },
+    "./subdivision-facts/ke": {
+      "minified": 4156,
+      "gzip": 1985
+    },
+    "./subdivision-facts/kg": {
+      "minified": 1195,
+      "gzip": 713
+    },
+    "./subdivision-facts/kh": {
+      "minified": 2622,
+      "gzip": 1310
+    },
+    "./subdivision-facts/ki": {
+      "minified": 854,
+      "gzip": 567
+    },
+    "./subdivision-facts/km": {
+      "minified": 836,
+      "gzip": 538
+    },
+    "./subdivision-facts/kn": {
+      "minified": 2236,
+      "gzip": 1028
+    },
+    "./subdivision-facts/kp": {
+      "minified": 1438,
+      "gzip": 835
+    },
+    "./subdivision-facts/kr": {
+      "minified": 1717,
+      "gzip": 980
+    },
+    "./subdivision-facts/kw": {
+      "minified": 1007,
+      "gzip": 616
+    },
+    "./subdivision-facts/kz": {
+      "minified": 2141,
+      "gzip": 1163
+    },
+    "./subdivision-facts/la": {
+      "minified": 2321,
+      "gzip": 1174
+    },
+    "./subdivision-facts/lb": {
+      "minified": 1151,
+      "gzip": 694
+    },
+    "./subdivision-facts/lc": {
+      "minified": 1154,
+      "gzip": 676
+    },
+    "./subdivision-facts/li": {
+      "minified": 1037,
+      "gzip": 611
+    },
+    "./subdivision-facts/lk": {
+      "minified": 3059,
+      "gzip": 1332
+    },
+    "./subdivision-facts/lr": {
+      "minified": 1898,
+      "gzip": 1053
+    },
+    "./subdivision-facts/ls": {
+      "minified": 1528,
+      "gzip": 844
+    },
+    "./subdivision-facts/lt": {
+      "minified": 6781,
+      "gzip": 2539
+    },
+    "./subdivision-facts/lu": {
+      "minified": 1543,
+      "gzip": 858
+    },
+    "./subdivision-facts/lv": {
+      "minified": 4151,
+      "gzip": 1868
+    },
+    "./subdivision-facts/ly": {
+      "minified": 2043,
+      "gzip": 1103
+    },
+    "./subdivision-facts/ma": {
+      "minified": 7996,
+      "gzip": 3351
+    },
+    "./subdivision-facts/mc": {
+      "minified": 976,
+      "gzip": 555
+    },
+    "./subdivision-facts/md": {
+      "minified": 3774,
+      "gzip": 1705
+    },
+    "./subdivision-facts/me": {
+      "minified": 2701,
+      "gzip": 1278
+    },
+    "./subdivision-facts/mg": {
+      "minified": 1111,
+      "gzip": 675
+    },
+    "./subdivision-facts/mh": {
+      "minified": 1431,
+      "gzip": 825
+    },
+    "./subdivision-facts/mk": {
+      "minified": 5822,
+      "gzip": 2535
+    },
+    "./subdivision-facts/ml": {
+      "minified": 1340,
+      "gzip": 836
+    },
+    "./subdivision-facts/mm": {
+      "minified": 1771,
+      "gzip": 994
+    },
+    "./subdivision-facts/mn": {
+      "minified": 2540,
+      "gzip": 1306
+    },
+    "./subdivision-facts/mr": {
+      "minified": 1875,
+      "gzip": 1000
+    },
+    "./subdivision-facts/mt": {
+      "minified": 2972,
+      "gzip": 1192
+    },
+    "./subdivision-facts/mu": {
+      "minified": 1547,
+      "gzip": 873
+    },
+    "./subdivision-facts/mv": {
+      "minified": 1626,
+      "gzip": 923
+    },
+    "./subdivision-facts/mw": {
+      "minified": 2756,
+      "gzip": 1339
+    },
+    "./subdivision-facts/mx": {
+      "minified": 3756,
+      "gzip": 1906
+    },
+    "./subdivision-facts/my": {
+      "minified": 1869,
+      "gzip": 1020
+    },
+    "./subdivision-facts/mz": {
+      "minified": 1424,
+      "gzip": 836
+    },
+    "./subdivision-facts/na": {
+      "minified": 1899,
+      "gzip": 1033
+    },
+    "./subdivision-facts/ne": {
+      "minified": 1163,
+      "gzip": 708
+    },
+    "./subdivision-facts/ng": {
+      "minified": 3392,
+      "gzip": 1760
+    },
+    "./subdivision-facts/ni": {
+      "minified": 1772,
+      "gzip": 958
+    },
+    "./subdivision-facts/nl": {
+      "minified": 2193,
+      "gzip": 1150
+    },
+    "./subdivision-facts/no": {
+      "minified": 1674,
+      "gzip": 974
+    },
+    "./subdivision-facts/np": {
+      "minified": 1085,
+      "gzip": 666
+    },
+    "./subdivision-facts/nr": {
+      "minified": 1087,
+      "gzip": 591
+    },
+    "./subdivision-facts/nz": {
+      "minified": 2147,
+      "gzip": 1145
+    },
+    "./subdivision-facts/om": {
+      "minified": 1373,
+      "gzip": 794
+    },
+    "./subdivision-facts/pa": {
+      "minified": 1784,
+      "gzip": 1008
+    },
+    "./subdivision-facts/pe": {
+      "minified": 2926,
+      "gzip": 1520
+    },
+    "./subdivision-facts/pg": {
+      "minified": 2065,
+      "gzip": 1158
+    },
+    "./subdivision-facts/ph": {
+      "minified": 8654,
+      "gzip": 3725
+    },
+    "./subdivision-facts/pk": {
+      "minified": 1212,
+      "gzip": 742
+    },
+    "./subdivision-facts/pl": {
+      "minified": 2015,
+      "gzip": 1103
+    },
+    "./subdivision-facts/ps": {
+      "minified": 1903,
+      "gzip": 1027
+    },
+    "./subdivision-facts/pt": {
+      "minified": 1757,
+      "gzip": 993
+    },
+    "./subdivision-facts/pw": {
+      "minified": 1420,
+      "gzip": 799
+    },
+    "./subdivision-facts/py": {
+      "minified": 2330,
+      "gzip": 1188
+    },
+    "./subdivision-facts/qa": {
+      "minified": 1154,
+      "gzip": 685
+    },
+    "./subdivision-facts/ro": {
+      "minified": 4505,
+      "gzip": 2057
+    },
+    "./subdivision-facts/rs": {
+      "minified": 3414,
+      "gzip": 1515
+    },
+    "./subdivision-facts/ru": {
+      "minified": 8188,
+      "gzip": 3719
+    },
+    "./subdivision-facts/rw": {
+      "minified": 960,
+      "gzip": 611
+    },
+    "./subdivision-facts/sa": {
+      "minified": 1576,
+      "gzip": 913
+    },
+    "./subdivision-facts/sb": {
+      "minified": 1180,
+      "gzip": 722
+    },
+    "./subdivision-facts/sc": {
+      "minified": 1267,
+      "gzip": 635
+    },
+    "./subdivision-facts/sd": {
+      "minified": 2095,
+      "gzip": 1167
+    },
+    "./subdivision-facts/se": {
+      "minified": 2438,
+      "gzip": 1216
+    },
+    "./subdivision-facts/sg": {
+      "minified": 713,
+      "gzip": 448
+    },
+    "./subdivision-facts/sh": {
+      "minified": 955,
+      "gzip": 574
+    },
+    "./subdivision-facts/si": {
+      "minified": 17254,
+      "gzip": 6452
+    },
+    "./subdivision-facts/sk": {
+      "minified": 1386,
+      "gzip": 782
+    },
+    "./subdivision-facts/sl": {
+      "minified": 897,
+      "gzip": 583
+    },
+    "./subdivision-facts/sm": {
+      "minified": 918,
+      "gzip": 558
+    },
+    "./subdivision-facts/sn": {
+      "minified": 1767,
+      "gzip": 969
+    },
+    "./subdivision-facts/so": {
+      "minified": 1847,
+      "gzip": 1052
+    },
+    "./subdivision-facts/sr": {
+      "minified": 1437,
+      "gzip": 817
+    },
+    "./subdivision-facts/ss": {
+      "minified": 1327,
+      "gzip": 809
+    },
+    "./subdivision-facts/st": {
+      "minified": 1216,
+      "gzip": 705
+    },
+    "./subdivision-facts/sv": {
+      "minified": 1967,
+      "gzip": 969
+    },
+    "./subdivision-facts/sy": {
+      "minified": 1714,
+      "gzip": 932
+    },
+    "./subdivision-facts/sz": {
+      "minified": 923,
+      "gzip": 579
+    },
+    "./subdivision-facts/td": {
+      "minified": 2349,
+      "gzip": 1213
+    },
+    "./subdivision-facts/tg": {
+      "minified": 944,
       "gzip": 606
     },
+    "./subdivision-facts/th": {
+      "minified": 7522,
+      "gzip": 3047
+    },
+    "./subdivision-facts/tj": {
+      "minified": 957,
+      "gzip": 613
+    },
+    "./subdivision-facts/tl": {
+      "minified": 1686,
+      "gzip": 913
+    },
+    "./subdivision-facts/tm": {
+      "minified": 1063,
+      "gzip": 655
+    },
+    "./subdivision-facts/tn": {
+      "minified": 2433,
+      "gzip": 1219
+    },
+    "./subdivision-facts/to": {
+      "minified": 961,
+      "gzip": 589
+    },
+    "./subdivision-facts/tr": {
+      "minified": 7296,
+      "gzip": 3076
+    },
+    "./subdivision-facts/tt": {
+      "minified": 1551,
+      "gzip": 857
+    },
+    "./subdivision-facts/tv": {
+      "minified": 872,
+      "gzip": 573
+    },
+    "./subdivision-facts/tw": {
+      "minified": 2246,
+      "gzip": 1220
+    },
+    "./subdivision-facts/tz": {
+      "minified": 3012,
+      "gzip": 1510
+    },
+    "./subdivision-facts/ua": {
+      "minified": 2955,
+      "gzip": 1460
+    },
+    "./subdivision-facts/ug": {
+      "minified": 7973,
+      "gzip": 3462
+    },
+    "./subdivision-facts/um": {
+      "minified": 897,
+      "gzip": 559
+    },
+    "./subdivision-facts/us": {
+      "minified": 5745,
+      "gzip": 2713
+    },
+    "./subdivision-facts/uy": {
+      "minified": 2421,
+      "gzip": 1225
+    },
+    "./subdivision-facts/uz": {
+      "minified": 1682,
+      "gzip": 972
+    },
+    "./subdivision-facts/vc": {
+      "minified": 1036,
+      "gzip": 614
+    },
     "./subdivision-facts/ve": {
-      "minified": 2670,
-      "gzip": 1374
+      "minified": 2682,
+      "gzip": 1383
     },
     "./subdivision-facts/vn": {
-      "minified": 3424,
-      "gzip": 1673
+      "minified": 3436,
+      "gzip": 1681
     },
     "./subdivision-facts/vu": {
-      "minified": 1018,
-      "gzip": 636
+      "minified": 1030,
+      "gzip": 643
     },
     "./subdivision-facts/wf": {
-      "minified": 761,
-      "gzip": 504
+      "minified": 773,
+      "gzip": 511
     },
     "./subdivision-facts/ws": {
-      "minified": 1120,
-      "gzip": 624
+      "minified": 1132,
+      "gzip": 631
     },
     "./subdivision-facts/ye": {
-      "minified": 2231,
-      "gzip": 1171
+      "minified": 2243,
+      "gzip": 1180
     },
     "./subdivision-facts/za": {
-      "minified": 1453,
-      "gzip": 859
+      "minified": 1465,
+      "gzip": 866
     },
     "./subdivision-facts/zm": {
-      "minified": 1268,
-      "gzip": 760
+      "minified": 1280,
+      "gzip": 768
     },
     "./subdivision-facts/zw": {
-      "minified": 1229,
-      "gzip": 743
+      "minified": 1241,
+      "gzip": 752
     }
   }
 }

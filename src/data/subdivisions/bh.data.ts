@@ -9,6 +9,7 @@ const BH: SubdivisionTable = {
   country: "BH",
   types: ["governorate"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `13|Capital|首都県|0
 14|Southern|南部県|0
 15|Muharraq|ムハッラク県|0

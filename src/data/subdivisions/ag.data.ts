@@ -9,6 +9,7 @@ const AG: SubdivisionTable = {
   country: "AG",
   types: ["parish","territory"],
   typesJa: ["教区",null],
+  tags: [["subdivision"],["subdivision","territory"]],
   rows: `03|Saint George|セント・ジョージ教区|0
 04|Saint John|セント・ジョン教区|0
 05|Saint Mary|セント・メアリー教区|0

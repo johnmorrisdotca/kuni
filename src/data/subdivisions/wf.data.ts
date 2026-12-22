@@ -9,6 +9,7 @@ const WF: SubdivisionTable = {
   country: "WF",
   types: [],
   typesJa: [],
+  tags: [],
   rows: `AL|Alo|アロ首長国
 SG|Sigave|シガベ首長国
 UV|Uvea|ウベア首長国`,

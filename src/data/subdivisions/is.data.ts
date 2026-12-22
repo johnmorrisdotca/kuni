@@ -9,6 +9,7 @@ const IS: SubdivisionTable = {
   country: "IS",
   types: ["capital-district","city","municipality","region"],
   typesJa: [null,null,null,null],
+  tags: [["district","subdivision"],["city","subdivision"],["municipality","subdivision"],["region","subdivision"]],
   rows: `1|Capital|大レイキャヴィーク|3
 2|Southern Peninsula|南西アイスランド|3
 3|Western|西アイスランド|3

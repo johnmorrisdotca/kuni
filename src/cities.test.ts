@@ -20,6 +20,7 @@ const make = (id: string, en: string, country: string, lat: number, lon: number,
   Object.freeze({
     id,
     name: Object.freeze({ en }),
+    tags: Object.freeze(["city"] as const),
     continent: "EU",
     country,
     lat,

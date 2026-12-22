@@ -9,6 +9,7 @@ const LT: SubdivisionTable = {
   country: "LT",
   types: ["county","district","municipality"],
   typesJa: ["県",null,null],
+  tags: [["district","subdivision"],["district","subdivision"],["municipality","subdivision"]],
   rows: `01|Akmenė||1|SA
 02|Alytus Municipality||2|AL
 03|Alytus|アリートゥス郡|1|AL

@@ -9,6 +9,7 @@ const SD: SubdivisionTable = {
   country: "SD",
   types: ["state"],
   typesJa: ["州"],
+  tags: [["state","subdivision"]],
   rows: `DC|Central Darfur|中部ダルフール州|0
 DE|East Darfur|東ダルフール州|0
 DN|North Darfur|北ダルフール州|0

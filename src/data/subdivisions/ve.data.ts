@@ -9,6 +9,7 @@ const VE: SubdivisionTable = {
   country: "VE",
   types: ["capital-district","state"],
   typesJa: [null,"州"],
+  tags: [["district","subdivision"],["state","subdivision"]],
   rows: `A|Capital|首都地区|0
 B|Anzoátegui|アンソアテギ州|1
 C|Apure|アプレ州|1

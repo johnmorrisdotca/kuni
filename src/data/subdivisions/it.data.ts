@@ -9,6 +9,7 @@ const IT: SubdivisionTable = {
   country: "IT",
   types: ["autonomous-region","city","municipality","province","region"],
   typesJa: ["州",null,"県","県","州"],
+  tags: [["region","subdivision"],["city","subdivision"],["municipality","subdivision"],["province","subdivision"],["region","subdivision"]],
   rows: `21|Piedmont|ピエモンテ州|4
 23|Aosta Valley|ヴァッレ・ダオスタ州|0
 25|Lombardy|ロンバルディア州|4

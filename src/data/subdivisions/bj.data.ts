@@ -9,6 +9,7 @@ const BJ: SubdivisionTable = {
   country: "BJ",
   types: ["department"],
   typesJa: ["県"],
+  tags: [["subdivision"]],
   rows: `AK|Atakora|アタコラ県|0
 AL|Alibori|アリボリ県|0
 AQ|Atlantique|アトランティック県|0

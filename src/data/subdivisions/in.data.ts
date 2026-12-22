@@ -9,6 +9,7 @@ const IN: SubdivisionTable = {
   country: "IN",
   types: ["capital-district","state","territory"],
   typesJa: [null,"州",null],
+  tags: [["district","subdivision"],["state","subdivision"],["subdivision","territory"]],
   rows: `AN|Andaman and Nicobar Islands|アンダマン・ニコバル諸島|2
 AP|Andhra Pradesh|アーンドラ・プラデーシュ州|1
 AR|Arunachal Pradesh|アルナーチャル・プラデーシュ州|1

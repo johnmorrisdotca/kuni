@@ -9,6 +9,7 @@ const CN: SubdivisionTable = {
   country: "CN",
   types: ["autonomous-region","city","province","special-administrative-region"],
   typesJa: ["自治区","市","省",null],
+  tags: [["region","subdivision"],["city","subdivision"],["province","subdivision"],["subdivision"]],
   rows: `AH|Anhui|安徽省|2|||34
 BJ|Beijing|北京市||||11
 CQ|Chongqing|重慶市|1|||50

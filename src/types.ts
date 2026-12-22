@@ -1,4 +1,6 @@
-// The shapes of the data. This file imports nothing, so scripts/build-data.ts can read the lists below too.
+// The shapes of the data and the lists shared with scripts/build-data.ts.
+
+import type { PlaceTagId } from "./tags.ts";
 
 /**
  * The seven continents, as two letters: Africa, Antarctica, Asia, Europe, North America, Oceania, South America.
@@ -148,6 +150,8 @@ type CountryStatus = (typeof COUNTRY_STATUSES)[number];
  * ```
  */
 interface Country {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** ISO 3166-1 alpha-2, "JP" */
   alpha2: string;
   /** ISO 3166-1 alpha-3, "JPN" */
@@ -219,6 +223,8 @@ interface Country {
  * ```
  */
 interface Subdivision {
+  /** The kinds of place, as sorted tag IDs, including their broader kinds. */
+  readonly tags: readonly PlaceTagId[];
   /** ISO 3166-2, always in full: "JP-13", "CA-ON", "US-NY" */
   code: string;
   /** ISO 3166-1 alpha-2 of the country it is in: "JP" */

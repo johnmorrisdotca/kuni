@@ -9,6 +9,7 @@ const SO: SubdivisionTable = {
   country: "SO",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `AW|Awdal|アウダル州|0
 BK|Bakool|バコール州|0
 BN|Banaadir|バナディール州|0

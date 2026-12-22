@@ -9,6 +9,7 @@ const WS: SubdivisionTable = {
   country: "WS",
   types: ["district"],
   typesJa: [null],
+  tags: [["district","subdivision"]],
   rows: `AA|A’ana|アアーナ|0
 AL|Aiga-i-le-Tai|アイガイレタイ|0
 AT|Atua|アトゥア|0

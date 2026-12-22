@@ -16,4 +16,4 @@ console.log(country("JP")?.alpha3,countryByName("ドイツ")?.alpha2,countryName
 
 ## 入口を選ぶ
 
-`/codes`は名前なしの正確なコードの確認、`/subdivisions`は同期の行政区画の検索、`/load`は必要な国だけの読み込みです。国の情報、行政区画の情報、まとまり、廃止コードには別の入口があります。任意のカードはブラウザーでデータを使います。[コード](codes-and-names.md)、[行政区画](subdivisions.md)、[全体の一覧](country-resources.md)へ進めます。
+`/codes`は名前なしの正確なコードの確認、`/subdivisions`は同期の行政区画の検索、`/load`は必要な国だけの読み込みです。国の情報、行政区画の情報、地域グループ、廃止コードには別の入口があります。任意のカードはブラウザーでデータを使います。[コード](codes-and-names.md)、[行政区画](subdivisions.md)、[全体の一覧](country-resources.md)へ進めます。

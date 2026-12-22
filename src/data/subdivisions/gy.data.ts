@@ -9,6 +9,7 @@ const GY: SubdivisionTable = {
   country: "GY",
   types: ["region"],
   typesJa: ["州"],
+  tags: [["region","subdivision"]],
   rows: `BA|Barima-Waini|バリマ・ワイニ州|0
 CU|Cuyuni-Mazaruni|クユニ＝マザルニ州|0
 DE|Demerara-Mahaica|デメララ・マハイカ州|0

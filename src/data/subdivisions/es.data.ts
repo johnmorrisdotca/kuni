@@ -9,6 +9,7 @@ const ES: SubdivisionTable = {
   country: "ES",
   types: ["autonomous-community","city","municipality","province"],
   typesJa: [null,null,null,"県"],
+  tags: [["region","subdivision"],["city","subdivision"],["municipality","subdivision"],["province","subdivision"]],
   rows: `A|Alicante|アリカンテ県|3|VC
 AB|Albacete|アルバセテ県|3|CM
 AL|Almería|アルメリア県|3|AN

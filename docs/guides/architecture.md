@@ -37,6 +37,7 @@ src/
 ├── fold.ts             folding what somebody typed: case, accents, width, kana, a small kana as its full-size one
 ├── rows.ts             turning the data's compact rows into objects
 ├── types.ts            the shapes of a country and a subdivision, and the kinds of place
+├── tags.ts             the vocabulary of kind tags, with names and search words in eleven languages
 ├── version.ts          the package's version
 ├── data/               written by scripts/build-data.ts: countries, codes, facts, groupings, and files per country
 ├── subdivisions/       written by scripts/build-data.ts: the "/subdivisions/<code>" entries

@@ -9,6 +9,7 @@ const BR: SubdivisionTable = {
   country: "BR",
   types: ["capital-district","state"],
   typesJa: ["連邦直轄区","州"],
+  tags: [["district","subdivision"],["state","subdivision"]],
   rows: `AC|Acre|アクレ州|1
 AL|Alagoas|アラゴアス州|1
 AM|Amazonas|アマゾナス州|1
