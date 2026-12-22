@@ -10,7 +10,7 @@ Written by `pnpm data` (scripts/build-data.ts); do not edit by hand. The rules a
 - Population: 249 of 250, 247 with the year it is for; 214 are the World Bank's for 2025, 35 Wikidata's (below)
 - Area: 250 of 250 (4 for the whole, 244 with no part named, 2 for the land only: UM, VI), 16 with a year
 - Coordinates: 250 of 250
-- Land borders: 327 pairs; 166 countries have one or more, 84 have none
+- Land borders: 328 pairs; 166 countries have one or more, 84 have none
 - Driving side: 247 of 250 (76 left, 171 right)
 - First day of the week, measurement system, paper size and clock: all 250, from CLDR (every region has one, by CLDR's own rule of falling back to the area that holds it)
 
@@ -63,26 +63,23 @@ AG (an island or islands, with no land border), AI (an island or islands, with n
 ## Land borders
 
 Wikidata's "shares border with" (P47) does not say whether a border is on land or at sea, so a border is kept
-only when the outlines of Natural Earth 5.1.2 at 1:50m (as chizu 1.0.2 draws them) touch too, and the borders
+only when the outlines of Natural Earth 5.1.2 (1:50m, or 1:10m for the smallest, as chizu 2.3.0 draws them) touch too, and the borders
 below are added by hand.
 
 ### Added by hand
 
-- **BR–GF**: French Guiana borders Brazil; Natural Earth draws French Guiana as part of France.
-- **GF–SR**: French Guiana borders Suriname; Natural Earth draws French Guiana as part of France.
-- **ES–GI**: Gibraltar borders Spain across the isthmus; Natural Earth does not draw Gibraltar on its own at 1:50m.
 - **ES–MA**: Ceuta and Melilla, Spanish cities in Africa, border Morocco; too small for Natural Earth's 1:50m.
 - **CN–HK**: Hong Kong borders mainland China at Shenzhen; Wikidata states it on neither side.
 - **CN–MO**: Macao borders mainland China at Zhuhai; Wikidata states it on neither side.
 - **CA–GL**: Hans Island, divided between Canada and Greenland by the treaty of 2022; Wikidata states it.
 - **CY–GB**: The British Sovereign Base Areas of Akrotiri and Dhekelia border the Republic of Cyprus; Wikidata states it.
 
-### Stated by Wikidata, not kept, 135
+### Stated by Wikidata, not kept, 134
 
 Most are borders at sea; a few are claims (Afghanistan and India through Kashmir). A pair that is a land border
 belongs in `BORDERS_ADDED`.
 
-AE–IR, AF–IN, AG–GB, AL–RS, AO–GA, AR–GB, AU–ID, AU–NC, AU–NZ, AU–PG, AU–SB, AU–TL, AU–VU, BE–GB, BH–IR, BH–SA, BS–GB, BS–TC, BS–US, CA–PM, CD–CM, CD–SD, CN–JP, CN–KR, CN–PH, CN–TW, CO–NI, CU–GB, CU–US, CY–IL, CY–TR, DE–GB, DE–SE, DJ–SO, DK–GB, DK–NO, DK–SE, DM–VE, DO–TC, DO–US, DO–VE, DZ–ES, DZ–IT, EE–SE, EG–SA, ES–GB, ES–MR, FJ–SB, FM–GU, FM–MH, FM–PG, FM–PW, FM–US, FO–IS, FR–GB, FR–KI, FR–KM, FR–MG, FR–MU, FR–NL, FR–SB, FR–SC, FR–SX, FR–VE, GA–ST, GB–JM, GB–KN, GB–MV, GB–NO, GB–VE, GD–VE, GL–IS, GL–NO, GQ–ST, GU–MP, HT–TC, HT–US, ID–IN, ID–PH, ID–PW, ID–SG, ID–TH, ID–VN, IN–LK, IR–KW, IR–OM, IR–QA, IR–SA, IT–MT, JP–KR, JP–PH, JP–RU, JP–TW, JP–US, KE–SD, KI–MH, KI–US, KM–MG, KM–MZ, KM–SC, KM–TZ, KM–YT, KN–VE, LC–VE, LT–SE, LV–SE, MG–MZ, MG–SC, MG–YT, MH–NR, MH–US, MU–MV, MU–SC, MY–PH, MY–SG, NG–ST, NL–VE, PA–US, PG–SB, PH–PW, PH–TW, PL–SE, PR–VI, RU–SE, RU–US, SB–VU, SC–TZ, SD–UG, TO–US, TR–UA, TT–VE, US–VE, US–WS, VC–VE, VG–VI
+AE–IR, AF–IN, AG–GB, AL–RS, AO–GA, AR–GB, AU–ID, AU–NC, AU–NZ, AU–PG, AU–SB, AU–TL, AU–VU, BE–GB, BH–IR, BH–SA, BS–GB, BS–TC, BS–US, CA–PM, CD–CM, CD–SD, CN–JP, CN–KR, CN–PH, CN–TW, CO–NI, CU–GB, CU–US, CY–IL, CY–TR, DE–GB, DE–SE, DK–GB, DK–NO, DK–SE, DM–VE, DO–TC, DO–US, DO–VE, DZ–ES, DZ–IT, EE–SE, EG–SA, ES–GB, ES–MR, FJ–SB, FM–GU, FM–MH, FM–PG, FM–PW, FM–US, FO–IS, FR–GB, FR–KI, FR–KM, FR–MG, FR–MU, FR–NL, FR–SB, FR–SC, FR–SX, FR–VE, GA–ST, GB–JM, GB–KN, GB–MV, GB–NO, GB–VE, GD–VE, GL–IS, GL–NO, GQ–ST, GU–MP, HT–TC, HT–US, ID–IN, ID–PH, ID–PW, ID–SG, ID–TH, ID–VN, IN–LK, IR–KW, IR–OM, IR–QA, IR–SA, IT–MT, JP–KR, JP–PH, JP–RU, JP–TW, JP–US, KE–SD, KI–MH, KI–US, KM–MG, KM–MZ, KM–SC, KM–TZ, KM–YT, KN–VE, LC–VE, LT–SE, LV–SE, MG–MZ, MG–SC, MG–YT, MH–NR, MH–US, MU–MV, MU–SC, MY–PH, MY–SG, NG–ST, NL–VE, PA–US, PG–SB, PH–PW, PH–TW, PL–SE, PR–VI, RU–SE, RU–US, SB–VU, SC–TZ, SD–UG, TO–US, TR–UA, TT–VE, US–VE, US–WS, VC–VE, VG–VI
 
 ### Touching in Natural Earth, not stated by Wikidata, not kept, 1
 

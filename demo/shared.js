@@ -230,7 +230,7 @@ export function project(map, lat, lon) {
 /** The map Chizu draws one country with, or null; loaded once. */
 export async function chizuMap(code) {
   const file = code.toLowerCase();
-  if (!outlines.has(file)) outlines.set(file, import(`./chizu/countries/${file}.js`).then((module) => module.default).catch(() => null));
+  if (!outlines.has(file)) outlines.set(file, import(`./chizu/countries/${file}.data.js`).then((module) => module.default).catch(() => null));
 
   return outlines.get(file);
 }

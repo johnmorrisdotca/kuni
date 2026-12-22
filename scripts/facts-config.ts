@@ -76,9 +76,6 @@ const AREA_CHOICES: Record<string, { km2: number; part?: "whole"; why: string }>
 
 // Land borders Natural Earth's 1:50m outlines cannot confirm, each true on the ground. Both directions are added.
 const BORDERS_ADDED: Record<string, string> = {
-  "BR GF": "French Guiana borders Brazil; Natural Earth draws French Guiana as part of France.",
-  "GF SR": "French Guiana borders Suriname; Natural Earth draws French Guiana as part of France.",
-  "ES GI": "Gibraltar borders Spain across the isthmus; Natural Earth does not draw Gibraltar on its own at 1:50m.",
   "ES MA": "Ceuta and Melilla, Spanish cities in Africa, border Morocco; too small for Natural Earth's 1:50m.",
   "CN HK": "Hong Kong borders mainland China at Shenzhen; Wikidata states it on neither side.",
   "CN MO": "Macao borders mainland China at Zhuhai; Wikidata states it on neither side.",

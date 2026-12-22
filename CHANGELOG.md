@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- **Djibouti and Somalia border each other** (`borders` in the facts). The outlines that confirm a land border now draw Somaliland with Somalia, as the UN counts it and as Somalia's area and population here already did. French Guiana's borders and Gibraltar's are now read from the outlines too, with the same result as before.
+
 ## [1.22.0] - 2026-12-15
 
 ### Added

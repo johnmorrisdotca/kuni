@@ -2,7 +2,7 @@
 // The facts about every country (250), one row each; src/facts.ts says what the columns are.
 // Source: World Bank SP.POP.TOTL 2025 (CC BY 4.0), data-sources/world-bank-sp-pop-totl-2025.json: population; Wikidata's where it has none
 // Source: Wikidata (CC0), the snapshot data-sources/wikidata-facts-2026-11-17.json: area, coordinates, capitals' coordinates, driving side, borders
-// Source: Natural Earth 5.1.2 admin-0 1:50m (public domain), as drawn by @johnmorrisdotca/chizu 1.4.0 (MIT): land borders confirmed
+// Source: Natural Earth 5.1.2 admin-0 1:50m (public domain), as drawn by @johnmorrisdotca/chizu 2.3.0 (MIT): land borders confirmed
 // Source: Unicode CLDR 48.2.0 (Unicode-3.0), cldr-localenames-full and cldr-core 48.2.0 on npm: first day of the week, measurement system, paper size, clock
 
 import type { FactsRow } from "../rows";
@@ -80,7 +80,7 @@ const FACT_ROWS: readonly FactsRow[] = [
   ["CY",1370754,0,9242.45,null,null,35,33,35.17,33.37,"GB","L","h12","Asia/Nicosia"],
   ["CZ",10886878,0,78871,null,null,50,15,50.09,14.42,"AT DE PL SK","R",null,"Europe/Prague"],
   ["DE",83491249,0,357587.77,null,null,51,10,52.52,13.38,"AT BE CH CZ DK FR LU NL PL","R",null,"Europe/Berlin"],
-  ["DJ",1184076,0,23200,null,null,11.8,42.43,11.6,43.15,"ER ET","R","sat h12","Africa/Djibouti"],
+  ["DJ",1184076,0,23200,null,null,11.8,42.43,11.6,43.15,"ER ET SO","R","sat h12","Africa/Djibouti"],
   ["DK",6009169,0,42925.46,null,null,56,10,55.68,12.57,"DE","R",null,"Europe/Copenhagen"],
   ["DM",65871,0,751.1,null,null,15.42,-61.33,15.3,-61.38,null,"L","sun h12","America/Dominica"],
   ["DO",11520487,0,48670.82,null,null,18.8,-70.2,18.46,-69.94,"HT","R","sun h12","America/Santo_Domingo"],
@@ -228,7 +228,7 @@ const FACT_ROWS: readonly FactsRow[] = [
   ["SL",8819794,0,71740,null,null,8.5,-12.1,8.49,-13.24,"GN LR","R","h12","Africa/Freetown"],
   ["SM",34109,0,61.2,null,null,43.93,12.47,43.93,12.45,"IT","R",null,"Europe/San_Marino"],
   ["SN",18931966,0,196722,null,null,14.37,-14.28,14.67,-17.43,"GM GN GW ML MR","R",null,"Africa/Dakar"],
-  ["SO",19654739,0,637657,null,null,6,47,2.04,45.34,"ET KE","R","h12","Africa/Mogadishu"],
+  ["SO",19654739,0,637657,null,null,6,47,2.04,45.34,"DJ ET KE","R","h12","Africa/Mogadishu"],
   ["SR",639850,0,163270,null,null,4,-56,5.87,-55.17,"BR FR GF GY","L",null,"America/Paramaribo"],
   ["SS",12188788,0,644329,null,null,7,30,4.85,31.58,"CD CF ET KE SD UG","R","h12","Africa/Juba"],
   ["ST",240254,0,1001,null,null,0.32,6.6,0.34,6.73,null,"R",null,"Africa/Sao_Tome"],

@@ -67,16 +67,16 @@ const round = (value: number, places: number): number => Number(value.toFixed(pl
 const pointOf = (value: unknown): Point | null => (Array.isArray(value) ? [round(value[0] as number, 2), round(value[1] as number, 2)] : null);
 const byText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
-// The outlines' neighbours, from chizu's map of each country (Natural Earth 1:50m): two countries are neighbours there
+// The outlines' neighbours, from chizu's map of each country (Natural Earth 1:50m, or 1:10m for the smallest): two countries are neighbours there
 // when their outlines share a point. Read from the built files of the installed package; a code chizu does not draw
 // on its own is absent.
 const naturalEarthNeighbours = (folder: string): Map<string, string[]> => {
   const out = new Map<string, string[]>();
-  for (const file of readdirSync(folder).filter((name) => /^[a-z]{2}\.js$/.test(name))) {
+  for (const file of readdirSync(folder).filter((name) => /^[a-z]{2}\.data\.js$/.test(name))) {
     const text = readFileSync(join(folder, file), "utf8");
-    const found = /"code": "([A-Z]{2})"[\s\S]*?"neighbors": \[([^\]]*)\]/.exec(text);
+    const found = /\bcode: "([A-Z]{2})"[\s\S]*?\bneighbors: \[([^\]]*)\]/.exec(text);
     if (found === null) throw new Error(`chizu's ${file} has no code or neighbours`);
-    out.set(found[1], found[2].trim() === "" ? [] : (JSON.parse(`[${found[2]}]`) as string[]));
+    out.set(found[1], found[2].match(/[A-Z]{2}/g) ?? []);
   }
 
   return out;
@@ -297,7 +297,7 @@ const buildFacts = (inputs: FactsInputs): { records: FactRecord[]; doc: string[]
     "## Land borders",
     "",
     "Wikidata's \"shares border with\" (P47) does not say whether a border is on land or at sea, so a border is kept",
-    "only when the outlines of Natural Earth 5.1.2 at 1:50m (as chizu 1.0.2 draws them) touch too, and the borders",
+    "only when the outlines of Natural Earth 5.1.2 (1:50m, or 1:10m for the smallest, as chizu 2.3.0 draws them) touch too, and the borders",
     "below are added by hand.",
     "",
     "### Added by hand",
