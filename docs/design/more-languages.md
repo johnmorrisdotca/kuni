@@ -1,6 +1,6 @@
 # Subdivision names in more languages (MODULES-1594)
 
-## What is asked
+## Languages covered
 
 Spanish, German and Chinese (Simplified and Traditional) names for the subdivisions, beside the English and Japanese ones. The country names for these languages were already in `/names/<language>` from CLDR 48.2, so this is the subdivisions only.
 
@@ -23,7 +23,7 @@ French and Korean were added afterwards, to complete the eight-language set (Eng
 
 ## What a native reader should check
 
-`docs/subdivision-names.md` lists the figures, every name left out with its reason, and the Wikidata-only names (a human has not seen them). Japanese is not involved: the owner does not read Spanish, German or Chinese either, so the review is for a native reader, and the entries say so in the guide.
+`docs/subdivision-names.md` lists the figures, every name left out with its reason, and the Wikidata-only names. The guide marks those names as awaiting review by native readers of Spanish, German and Chinese.
 
 ## Not done
 
