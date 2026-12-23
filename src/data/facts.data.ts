@@ -2,7 +2,7 @@
 // The facts about every country (250), one row each; src/facts.ts says what the columns are.
 // Source: World Bank SP.POP.TOTL 2025 (CC BY 4.0), data-sources/world-bank-sp-pop-totl-2025.json: population; Wikidata's where it has none
 // Source: Wikidata (CC0), the snapshot data-sources/wikidata-facts-2026-11-17.json: area, coordinates, capitals' coordinates, driving side, borders
-// Source: Natural Earth 5.1.2 admin-0 1:50m (public domain), as drawn by @johnmorrisdotca/chizu 2.3.0 (MIT): land borders confirmed
+// Source: Natural Earth 5.1.2 admin-0 1:50m (public domain), as drawn by @johnmorrisdotca/chizu 2.4.0 (MIT): land borders confirmed
 // Source: Unicode CLDR 48.2.0 (Unicode-3.0), cldr-localenames-full and cldr-core 48.2.0 on npm: first day of the week, measurement system, paper size, clock
 
 import type { FactsRow } from "../rows";
