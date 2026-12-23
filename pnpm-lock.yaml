@@ -27,11 +27,11 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/chizu':
-        specifier: 2.3.0
-        version: 2.3.0
+        specifier: 2.4.0
+        version: 2.4.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: 1.9.0
-        version: 1.9.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: 1.10.1
+        version: 1.10.1(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.64.0
@@ -554,8 +554,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/chizu@2.3.0':
-    resolution: {integrity: sha512-PGNCYIlAwC4dOcY/eX8fYYOLJPVAnlbld9hYPrhLK6+5HBlrrVPlDWaka9SN14H5T6Qit2mOSzznsWXakxpVnQ==}
+  '@johnmorrisdotca/chizu@2.4.0':
+    resolution: {integrity: sha512-x0j/w9nuLHUHsEVavo2jho+Z6gmDxwIk7yffWdkALZq9LmKxg2ywN9+1VTwXp7KOTt65mnStSkyI1dgrXrtEVA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@johnmorrisdotca/kuni': '>=1.6.0'
@@ -563,8 +563,8 @@ packages:
       '@johnmorrisdotca/kuni':
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0':
-    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
+  '@johnmorrisdotca/kazoku-ui@1.10.1':
+    resolution: {integrity: sha512-MRfI0C+yYnCuIdk37Dv3VEa5wabVXyi922Ngg7YpzwSbi+Hy6cJXMhoO4w3/ifq/WXF2V2lm0kWmcyedxGdmpw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -2138,9 +2138,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/chizu@2.3.0': {}
+  '@johnmorrisdotca/chizu@2.4.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.10.1(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.1
