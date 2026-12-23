@@ -49,7 +49,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version: 24 # The oldest Node the package supports.
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: The package as npm packs it installs and imports, by ESM and by require
