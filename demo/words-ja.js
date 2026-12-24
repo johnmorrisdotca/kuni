@@ -1,7 +1,7 @@
 // The Japanese lines of the demo page (see words.js).
 export const JA = {
   pageDocs: "ドキュメント",
-  pageApi: "API（英語）",
+  pageApi: "API",
   pitch: "世界の国と、その州・県・省などの行政区画を、ISO 3166 のコードと英語・日本語の名前で調べられます。どのパネルも、入力するとパッケージ自身のデータからすぐに結果を表示します。",
   name: "「国（くに）」は国家のことであり、生まれ育った土地のことでもあります。",
   nameLink: "名前について（英語）",
