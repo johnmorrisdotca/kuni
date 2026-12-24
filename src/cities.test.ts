@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { NOT_INSIDE } from "../scripts/cities.ts";
+import { NOT_INSIDE } from "../scripts/cities-config.ts";
 import { CITY_TIERS, citiesOf, citySet, cityById, loadCities } from "./cities";
 import type { City } from "./cities";
 import { cities100k } from "./cities/100k";

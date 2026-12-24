@@ -65,7 +65,9 @@ import type { FactsSnapshot } from "./facts.ts";
 import { readManifest, readSource, ROOT } from "./sources.ts";
 import { buildCityFacts, CITY_ELEVATION_DROPPED, CITY_ZONES } from "./city-facts.ts";
 import type { SubdivisionZone } from "./city-facts.ts";
-import { buildCities, byRank, SAME_CENSUS_CONFIRMED, citiesDoc, cityAliases, cityFiles, cityIndex, cityLoaders, countryCityFiles, countryNames, SPLIT_TIERS, startLoaders, startParts, TIER_FILES, unresolvedIds } from "./cities.ts";
+import { buildCities, byRank } from "./cities.ts";
+import { SAME_CENSUS_CONFIRMED } from "./cities-config.ts";
+import { TIER_FILES, cityFiles, countryCityFiles, SPLIT_TIERS, startParts, countryNames, startLoaders, cityLoaders, cityIndex, citiesDoc, unresolvedIds, cityAliases } from "./cities-write.ts";
 import type { CitiesSnapshot, MetrosSnapshot, NaturalEarthFile, PopulationsSnapshot, StatcanSnapshot, TierName, UrbanSnapshot } from "./cities.ts";
 import { CITY_POPULATIONS } from "./city-populations.ts";
 import { INSIDE_AREAS, INSIDE_SUBDIVISIONS, OECD_AREAS } from "./metro-links.ts";
@@ -1293,7 +1295,7 @@ const writeCities = (): void => {
   type AreaFacts = { en: string; population: number | null; items: string[]; year?: number | null };
   const areas = new Map<string, AreaFacts>([
     ...facts.records.map((record): [string, AreaFacts] => [record.alpha2, { en: countries.find((one) => one.alpha2 === record.alpha2)?.en ?? record.alpha2, population: record.population, items: itemsOf(answers.items?.[record.alpha2], [0]) }]),
-    // Every level: a city's figure is held to each subdivision it lies in (scripts/cities.ts, SUBDIVISION_SHARE); the first level alone is held to AREA_SHARE.
+    // Every level: a city's figure is held to each subdivision it lies in (scripts/cities-config.ts, SUBDIVISION_SHARE); the first level alone is held to AREA_SHARE.
     ...subdivisions
       .map((record): [string, AreaFacts] => {
         // Where Wikidata gives the code to an item of its capital's name (PT-05 to the municipality of Castelo Branco),
@@ -1608,7 +1610,7 @@ const writeSubdivisionFacts = (): void => {
     "two items hold the code (a city and the district of the same name) and give different values. *two capitals*:",
     "Wikidata names two current capitals.",
     "",
-    "Capitals with a Japanese name: " + `${[...subdivisionFacts.records.values()].filter((record) => record.capitalJa !== null).length}` + "; with a reading in kana: " + `${[...subdivisionFacts.records.values()].filter((record) => record.capitalReading !== null).length}.`,
+    `Capitals with a Japanese name: ${[...subdivisionFacts.records.values()].filter((record) => record.capitalJa !== null).length}; with a reading in kana: ${[...subdivisionFacts.records.values()].filter((record) => record.capitalReading !== null).length}.`,
     "",
     "## Capitals named by hand",
     "",

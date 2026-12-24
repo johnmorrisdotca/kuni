@@ -11,7 +11,7 @@ export default defineConfig({
       include: [
         "src/*.ts",
         "demo/downloads.js",
-        "scripts/{cities,city-facts,city-populations,en-names,facts,groupings,largest-city,metro-links,reserved,status,subdivision-facts,trivia,urban-facts,withdrawn,world-bank}.ts",
+        "scripts/{cities,cities-config,cities-write,city-facts,city-populations,en-names,facts,groupings,largest-city,metro-links,reserved,status,subdivision-facts,trivia,urban-facts,withdrawn,world-bank}.ts",
       ],
       exclude: ["**/*.test.*", "**/*.d.ts"],
       thresholds: { lines: 88, branches: 76, functions: 84, statements: 84 },

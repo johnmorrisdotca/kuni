@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCities, NOT_INSIDE, SAME_CENSUS_CONFIRMED, cityAliases, columnsText, unresolvedIds } from "../scripts/cities.ts";
+import { buildCities } from "../scripts/cities.ts";
+import { NOT_INSIDE, SAME_CENSUS_CONFIRMED } from "../scripts/cities-config.ts";
+import { cityAliases, columnsText, unresolvedIds } from "../scripts/cities-write.ts";
 import { expandCities, rowsOf } from "./city-rows";
 import type { CityColumns, CityRow } from "./city-rows";
 import type { CitiesSnapshot, NaturalEarthFile, PopulationsSnapshot, PopulationStatement } from "../scripts/cities.ts";

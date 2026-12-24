@@ -13,7 +13,7 @@ import { readManifest, recordFile, sha256, SOURCES_DIR, writeManifest } from "./
 const ENDPOINT = "https://query.wikidata.org/sparql";
 const USER_AGENT = "kuni-data/0.1 (https://github.com/johnmorrisdotca/kuni; a hand-run data refresh, one query at a time)";
 // The classes, each with the country whose official language names its places. The country is the item's unless one of
-// its ISO 3166-2 codes is a country's of its own (FR-971 is Guadeloupe, GP: scripts/cities.ts, SEPARATE_CODES).
+// its ISO 3166-2 codes is a country's of its own (FR-971 is Guadeloupe, GP: scripts/cities-config.ts, SEPARATE_CODES).
 // `undated` keeps an item whose figures have no day (a district's figure as the census of the islands gives it).
 const CLASSES: Readonly<Record<string, { country: string; language: string; why: string; undated?: true }>> = {
   Q2039348: { country: "NL", language: "nl", why: "municipality of the Netherlands: Nijmegen, Haarlemmermeer and Zaanstad have no other class" },
