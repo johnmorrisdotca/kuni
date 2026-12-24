@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.24.1] - 2026-12-25
+
 ### Changed
 
 - Typing in the picker's city field and repeating a place search are several times faster. / 入力欄で市を入力するときと、場所の検索を繰り返すときの処理が、数倍速くなりました。
