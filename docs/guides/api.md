@@ -36,6 +36,9 @@ The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every
 | `@johnmorrisdotca/kuni/cities/100k` | `cities100k`, `CITIES_READ` |
 | `@johnmorrisdotca/kuni/cities/<code>` | the country's cities as the default export and as `CITIES` |
 | `@johnmorrisdotca/kuni/groupings` | `groupings`, `grouping`, `groupingsOf`, `membersOf`, `unknownMembersOf`, `GROUPING_KINDS`, and the types `Grouping`, `GroupingKind`, `GroupingMember`, `GroupingName`, `GroupingOther`, `GroupingSource`, `GroupingStatus`, `GroupingsOptions` and `GroupingDateOptions` |
+| `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`, and the type `KuniCardOptions` |
+| `@johnmorrisdotca/kuni/picker` | `KuniPicker`, `definePicker`, `KUNI_PICKER_FIELDS`, and the types `KuniPickerValue` and `KuniPickerDetail` |
+| `@johnmorrisdotca/kuni/picker/define` | registers `<kuni-picker>` and re-exports `/picker` |
 
 A country:
 

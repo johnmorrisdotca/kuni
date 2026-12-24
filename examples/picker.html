@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Country, state and city</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kuni@1/dist/picker-define.js"></script>
+  </head>
+  <body>
+    <form>
+      <kuni-picker first="CA US" required></kuni-picker>
+      <button>Send</button>
+    </form>
+    <script type="module">
+      document.querySelector("kuni-picker").addEventListener("change", (event) => console.log(event.detail));
+    </script>
+  </body>
+</html>

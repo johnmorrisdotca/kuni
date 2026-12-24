@@ -17,3 +17,5 @@ The root carries 250 current country codes: the 249 ISO alpha-2 codes and XK for
 ## Choose an entry
 
 `/codes` provides exact code checks without names. `/subdivisions` supplies synchronous subdivision lookups; `/load` loads one country on demand. Facts, subdivision facts, groupings and withdrawn codes have their own entries. The optional card uses the data in a browser. Continue with [code handling](codes-and-names.md), [subdivisions](subdivisions.md) or [the full resource catalogue](country-resources.md).
+
+Moving from the `country-state-city` package, or building a country, state and city form? See [Moving from country-state-city](moving-from-country-state-city.md).
