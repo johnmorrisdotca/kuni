@@ -372,6 +372,8 @@ The [architecture guide](docs/guides/architecture.md) retains the complete origi
 
 [NOTICE.md](./NOTICE.md) には Unicode のライセンスの全文と、変更した内容があります。[data-sources/README.md](./data-sources/README.md) には、すべての入力データの出どころと更新の方法があります。ODbL、CC BY-SA、GPL のものは使っていないので、データはこれらの表示を付けて MIT で配布しています。
 
+<a name="the-name"></a>
+
 ## The name / 名前
 
 *Kuni* (国) is Japanese for "country": a nation, as in 国境 (*kokkyō*, a border) and 外国 (*gaikoku*, abroad). It is also the old word for a province, the 国 of Japan's former provinces (武蔵国, *Musashi no kuni*), and, in お国はどちらですか, "where are you from?", the place somebody calls home. The one word covers both halves of the data: the countries, and the regions inside them. ([Wiktionary: 国](https://en.wiktionary.org/wiki/国), which gives "country, nation" and "province".)
