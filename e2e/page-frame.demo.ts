@@ -67,3 +67,20 @@ for (const path of EMBEDS) {
     await expect(credits.getByRole("link")).toHaveAttribute("target", "_blank");
   });
 }
+
+for (const { path, ready } of PAGES) {
+  test(`the header of ${path} is as high in Japanese as in English, at every width`, async ({ page }) => {
+    await serve(page);
+    await artwork(page);
+    const heights = { en: [] as number[], ja: [] as number[] };
+    for (const lang of ["en", "ja"] as const) {
+      await page.goto(`http://kuni.test/${path}?lang=${lang}`);
+      await page.locator(ready).first().waitFor();
+      for (const width of [390, 720, 800, 960, 1000, 1040, 1080, 1120, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        heights[lang].push(Math.round((await page.locator("header").first().boundingBox())?.height ?? 0));
+      }
+    }
+    expect(heights.ja).toEqual(heights.en);
+  });
+}
