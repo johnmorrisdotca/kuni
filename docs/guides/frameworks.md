@@ -31,6 +31,7 @@ declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
       "kuni-card": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { code?: string; fields?: string; size?: string; lang?: string; theme?: string };
+      "kuni-picker": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { country?: string; state?: string; city?: string; first?: string; countries?: string; fields?: string; required?: boolean; disabled?: boolean; lang?: string; theme?: string };
     }
   }
 }
@@ -117,6 +118,57 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { CountryComponent } from "./country.component";
 
 void bootstrapApplication(CountryComponent, { providers: [provideZonelessChangeDetection()] });
+```
+
+## The country, state and city picker
+
+`<kuni-picker>` is the form element for a country, its states and a city. Import `@johnmorrisdotca/kuni/picker/define`. A form sends `country`, `state` and `city`. It fires `change` with the codes and names in `detail`.
+
+### React
+
+```tsx
+import "@johnmorrisdotca/kuni/picker/define";
+
+export function Address() {
+  return <kuni-picker country="CA" state="CA-ON" city="Toronto" required />;
+}
+```
+
+### Vue
+
+```vue
+<script setup lang="ts">
+import "@johnmorrisdotca/kuni/picker/define";
+</script>
+
+<template>
+  <kuni-picker country="CA" state="CA-ON" city="Toronto" required></kuni-picker>
+</template>
+```
+
+### Svelte
+
+```svelte
+<script lang="ts">
+  import "@johnmorrisdotca/kuni/picker/define";
+</script>
+
+<kuni-picker country="CA" state="CA-ON" city="Toronto" required></kuni-picker>
+```
+
+### Angular
+
+```ts no-check
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import "@johnmorrisdotca/kuni/picker/define";
+
+@Component({
+  selector: "app-address",
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<kuni-picker country="CA" state="CA-ON" city="Toronto" required></kuni-picker>`,
+})
+export class AddressComponent {}
 ```
 
 ## Next.js, Nuxt, SvelteKit

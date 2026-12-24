@@ -345,6 +345,65 @@ await step("angular", async () => {
   });
 });
 
+/** The picker is drawn with its country's states: a <kuni-picker> that says it is ready. */
+const seesPicker = async (page: Page, state = "CA-ON"): Promise<void> => {
+  await page.locator('kuni-picker[data-ready="true"]').waitFor({ state: "attached", timeout: 30_000 });
+  const chosen = await page.locator("kuni-picker select#state").inputValue();
+  if (chosen !== state) throw new Error(`the picker holds "${chosen}", not "${state}"`);
+};
+
+await step("picker-html", async () => {
+  await opened(async (page) => {
+    await page.route("https://cdn.jsdelivr.net/**", (route) => {
+      const found = /^\/npm\/@johnmorrisdotca\/kuni(?:@[^/]+)?\/(.+)$/.exec(new URL(route.request().url()).pathname);
+      const file = found ? join(installed, found[1]!) : "";
+      return found && existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: "text/javascript" }) : route.fulfill({ status: 404, body: "" });
+    });
+    await page.route("https://page.test/**", (route) => route.fulfill({ body: pageOf(join(examples(""), "picker.html")), contentType: "text/html" }));
+    await page.goto("https://page.test/");
+    await page.locator('kuni-picker[data-ready="true"]').waitFor({ state: "attached", timeout: 30_000 });
+    await page.locator("kuni-picker select#country").selectOption("CA");
+    await page.locator('kuni-picker select#state option[value="CA-ON"]').waitFor({ state: "attached" });
+  });
+});
+
+// Each framework's picker component, mounted by a few lines written here, so the component is what the guide shows.
+const MOUNTS: Record<string, [string, string]> = {
+  react: ["main.tsx", `import { createRoot } from "react-dom/client";\nimport { Address } from "./Address";\ncreateRoot(document.getElementById("root")!).render(<Address />);\n`],
+  vue: ["main.ts", `import { createApp } from "vue";\nimport Address from "./Address.vue";\nconst app = createApp(Address);\napp.config.compilerOptions.isCustomElement = (tag) => tag.startsWith("kuni-");\napp.mount("#app");\n`],
+  svelte: ["main.ts", `import { mount } from "svelte";\nimport Address from "./Address.svelte";\nmount(Address, { target: document.getElementById("app")! });\n`],
+};
+const pickerApp = async (name: string, plugins: unknown[] = []): Promise<void> => {
+  const dir = join(usage, "picker", name);
+  cpSync(examples(name), dir, { recursive: true });
+  const [file, code] = MOUNTS[name]!;
+  writeFileSync(join(dir, file), code);
+  const out = join(usage, "out", `picker-${name}`);
+  await viteBuild({ root: dir, plugins: plugins as never[], logLevel: "warn", build: { outDir: out, emptyOutDir: true }, base: "./", configFile: false });
+  await opened(async (page) => {
+    await serve(page, "https://app.test", out);
+    await page.goto("https://app.test/");
+    await seesPicker(page);
+  });
+};
+await step("picker-react", () => pickerApp("react"));
+await step("picker-vue", async () => pickerApp("vue", [(await import("@vitejs/plugin-vue")).default()]));
+await step("picker-svelte", async () => pickerApp("svelte", [(await import("@sveltejs/vite-plugin-svelte")).svelte()]));
+await step("picker-angular", async () => {
+  const dir = join(usage, "picker", "angular");
+  cpSync(examples("angular"), dir, { recursive: true });
+  const out = join(usage, "out", "picker-angular");
+  writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2022", module: "esnext", experimentalDecorators: true, useDefineForClassFields: false } }));
+  writeFileSync(join(dir, "main.ts"), `import "@angular/compiler";\nimport { bootstrapApplication } from "@angular/platform-browser";\nimport { provideZonelessChangeDetection } from "@angular/core";\nimport { AddressComponent } from "./address.component";\nvoid bootstrapApplication(AddressComponent, { providers: [provideZonelessChangeDetection()] });\n`);
+  await esbuild({ entryPoints: [join(dir, "main.ts")], outdir: out, bundle: true, splitting: true, format: "esm", tsconfig: join(dir, "tsconfig.json"), absWorkingDir: root, logLevel: "silent", minify: true });
+  writeFileSync(join(out, "index.html"), `<!doctype html><html><body><app-address></app-address><script type="module" src="./main.js"></script></body></html>`);
+  await opened(async (page) => {
+    await serve(page, "https://app.test", out);
+    await page.goto("https://app.test/");
+    await seesPicker(page);
+  });
+});
+
 await browser?.then((active) => active.close(), () => {
   // Each failing usage step already reports the browser launch error.
 });
@@ -372,6 +431,11 @@ const FILES: Record<string, string[]> = {
   "typescript/index.ts": guide("typescript-and-node"),
   "node/server.mjs": guide("typescript-and-node"),
   "node/cities.mjs": guide("cities"),
+  "picker.html": guide("moving-from-country-state-city"),
+  "react/Address.tsx": guide("frameworks"),
+  "vue/Address.vue": guide("frameworks"),
+  "svelte/Address.svelte": guide("frameworks"),
+  "angular/address.component.ts": guide("frameworks"),
 };
 const normal = (text: string) => text.replace(/\r\n/g, "\n").trim();
 for (const [file, places] of everything ? Object.entries(FILES) : []) {
