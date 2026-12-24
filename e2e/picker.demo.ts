@@ -27,7 +27,7 @@ test("country, state and city are linked, sent by their names, and told in a cha
   const country = page.getByLabel("Country");
   await expect(country.locator("option").nth(1)).toHaveText("Canada");
   await expect(country.locator("option").nth(2)).toHaveText("United States");
-  await expect(page.getByLabel("Region")).toBeHidden();
+  await expect(page.getByLabel("Region")).toBeDisabled();
   await country.selectOption("CA");
   await page.getByLabel("Province").selectOption("CA-ON");
   await page.getByLabel("City").fill("Toronto");

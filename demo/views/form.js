@@ -3,7 +3,7 @@
 import "../dist/picker-define.js";
 import { countries, country, countryByName } from "../dist/index.js";
 import { loadSubdivisions } from "../dist/load.js";
-import { $, copyButton, downloads, el, helpRow, language, say } from "../shared.js";
+import { $, copyButton, downloads, el, helpRow, ja, say } from "../shared.js";
 
 const state = { country: "JP", region: "JP-13", city: "", lang: "en", code: "html", list: [] };
 let asking = 0;
@@ -75,7 +75,7 @@ export function render(asked) {
     state.lang = value;
     render();
   });
-  const guide = `docs/${language.lang === "ja" ? "ja/" : ""}guides/moving-from-country-state-city.html`;
+  const guide = `docs/${ja() ? "ja/" : ""}guides/moving-from-country-state-city.html`;
 
   $("view-form").replaceChildren(
     helpRow("form_lang", el("span", { class: "fam-label" }, say("form_lang")), languages),
