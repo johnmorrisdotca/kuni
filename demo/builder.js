@@ -17,7 +17,7 @@ const words = {
     copyLink: "Copy a link to this card"
   },
   ja: {
-    ...FAMILY_EMBED_BUILDER_WORDS.ja,pageDocs:"ドキュメント",pageApi:"API（英語）",
+    ...FAMILY_EMBED_BUILDER_WORDS.ja,pageDocs:"ドキュメント",pageApi:"API",
     pitch: "国や行政区画と表示する項目を選び、カードを確認して、ページに埋め込むコードをコピーできます。",
     name: "「国」は英語のcountryに当たる日本語です。",
     nameLink: "名前について",

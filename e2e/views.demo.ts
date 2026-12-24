@@ -39,16 +39,18 @@ test("the tabs open each view at its own address, and the address opens the view
 });
 
 for (const scheme of ["light", "dark"] as const) {
-  test(`every view fits the page without a sideways scroll, in ${scheme}, and its controls are a finger tall`, async ({ page }) => {
+  test(`every view fits the page without a sideways scroll, in ${scheme}, and its controls are a finger tall on touch`, async ({ page }, testInfo) => {
+    const size = testInfo.project.use.hasTouch === true ? [43.5, 43.5] : [35.5, 29.5];
     await page.emulateMedia({ colorScheme: scheme });
     for (const address of VIEWS) {
       const errors = await view(page, address, scheme === "dark" ? "ja" : "en");
       await noSidewaysScroll(page);
-      const small = await page.evaluate(() =>
+      const small = await page.evaluate(([wide, high]) =>
         [...document.querySelectorAll<HTMLElement>("main .view-body button, main .view-body input, main .view-body select, nav.views a")]
           .filter((one) => one.offsetParent !== null)
           .map((one) => ({ name: one.textContent!.trim() || one.id, ...one.getBoundingClientRect().toJSON() }))
-          .filter((one) => one.height < 43.5 || one.width < 43.5),
+          .filter((one) => one.height < high! || one.width < wide!),
+        size,
       );
       expect(small, address).toEqual([]);
       expect(errors, address).toEqual([]);
