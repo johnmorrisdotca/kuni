@@ -127,7 +127,7 @@ a.fam-chip { text-decoration: none; color: inherit; font-weight: 600; }
 
 /* The picker, on the felt; its colours follow the page's theme switch. */
 .widget kuni-picker { color-scheme: inherit !important; --kuni-picker-color: var(--ink); --kuni-picker-background: var(--surface); --kuni-picker-height: 44px; }
-.widget kuni-picker::part(label), .widget kuni-picker::part(hint), .widget kuni-picker::part(status) { color: inherit; }
+.widget kuni-picker::part(label), .widget kuni-picker::part(hint), .widget kuni-picker::part(status) { color: var(--felt-ink); }
 pre.snippet, #form-output { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; max-height: 24rem; overflow-y: auto; }
 
 @media (max-width: 520px) {

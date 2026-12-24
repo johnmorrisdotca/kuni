@@ -157,3 +157,26 @@ test("the builder offers the picker with its own import", async ({ page }) => {
   await page.locator('#bld-embed button[data-kind="element"]').click();
   await expect(code).toContainText("dist/picker-define.js");
 });
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the picker's words can be read on the demo's green panel in ${scheme}`, async ({ page }) => {
+    await serve(page);
+    await page.emulateMedia({ colorScheme: scheme });
+    const read = () => picker(page).evaluate((element) => {
+      const ink = document.createElement("i");
+      ink.style.color = "var(--felt-ink)";
+      element.parentElement!.append(ink);
+      const colours = [...element.shadowRoot!.querySelectorAll("label, small")].map((one) => getComputedStyle(one).color);
+      return { colours: [...new Set(colours)], ink: getComputedStyle(ink).color };
+    });
+    await page.goto("http://kuni.test/index.html#form");
+    await ready(page);
+    const form = await read();
+    expect(form.colours).toEqual([form.ink]);
+    await page.goto("http://kuni.test/builder.html");
+    await page.getByRole("button", { name: /country, state and city picker/i }).click();
+    await ready(page);
+    const builder = await read();
+    expect(builder.colours).toEqual([builder.ink]);
+  });
+}
