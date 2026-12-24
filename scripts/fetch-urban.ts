@@ -208,7 +208,7 @@ const main = async (): Promise<void> => {
     const path = `urban-areas-${read}.json`;
     writeFileSync(join(SOURCES_DIR, path), text);
     writeManifest(
-      recordFile(readManifest(), {
+      recordFile({ files: readManifest().files.filter((file) => !file.path.startsWith("urban-areas-") || file.path === path) }, {
         path,
         url: `${STATCAN_ESTIMATES} ${STATCAN_MEMBERS} ${CENSUS} ${OECD}`,
         read,
