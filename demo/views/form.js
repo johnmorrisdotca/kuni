@@ -19,7 +19,7 @@ const CODE = {
 
 /** The picker's tag with the choice shown as its stored values. */
 export const snippet = (kind, { country: code, region, city, lang }) => {
-  const values = [["country", code], ["state", region], ["city", city.replace(/&/g, "&amp;").replace(/"/g, "&quot;")], ["lang", lang === "ja" ? "ja" : ""]];
+  const values = [["country", code], ["state", region], ["city", city.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/`/g, "&#96;").replace(/\$/g, "&#36;")], ["lang", lang === "ja" ? "ja" : ""]];
   return CODE[kind][1](`<kuni-picker${values.map(([name, value]) => (value === "" ? "" : ` ${name}="${value}"`)).join("")}></kuni-picker>`);
 };
 

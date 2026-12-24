@@ -311,3 +311,15 @@ test("data quality: the counts, the gaps by country, the disagreements and the f
   await expect(page.locator(at("quality-bodies"))).toContainText("NATO");
   expect(errors).toEqual([]);
 });
+
+test("an address that names no view, or holds a stray percent sign, still opens the page", async ({ page }) => {
+  await serve(page);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  for (const hash of ["#/constructor", "#/country/%", "#/toString/x"]) {
+    await page.goto("about:blank");
+    await page.goto(`http://kuni.test/index.html${hash}`);
+    await page.waitForSelector('main[data-ready="true"]');
+  }
+  expect(errors).toEqual([]);
+});

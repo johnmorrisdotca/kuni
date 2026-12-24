@@ -40,8 +40,10 @@ async function prepare(kind) {
   if (kind === "state-capital" && loaded.stateCapitals.size === 0) {
     for (const code of STATE_COUNTRIES) for (const one of (await loadSubdivisionFacts(code)) ?? []) if (one.capital !== null && subdivision(one.code)?.level === 1) loaded.stateCapitals.set(one.code, one.capital);
   }
-  if (kind === "largest-city" && loaded.cities.size === 0) {
+  if (kind === "largest-city") {
     const { cities1m } = await import("../dist/cities/1m.js");
+    // Asked after the wait: a second round may have filled the lists meanwhile, and filling them twice changes a seed's choices.
+    if (loaded.cities.size > 0) return;
     for (const one of cities1m()) {
       loaded.cities.set(one.country, [...(loaded.cities.get(one.country) ?? []), one.id]);
       loaded.cityNames.set(one.id, { en: one.name.en, ja: one.name.ja ?? one.name.en, reading: one.name.jaReading });

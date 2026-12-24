@@ -18,7 +18,10 @@ const section = (title, text, doc, ...body) => el("section", { class: "quality-s
 
 export async function render() {
   const root = $("view-quality");
-  loaded ??= fetch("quality.json").then((answer) => answer.json());
+  loaded ??= fetch("quality.json").then((answer) => answer.json()).catch((error) => {
+    loaded = null;
+    throw error;
+  });
   const data = await loaded;
   const all = allSubdivisions();
   const first = all.filter((one) => one.level === 1);

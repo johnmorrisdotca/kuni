@@ -198,8 +198,13 @@ let showing = "";
 
 async function route() {
   const [, name = "lookup", ...rest] = (location.hash.replace(/^#\/?/, "/") || "/").split("/");
-  const view = name in VIEWS ? name : "lookup";
-  const asked = rest.length === 0 ? undefined : decodeURIComponent(rest.join("/"));
+  const view = Object.hasOwn(VIEWS, name) ? name : "lookup";
+  let asked = rest.length === 0 ? undefined : rest.join("/");
+  try {
+    asked &&= decodeURIComponent(asked);
+  } catch {
+    // An address with a stray % is read as it was typed.
+  }
   for (const section of document.querySelectorAll("[data-view]")) section.hidden = section.dataset.view !== view;
   for (const link of document.querySelectorAll("[data-view-link]")) {
     if (link.dataset.viewLink === view) link.setAttribute("aria-current", "page");
