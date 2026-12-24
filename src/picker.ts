@@ -88,8 +88,8 @@ export class KuniPicker extends ElementBase {
   #cities: readonly City[] | null = null;
   #loadingCities: Promise<void> | null = null;
   #asking = 0;
-  // Which list did not arrive; "" while nothing has failed.
-  #failed: "" | "states" | "cities" = "";
+  // The lists that did not arrive.
+  #failed = { states: false, cities: false };
   #formDisabled = false;
   #parts: { boxes: Record<string, HTMLElement>; labels: Record<string, HTMLElement>; country: HTMLSelectElement; state: HTMLSelectElement; city: HTMLInputElement; options: HTMLElement; hint: HTMLElement; status: HTMLElement } | null = null;
   #watcher: MutationObserver | null = null;
@@ -172,7 +172,7 @@ export class KuniPicker extends ElementBase {
     if (this.#asking === 0) return;
     // A framework that writes back what the picker just told it must not start the lists loading again.
     const shown = name === "country" || name === "state" || name === "city" ? this.#value[name] : null;
-    if (this.#failed === "" && shown === (value ?? "")) return;
+    if (!this.#failed.states && !this.#failed.cities && shown === (value ?? "")) return;
     if (name === "country") void this.#choose(value ?? "", this.getAttribute("state") ?? "", this.getAttribute("city") ?? "");
     else if (name === "state") void this.#choose(this.#value.country, value ?? "", this.#value.city);
     else if (name === "city") void this.#choose(this.#value.country, this.#value.state, value ?? "");
@@ -200,7 +200,7 @@ export class KuniPicker extends ElementBase {
     const found = countryOf(wanted)?.alpha2 ?? "";
     const code = found !== "" && this.#offered().includes(found) ? found : "";
     const ask = ++this.#asking;
-    this.#failed = "";
+    this.#failed = { states: false, cities: false };
     this.#cities = null; this.#loadingCities = null; this.#cityId = "";
     this.#value = { country: code, state: code === "" ? "" : state.trim(), city };
     this.#list = code === "" ? [] : null;
@@ -232,7 +232,7 @@ export class KuniPicker extends ElementBase {
       if (ask !== this.#asking) return;
       this.#cities = cities ?? [];
       this.#identify();
-      if (this.#failed === "cities") { this.#failed = ""; this.#render(); }
+      if (this.#failed.cities) { this.#failed.cities = false; this.#render(); }
       else { this.#suggest(); this.#sync(); }
     }).catch(() => {
       if (ask !== this.#asking) return;
@@ -240,7 +240,7 @@ export class KuniPicker extends ElementBase {
     });
     return this.#loadingCities;
   }
-  #fail(code: string, list: "states" | "cities"): void { this.#failed = list; this.#render(); this.#tell("kuni-error", { country: code, message: WORDS.en.failed }); }
+  #fail(code: string, list: "states" | "cities"): void { this.#failed[list] = true; this.#render(); this.#tell("kuni-error", { country: code, message: WORDS.en.failed }); }
   #under(): string { return this.#list === null ? "" : cityState(this.#list, this.#value.state); }
   #identify(): void { this.#cityId = this.#cities === null ? "" : matchCity(this.#cities, this.#under(), this.#value.city)?.id ?? ""; }
   #detail(): KuniPickerDetail {
@@ -336,7 +336,7 @@ export class KuniPicker extends ElementBase {
     if (parts.city.value !== this.#value.city) parts.city.value = this.#value.city;
     for (const [field, control] of [["country", parts.country], ["state", parts.state], ["city", parts.city]] as const) control.setAttribute("aria-required", String(this.required && this.#shows(field)));
     parts.hint.textContent = words.hint;
-    parts.status.textContent = this.#failed === "" ? "" : words.failed;
+    parts.status.textContent = this.#failed.states || this.#failed.cities ? words.failed : "";
     this.#suggest();
     this.#sync();
   }

@@ -298,4 +298,17 @@ describe("the picker element", () => {
     await ready();
     expect([host.getAttribute("data-ready"), loads(), host.cityId]).toEqual(["true", before, "Q172"]);
   });
+
+  it("keeps saying the states are missing when the cities arrive on a second try", async () => {
+    gate.fail = true; gate.failCities = true;
+    const { part, told } = await mount({ country: "CA" });
+    gate.fail = false;
+    const status = () => shadows.get([...shadows.keys()].at(-1)!)!.children.at(-1)!.textContent;
+    part("city").dispatchEvent(new Event("focus"));
+    await vi.waitFor(() => expect(told.filter((one) => one.type === "kuni-error")).toHaveLength(2));
+    gate.failCities = false;
+    part("city").dispatchEvent(new Event("focus"));
+    await vi.waitFor(() => expect(part("cities").children.length).toBeGreaterThan(0));
+    expect(status()).not.toBe("");
+  });
 });
