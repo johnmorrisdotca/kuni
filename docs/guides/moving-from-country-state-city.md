@@ -12,7 +12,7 @@ Kuni has the same three lists (countries, states, cities) in small files that lo
 | Countries | 250 | 250 |
 | States, provinces and so on | 4,963 | 5,050 ISO 3166-2 codes, 3,594 of them first level |
 | Cities and towns | 148,038 | 30,482 (capitals, and about 15,000 people or more) |
-| Download for three fields, Canada | 2,283 kB | 54 kB |
+| Download for three fields, Canada | 2,283 kB | 55 kB |
 | State and country names in Japanese | no | yes, where a source has them |
 | Data loading | on import, synchronous | on demand, `await` |
 | Licence | GPL-3.0 | MIT (data sources in [NOTICE](../../NOTICE.md)) |
@@ -174,7 +174,7 @@ Measured on 2026-12-24 with Node 26.15.1 and esbuild 0.28.2, on country-state-ci
 | --- | --- | --- |
 | Before anything is chosen (country list) | 13 kB (`Country` only) | 31 kB |
 | Country and state lists, Canada | 129 kB | 32 kB |
-| All three fields, Canada | 2,283 kB | 54 kB |
+| All three fields, Canada | 2,283 kB | 55 kB |
 | All three fields, United States | 2,283 kB | 163 kB |
 
 The old package is smaller if you only ever need the country list. Importing `City` brings every city of every country; it has no file per country.

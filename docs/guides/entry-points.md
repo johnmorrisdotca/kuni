@@ -12,8 +12,8 @@ description: Every import path, what it carries and its size.
 | `@johnmorrisdotca/kuni` | The 250 countries and the country lookups | 23.7 kB min+gzip |
 | `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 315.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/element/define` | registers the tag and re-exports the element API | 315.2 kB min+gzip |
-| `@johnmorrisdotca/kuni/picker` | `KuniPicker`, `definePicker`, `KUNI_PICKER_FIELDS`; `KuniPickerValue`, `KuniPickerDetail` | 30.6 kB min+gzip at first |
-| `@johnmorrisdotca/kuni/picker/define` | registers the tag and re-exports the picker API | 30.6 kB min+gzip at first |
+| `@johnmorrisdotca/kuni/picker` | `KuniPicker`, `definePicker`, `KUNI_PICKER_FIELDS`; `KuniPickerValue`, `KuniPickerDetail` | 30.7 kB min+gzip at first |
+| `@johnmorrisdotca/kuni/picker/define` | registers the tag and re-exports the picker API | 30.7 kB min+gzip at first |
 | `@johnmorrisdotca/kuni/codes` | The 250 codes and `isCountryCode`, nothing else | 0.6 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivisions/<code>` | One country's subdivisions, every level (`/subdivisions/jp`, `/subdivisions/us`, lower case) | 0.5–5.1 kB; Japan 1.6 kB |
 | `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`, one dynamic import per country | 107.6 kB min+gzip |

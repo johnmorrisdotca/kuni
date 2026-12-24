@@ -12,8 +12,8 @@ description: すべての import 先と、その内容と大きさです。
 | `@johnmorrisdotca/kuni` | 250の国と国の検索 | 23.7 kB min+gzip |
 | `@johnmorrisdotca/kuni/element` | `KuniCard`, `defineCard`, `KUNI_CARD_FIELDS`, `KUNI_CARD_OPTION_KEYS`, `readCardColors`; `KuniCardOptions` | 315.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/element/define` | タグを登録し、要素の API も公開します | 315.2 kB min+gzip |
-| `@johnmorrisdotca/kuni/picker` | `KuniPicker`, `definePicker`, `KUNI_PICKER_FIELDS`; `KuniPickerValue`, `KuniPickerDetail` | 30.6 kB min+gzip at first |
-| `@johnmorrisdotca/kuni/picker/define` | タグを登録し、入力欄の API も公開します | 30.6 kB min+gzip at first |
+| `@johnmorrisdotca/kuni/picker` | `KuniPicker`, `definePicker`, `KUNI_PICKER_FIELDS`; `KuniPickerValue`, `KuniPickerDetail` | 30.7 kB min+gzip at first |
+| `@johnmorrisdotca/kuni/picker/define` | タグを登録し、入力欄の API も公開します | 30.7 kB min+gzip at first |
 | `@johnmorrisdotca/kuni/codes` | 250のコードと `isCountryCode` だけ | 0.6 kB min+gzip |
 | `@johnmorrisdotca/kuni/subdivisions/<code>` | 1つの国の行政区画（全階層。`/subdivisions/jp`、`/subdivisions/us` のように小文字） | 0.5〜5.1 kB。日本は1.6 kB |
 | `@johnmorrisdotca/kuni/load` | `loadSubdivisions(code)`。国ごとに1つの動的な import | 107.6 kB min+gzip |
