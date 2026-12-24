@@ -52,7 +52,9 @@
   "type": "module",
   "sideEffects": [
     "./dist/element-define.js",
-    "./dist/element-define.cjs"
+    "./dist/element-define.cjs",
+    "./dist/picker-define.js",
+    "./dist/picker-define.cjs"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -476,6 +478,28 @@
         "default": "./dist/element-define.cjs"
       },
       "default": "./dist/element-define.js"
+    },
+    "./picker": {
+      "import": {
+        "types": "./dist/picker.d.ts",
+        "default": "./dist/picker.js"
+      },
+      "require": {
+        "types": "./dist/picker.d.cts",
+        "default": "./dist/picker.cjs"
+      },
+      "default": "./dist/picker.js"
+    },
+    "./picker/define": {
+      "import": {
+        "types": "./dist/picker-define.d.ts",
+        "default": "./dist/picker-define.js"
+      },
+      "require": {
+        "types": "./dist/picker-define.d.cts",
+        "default": "./dist/picker-define.cjs"
+      },
+      "default": "./dist/picker-define.js"
     },
     "./subdivisions/ad": {
       "import": {

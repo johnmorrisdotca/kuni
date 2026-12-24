@@ -78,6 +78,14 @@
       "en": "Register country cards",
       "ja": "国のカードを登録する"
     },
+    "./picker": {
+      "en": "Country, state and city picker",
+      "ja": "国・州・市の入力欄"
+    },
+    "./picker/define": {
+      "en": "Register the picker",
+      "ja": "入力欄を登録する"
+    },
     "./subdivisions/ad": {
       "en": "AD subdivisions",
       "ja": "ADの行政区画"

@@ -177,6 +177,26 @@
         "largestGzip": 41981
       }
     },
+    "./picker": {
+      "minified": 605298,
+      "gzip": 206470,
+      "chunks": {
+        "count": 455,
+        "minified": 4475752,
+        "gzip": 1494985,
+        "largestGzip": 185020
+      }
+    },
+    "./picker/define": {
+      "minified": 605298,
+      "gzip": 206470,
+      "chunks": {
+        "count": 455,
+        "minified": 4475757,
+        "gzip": 1494988,
+        "largestGzip": 185020
+      }
+    },
     "./subdivisions/ad": {
       "minified": 1368,
       "gzip": 729
