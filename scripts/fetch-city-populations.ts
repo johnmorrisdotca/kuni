@@ -9,8 +9,9 @@
 // Run by hand from a Mac (`pnpm data:populations`), never on a timer, one query at a time with a pause between; answers are
 // cached in .cities-cache/ (git-ignored), so a run that stops carries on. The items are those of the cities snapshots.
 // Not every figure is kept (OLDEST, OTHERS): a city's yearly figures since the 1950s choose nothing today.
+// `--fresh` empties the cache.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { readManifest, readSource, recordFile, ROOT, sha256, SOURCES_DIR, writeManifest } from "./sources.ts";
@@ -74,10 +75,15 @@ const hostOf = (url: string): string | null => {
 };
 
 let asked = 0;
+let cached = 0;
 const ask = async (query: string, tries = 4): Promise<Binding[]> => {
   mkdirSync(CACHE, { recursive: true });
   const file = join(CACHE, `${sha256(query).slice(0, 24)}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  if (existsSync(file)) {
+    cached += 1;
+
+    return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  }
   if (asked > 0) await wait(PAUSE);
   asked += 1;
   const response = await fetch(ENDPOINT, {
@@ -117,6 +123,7 @@ const statementsOf = async (part: number[]): Promise<Binding[]> => {
 type Statement = [number, string | null, 1 | 2, string | null, string[]];
 
 const main = async (): Promise<void> => {
+  if (process.argv.includes("--fresh")) rmSync(CACHE, { recursive: true, force: true });
   const manifest = readManifest();
   const items = new Set<number>();
   for (const file of manifest.files.filter((one) => /^wikidata-cities(-extra)?-\d/.test(one.path))) {
@@ -190,6 +197,7 @@ ${lines.join(",\n")}
   next = recordFile(next, { path, url: ENDPOINT, read, sha256: sha256(text), note: "Wikidata SPARQL answers: the population statements (P1082) of the city items with their rank, day, method and reference hosts, and the items that are land (an island, an atoll); the queries are in the file" });
   writeManifest(next);
   console.log(`Wrote data-sources/${path}: ${lines.length} of ${list.length} items have a figure (${Math.round(text.length / 1024)} KB).`);
+  if (cached > 0) console.log(`${cached} answers came from .cities-cache, so they may be older than the day written; --fresh asks again.`);
 };
 
 main().catch((error: unknown) => {

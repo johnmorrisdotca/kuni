@@ -2,8 +2,9 @@
 // each subdivision's item is in (P421), into data-sources/wikidata-zones-<day>.json, recorded in sources.json with its
 // SHA-256. Run by hand from a Mac (`node scripts/fetch-zones.ts`), never on a timer, one query at a time; answers are
 // cached in .cities-cache/. Which of the ids a subdivision keeps is decided in scripts/build-data.ts, against zone.tab.
+// `--fresh` empties the cache.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { readManifest, recordFile, ROOT, sha256, SOURCES_DIR, writeManifest } from "./sources.ts";
@@ -28,10 +29,15 @@ const wait = (seconds: number): Promise<void> => new Promise((done) => setTimeou
 const chunks = <T>(list: T[], size: number): T[][] => Array.from({ length: Math.ceil(list.length / size) }, (_, at) => list.slice(at * size, at * size + size));
 
 let asked = 0;
+let cached = 0;
 const ask = async (query: string, tries = 4): Promise<Binding[]> => {
   mkdirSync(CACHE, { recursive: true });
   const file = join(CACHE, `${sha256(query).slice(0, 24)}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  if (existsSync(file)) {
+    cached += 1;
+
+    return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  }
   if (asked > 0) await wait(PAUSE);
   asked += 1;
   const response = await fetch(ENDPOINT, {
@@ -55,6 +61,7 @@ const ask = async (query: string, tries = 4): Promise<Binding[]> => {
 };
 
 const main = async (): Promise<void> => {
+  if (process.argv.includes("--fresh")) rmSync(CACHE, { recursive: true, force: true });
   // The first-level subdivisions kuni lists, from its build (pnpm build first). The path is a variable so the type
   // check, which runs before the build, does not look for the built file.
   const built = "../dist/subdivisions.js";
@@ -88,6 +95,7 @@ ${lines.join(",\n")}
   manifest = recordFile(manifest, { path, url: ENDPOINT, read, sha256: sha256(text), note: "Wikidata SPARQL answers: the IANA ids of the time zones of each first-level subdivision; the query is in the file (CC0)" });
   writeManifest(manifest);
   console.log(`Wrote data-sources/${path}: ${zones.size} of ${listed.length} subdivisions have a zone with an IANA id.`);
+  if (cached > 0) console.log(`${cached} answers came from .cities-cache, so they may be older than the day written; --fresh asks again.`);
 };
 
 main().catch((error: unknown) => {

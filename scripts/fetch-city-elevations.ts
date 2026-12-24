@@ -5,8 +5,9 @@
 // them are cities, and what each keeps of the answer, is decided in scripts/build-data.ts. The time zone (P421) was asked
 // for too on 2026-11-13 and left out: of the first 4,500 items 4 had an IANA id (P6687) on their zone, since a city's
 // zone is the "Pacific Time Zone" item, which names no IANA zone.
+// `--fresh` empties the cache.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { readManifest, readSource, recordFile, ROOT, sha256, SOURCES_DIR, writeManifest } from "./sources.ts";
@@ -32,10 +33,15 @@ const wait = (seconds: number): Promise<void> => new Promise((done) => setTimeou
 const chunks = <T>(list: T[], size: number): T[][] => Array.from({ length: Math.ceil(list.length / size) }, (_, at) => list.slice(at * size, at * size + size));
 
 let asked = 0;
+let cached = 0;
 const ask = async (query: string, tries = 4): Promise<Binding[]> => {
   mkdirSync(CACHE, { recursive: true });
   const file = join(CACHE, `${sha256(query).slice(0, 24)}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  if (existsSync(file)) {
+    cached += 1;
+
+    return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  }
   if (asked > 0) await wait(PAUSE);
   asked += 1;
   const response = await fetch(ENDPOINT, {
@@ -62,6 +68,7 @@ const ask = async (query: string, tries = 4): Promise<Binding[]> => {
 const numberOf = (address: string): number => Number(address.slice(address.lastIndexOf("/") + 2));
 
 const main = async (): Promise<void> => {
+  if (process.argv.includes("--fresh")) rmSync(CACHE, { recursive: true, force: true });
   const manifest = readManifest();
   const items = new Set<number>();
   for (const file of manifest.files.filter((one) => /^wikidata-cities(-extra)?-\d/.test(one.path))) {
@@ -103,6 +110,7 @@ ${elevationLines.join(",\n")}
   next = recordFile(next, { path, url: ENDPOINT, read, sha256: sha256(text), note: "Wikidata SPARQL answers: the elevations (P2044) of the city items; the queries are in the file" });
   writeManifest(next);
   console.log(`Wrote data-sources/${path}: ${elevations.size} of ${list.length} items have an elevation.`);
+  if (cached > 0) console.log(`${cached} answers came from .cities-cache, so they may be older than the day written; --fresh asks again.`);
 };
 
 main().catch((error: unknown) => {

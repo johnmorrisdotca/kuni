@@ -7,8 +7,9 @@
 //      P138 (named after) or P131 (located in) pointing at the city;
 //   3. for those areas, their English label and populations (P1082, best rank, with P585).
 // Which area is a city's own metro is decided by scripts/cities.ts, not here.
+// `--fresh` empties the cache.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { METRO_LINKS } from "./metro-links.ts";
@@ -51,11 +52,16 @@ const qid = (uri: string): string => uri.slice(uri.lastIndexOf("/") + 1);
 const chunks = <T>(list: T[], size: number): T[][] => Array.from({ length: Math.ceil(list.length / size) }, (_, at) => list.slice(at * size, at * size + size));
 
 let asked = 0;
+let cached = 0;
 // One query, from the cache when it was asked before; else asked, and kept. The endpoint's 429 is waited out.
 const ask = async (query: string, tries = 4): Promise<Binding[]> => {
   mkdirSync(CACHE, { recursive: true });
   const file = join(CACHE, `${sha256(query).slice(0, 24)}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  if (existsSync(file)) {
+    cached += 1;
+
+    return JSON.parse(readFileSync(file, "utf8")) as Binding[];
+  }
   if (asked > 0) await wait(PAUSE);
   asked += 1;
   const response = await fetch(ENDPOINT, {
@@ -90,6 +96,7 @@ const ask = async (query: string, tries = 4): Promise<Binding[]> => {
 };
 
 const main = async (): Promise<void> => {
+  if (process.argv.includes("--fresh")) rmSync(CACHE, { recursive: true, force: true });
   const manifest = readManifest();
   const citiesFile = manifest.files.find((file) => file.path.startsWith("wikidata-cities-"));
   if (citiesFile === undefined) throw new Error("No cities snapshot in data-sources/sources.json: run pnpm data:cities first");
@@ -171,6 +178,7 @@ ${areaLines.join(",\n")}
   });
   writeManifest(updated);
   console.log(`Wrote data-sources/${path} (${Math.round(text.length / 1024)} KB).`);
+  if (cached > 0) console.log(`${cached} answers came from .cities-cache, so they may be older than the day written; --fresh asks again.`);
 };
 
 main().catch((error: unknown) => {
