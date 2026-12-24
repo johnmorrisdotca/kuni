@@ -92,8 +92,8 @@
       "gzip": 139,
       "chunks": {
         "count": 1007,
-        "minified": 10487694,
-        "gzip": 3661579,
+        "minified": 10487673,
+        "gzip": 3661574,
         "largestGzip": 208907
       }
     },
@@ -162,9 +162,9 @@
       "gzip": 481,
       "chunks": {
         "count": 401,
-        "minified": 853742,
-        "gzip": 370440,
-        "largestGzip": 42172
+        "minified": 853903,
+        "gzip": 370484,
+        "largestGzip": 42216
       }
     },
     "./element/define": {
@@ -172,9 +172,9 @@
       "gzip": 481,
       "chunks": {
         "count": 401,
-        "minified": 853747,
-        "gzip": 370447,
-        "largestGzip": 42179
+        "minified": 853908,
+        "gzip": 370489,
+        "largestGzip": 42221
       }
     },
     "./picker": {
@@ -182,8 +182,8 @@
       "gzip": 208922,
       "chunks": {
         "count": 455,
-        "minified": 4476430,
-        "gzip": 1496649,
+        "minified": 4476701,
+        "gzip": 1496766,
         "largestGzip": 185155
       }
     },
@@ -192,8 +192,8 @@
       "gzip": 208922,
       "chunks": {
         "count": 455,
-        "minified": 4476435,
-        "gzip": 1496649,
+        "minified": 4476706,
+        "gzip": 1496766,
         "largestGzip": 185155
       }
     },
