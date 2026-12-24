@@ -5,7 +5,7 @@ import { Buffer } from "node:buffer";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, open, tap, type } from "./demo.ts";
+import { at, noSidewaysScroll, open, serve, tap, type } from "./demo.ts";
 
 const VIEWS = ["country/JP", "compare/JP/GB", "table", "groupings/eu", "quiz/capital/4242", "form/JP", "quality"];
 
