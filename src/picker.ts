@@ -142,7 +142,11 @@ export class KuniPicker extends ElementBase {
   set cityIdField(value: string | null | undefined) { write(this, "city-id-field", value); }
   /** The present choice; setting it leaves what `reset` returns to. */
   get value(): KuniPickerValue { return { ...this.#value, cityId: this.#cityId }; }
-  set value(value: Partial<KuniPickerValue> | null | undefined) { void this.#choose(String(value?.country ?? ""), String(value?.state ?? ""), String(value?.city ?? "")); }
+  set value(value: Partial<KuniPickerValue> | null | undefined) {
+    // Nothing given before the first choice leaves the attributes to fill the picker.
+    if ((value ?? null) === null && this.#asking === 0) return;
+    void this.#choose(String(value?.country ?? ""), String(value?.state ?? ""), String(value?.city ?? ""));
+  }
   /** The form the picker is in. */
   get form(): HTMLFormElement | null { return this.#internals?.form ?? null; }
   /** Why the picker is not valid. */

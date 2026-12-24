@@ -318,4 +318,13 @@ describe("the picker element", () => {
     gate.fail = false;
     expect(internals.sent.state).toBe(kept);
   });
+
+  it.each([null, undefined])("shows the attributes when value is %s before it is on the page", async (nothing) => {
+    const made = new Picker();
+    (made as unknown as Fake).setAttribute("country", "CA");
+    made.value = nothing;
+    made.connectedCallback();
+    await vi.waitFor(() => expect(made.getAttribute("data-ready")).toBe("true"));
+    expect(made.country).toBe("CA");
+  });
 });
