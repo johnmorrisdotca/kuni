@@ -146,3 +146,14 @@ for (const [lang, theme] of [["en", "light"], ["ja", "dark"]] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
+
+test("the builder offers the picker with its own import", async ({ page }) => {
+  await serve(page);
+  await page.goto("http://kuni.test/builder.html?lang=en#make=picker&first=CA+US&show=react");
+  await expect(page.locator("#bld-stage kuni-picker")).toHaveAttribute("data-ready", "true", { timeout: 20_000 });
+  const code = page.locator("#bld-embed [part=code]");
+  await expect(code).toContainText('import "@johnmorrisdotca/kuni/picker/define";');
+  await expect(code).toContainText('first="CA US"');
+  await page.locator('#bld-embed button[data-kind="element"]').click();
+  await expect(code).toContainText("dist/picker-define.js");
+});

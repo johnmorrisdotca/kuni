@@ -257,21 +257,29 @@ test("the quiz asks eleven more kinds of question, each from the seed, with a ri
   expect(errors).toEqual([]);
 });
 
-test("the form widget: a country feeds its regions, in either language, a typed name picks the country, and the code is there to copy", async ({ page }) => {
+test("the form view: the picker in either language, a typed name picks the country, and the code is there to copy", async ({ page }) => {
   const errors = await view(page, "form/JP");
-  await expect(page.locator(at("form-region")).locator("option")).toHaveCount(47);
-  await page.locator(at("form-country")).selectOption("CA");
-  await expect(page.locator(at("form-region")).locator("option")).toHaveCount(13);
-  await page.locator(at("form-region")).selectOption("CA-ON");
-  await expect(page.locator(at("form-output"))).toContainText('"region": "CA-ON"');
-  await page.locator(at("form-lang")).locator('[data-lang-widget="ja"]').click();
-  await expect(page.locator(at("form-region"))).toContainText("オンタリオ州");
-  await expect(page.locator(at("form-output"))).toContainText("カナダ");
+  const picker = page.locator(at("form-picker"));
+  await expect(picker.locator("select#state option")).toHaveCount(48);
+  await picker.locator("select#country").selectOption("CA");
+  await expect(picker.locator("select#state option")).toHaveCount(14);
+  await picker.locator("select#state").selectOption("CA-ON");
+  await picker.locator("input#city").fill("Tinytown");
+  await expect(page.locator(at("form-output"))).toContainText('"state": "CA-ON"');
+  await expect(page.locator(at("form-output"))).toContainText('"city": "Tinytown"');
+  await expect(page.locator(at("form-snippet"))).toContainText('<kuni-picker country="CA" state="CA-ON" city="Tinytown"></kuni-picker>');
+  for (const [kind, holds] of [["react", "return <form><kuni-picker"], ["vue", "<template>"], ["svelte", "<form><kuni-picker"], ["angular", "CUSTOM_ELEMENTS_SCHEMA"], ["html", "cdn.jsdelivr.net/npm/@johnmorrisdotca/kuni@1/dist/picker-define.js"]]) {
+    await page.locator(at("form-code")).locator(`[data-value="${kind}"]`).click();
+    await expect(page.locator(at("form-snippet"))).toContainText(holds);
+  }
+  await page.locator(at("form-lang")).locator('[data-value="ja"]').click();
+  await expect(picker.locator("select#state")).toContainText("オンタリオ州");
+  await expect(picker.locator("select#state")).toHaveValue("CA-ON");
   await type(page, "form-typed", "Holland");
-  await expect(page.locator(at("form-country"))).toHaveValue("NL");
+  await expect(picker.locator("select#country")).toHaveValue("NL");
   await expect(page.locator(at("form-typed-answer"))).toContainText("NL");
-  await expect(page.locator(at("form-snippet"))).toContainText("cdn.jsdelivr.net/npm/@johnmorrisdotca/kuni@1");
-  await expect(page.locator(at("form-snippet"))).toContainText('const lang = "ja"');
+  await expect(page.locator(at("form-output"))).toContainText('"country": "NL"');
+  await expect(picker.locator("select#state option")).not.toHaveCount(1);
   const regions = await download(page, "form-downloads-regions", "csv");
   expect(regions.name).toBe("kuni-nl-regions.csv");
   expect(regions.text).toContain("NL-");

@@ -225,8 +225,8 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `quiz_best` | best in a row | 最長連続正解 |
 | `quiz_right_count` | right | 正解数 |
 | `quiz_note` | Map quizzes are Chizu's. The best streak is kept on this device only. | 地図クイズはChizuにあります。最高記録はこの端末にだけ保存されます。 |
-| `title_form` | A country and region form widget | 国と地域を選ぶフォーム部品 |
-| `blurb_form` | The select a sign-up form needs: a country, then its states, provinces or prefectures, in English or Japanese. Copy the code to use it in a page of your own. | 登録フォームに必要な選択欄です。国を選ぶと、その国の州・省・都道府県などが選べます。英語と日本語に対応しています。コードをコピーすれば自分のページで使えます。 |
+| `title_form` | A country, state and city form | 国・州・市を選ぶ入力欄 |
+| `blurb_form` | The three fields an address form needs: a country, its states, provinces or prefectures, and a city or town, in English or Japanese. Copy the code to use it in a page of your own. | 住所の入力に必要な3つの欄です。国、州・省・都道府県、市や町を選びます。英語と日本語に対応しています。コードをコピーすれば自分のページで使えます。 |
 | `help_form_lang` | The widget's own language, which need not be the page's. | フォーム部品の言語です。ページの言語と別に選べます。 |
 | `help_form_typed` | Type a country the way people do (UK, Holland, にほん) and the select follows. | UK、Holland、にほん のように、ふだん使う名前で国名を入力すると、選択欄がその国に切り替わります。 |
 | `form_lang` | Widget language | 部品の言語 |
@@ -238,6 +238,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `form_lists` | The lists | 一覧 |
 | `form_lists_countries` | Every country's code and names: | すべての国のコードと名前： |
 | `form_lists_regions` | This country's regions, with their kinds: | この国の地域と種類： |
+| `form_moving` | Moving from country-state-city | country-state-city からの移行 |
 | `title_quality` | Data quality, in the open | データの品質を公開 |
 | `blurb_quality` | What is known, what is missing and why, and where the sources disagree. Nothing missing is filled with a guess. | 分かっていること、欠けていることとその理由、資料どうしの食い違いを公開しています。欠けている値を推測で埋めることはしません。 |
 | `q_ja_first` | first-level subdivisions with a Japanese name | 日本語名がある第一級行政区画 |

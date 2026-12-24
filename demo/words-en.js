@@ -229,8 +229,8 @@ export const EN = {
   quiz_right_count: "right",
   quiz_note: "Map quizzes are Chizu's. The best streak is kept on this device only.",
   // form
-  title_form: "A country and region form widget",
-  blurb_form: "The select a sign-up form needs: a country, then its states, provinces or prefectures, in English or Japanese. Copy the code to use it in a page of your own.",
+  title_form: "A country, state and city form",
+  blurb_form: "The three fields an address form needs: a country, its states, provinces or prefectures, and a city or town, in English or Japanese. Copy the code to use it in a page of your own.",
   help_form_lang: "The widget's own language, which need not be the page's.",
   help_form_typed: "Type a country the way people do (UK, Holland, にほん) and the select follows.",
   form_lang: "Widget language",
@@ -242,6 +242,7 @@ export const EN = {
   form_lists: "The lists",
   form_lists_countries: "Every country's code and names:",
   form_lists_regions: "This country's regions, with their kinds:",
+  form_moving: "Moving from country-state-city",
   // quality
   title_quality: "Data quality, in the open",
   blurb_quality: "What is known, what is missing and why, and where the sources disagree. Nothing missing is filled with a guess.",

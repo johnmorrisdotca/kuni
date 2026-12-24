@@ -229,8 +229,8 @@ export const JA = {
   quiz_right_count: "正解数",
   quiz_note: "地図クイズはChizuにあります。最高記録はこの端末にだけ保存されます。",
   // form
-  title_form: "国と地域を選ぶフォーム部品",
-  blurb_form: "登録フォームに必要な選択欄です。国を選ぶと、その国の州・省・都道府県などが選べます。英語と日本語に対応しています。コードをコピーすれば自分のページで使えます。",
+  title_form: "国・州・市を選ぶ入力欄",
+  blurb_form: "住所の入力に必要な3つの欄です。国、州・省・都道府県、市や町を選びます。英語と日本語に対応しています。コードをコピーすれば自分のページで使えます。",
   help_form_lang: "フォーム部品の言語です。ページの言語と別に選べます。",
   help_form_typed: "UK、Holland、にほん のように、ふだん使う名前で国名を入力すると、選択欄がその国に切り替わります。",
   form_lang: "部品の言語",
@@ -242,6 +242,7 @@ export const JA = {
   form_lists: "一覧",
   form_lists_countries: "すべての国のコードと名前：",
   form_lists_regions: "この国の地域と種類：",
+  form_moving: "country-state-city からの移行",
   // quality
   title_quality: "データの品質を公開",
   blurb_quality: "分かっていること、欠けていることとその理由、資料どうしの食い違いを公開しています。欠けている値を推測で埋めることはしません。",

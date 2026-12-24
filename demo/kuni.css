@@ -46,7 +46,7 @@
 .view-body { display: grid; gap: 14px; min-width: 0; }
 .view-body > * { min-width: 0; max-width: 100%; }
 .view-body .fam-field { font-size: 1rem; flex: 1 1 12rem; min-width: 0; max-width: 100%; }
-.view-body select.fam-field, .widget select.fam-field { max-width: 26rem; min-height: 44px; appearance: none; -webkit-appearance: none; padding-right: 32px; background-color: var(--surface); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.view-body select.fam-field { max-width: 26rem; min-height: 44px; appearance: none; -webkit-appearance: none; padding-right: 32px; background-color: var(--surface); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .view-body input.fam-field { min-height: 44px; }
 .view-body .fam-label { min-width: 4.2rem; }
 .view-body h3 { margin: 0; font-size: 1rem; }
@@ -125,11 +125,9 @@ a.fam-chip { text-decoration: none; color: inherit; font-weight: 600; }
 .quiz-feedback { min-height: 1.5em; margin: 0; font-weight: 600; }
 .quiz-link { font-size: .78rem; overflow-wrap: anywhere; color: var(--muted); flex: 1 1 14rem; min-width: 0; }
 
-/* The form widget, on the felt. */
-.widget { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
-.widget-field { display: grid; gap: 6px; }
-.widget-field label { font-size: .8rem; letter-spacing: .04em; font-weight: 600; }
-.widget-field .fam-field { width: 100%; max-width: none; color: var(--ink); }
+/* The picker, on the felt; its colours follow the page's theme switch. */
+.widget kuni-picker { color-scheme: inherit !important; --kuni-picker-color: var(--ink); --kuni-picker-background: var(--surface); --kuni-picker-height: 44px; }
+.widget kuni-picker::part(label), .widget kuni-picker::part(hint), .widget kuni-picker::part(status) { color: inherit; }
 pre.snippet, #form-output { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; max-height: 24rem; overflow-y: auto; }
 
 @media (max-width: 520px) {
