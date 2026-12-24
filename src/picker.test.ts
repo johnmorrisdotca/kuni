@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { KuniPicker } from "./picker";
 
-const gate: { held: Promise<unknown> | null; fail: boolean } = { held: null, fail: false };
+const gate: { held: Promise<unknown> | null; fail: boolean; failCities: boolean } = { held: null, fail: false, failCities: false };
 vi.mock("./load", async (actual) => {
   const real = await actual<typeof import("./load")>();
   return {
@@ -11,6 +11,17 @@ vi.mock("./load", async (actual) => {
       if (gate.fail) throw new Error("offline");
       if (code === "CA") await gate.held;
       return real.loadSubdivisions(code);
+    },
+  };
+});
+
+vi.mock("./cities", async (actual) => {
+  const real = await actual<typeof import("./cities")>();
+  return {
+    ...real,
+    citiesOf: async (code: string) => {
+      if (gate.failCities) throw new Error("offline");
+      return real.citiesOf(code);
     },
   };
 });
@@ -221,5 +232,70 @@ describe("the picker element", () => {
     Object.defineProperty(early, "country", { value: "JP", writable: true, configurable: true, enumerable: true });
     early.connectedCallback();
     await vi.waitFor(() => expect(early.country).toBe("JP"));
+  });
+
+  it("keeps a value given before it is on the page, early property or not", async () => {
+    const value = { country: "CA", state: "CA-ON", city: "Toronto" };
+    const made = new Picker();
+    made.value = value;
+    const early = new Picker();
+    Object.defineProperty(early, "value", { value, writable: true, configurable: true, enumerable: true });
+    for (const host of [made, early]) {
+      host.connectedCallback();
+      await vi.waitFor(() => expect(host.value).toEqual({ ...value, cityId: "Q172" }));
+    }
+  });
+
+  it("keeps the stored state when the states cannot be loaded", async () => {
+    gate.fail = true;
+    const { internals } = await mount({ country: "CA", state: "CA-ON", city: "Toronto" });
+    gate.fail = false;
+    expect(internals.sent).toEqual({ country: "CA", state: "CA-ON", city: "Toronto" });
+  });
+
+  it("takes its message back when the cities arrive on a second try", async () => {
+    const { part, told } = await mount({ country: "CA" });
+    const status = () => shadows.get([...shadows.keys()].at(-1)!)!.children.at(-1)!.textContent;
+    gate.failCities = true;
+    part("city").dispatchEvent(new Event("focus"));
+    await vi.waitFor(() => expect(told.some((one) => one.type === "kuni-error")).toBe(true));
+    expect(status()).not.toBe("");
+    gate.failCities = false;
+    part("city").dispatchEvent(new Event("focus"));
+    await vi.waitFor(() => expect(status()).toBe(""));
+  });
+
+  it("finds the city again when the states arrive after the cities", async () => {
+    const { host, part, ready } = await mount();
+    let release: (value?: unknown) => void = () => undefined;
+    gate.held = new Promise((resolve) => { release = resolve; });
+    // There are two Whitehorses, so only the stored state says which it is.
+    host.value = { country: "CA", state: "yt", city: "Whitehorse" };
+    part("city").dispatchEvent(new Event("focus"));
+    await vi.waitFor(() => expect(part("cities").children.length).toBeGreaterThan(0));
+    release();
+    await ready();
+    gate.held = null;
+    expect(host.value).toEqual({ country: "CA", state: "CA-YT", city: "Whitehorse", cityId: "Q2055" });
+  });
+
+  it("takes a value of the wrong type as text", async () => {
+    const { host, ready } = await mount();
+    host.value = { country: "CA", state: 5 as unknown as string, city: 7 as unknown as string };
+    await ready();
+    expect(host.value).toEqual({ country: "CA", state: "", city: "7", cityId: "" });
+  });
+
+  it("does not load again when an attribute is set to what it already shows", async () => {
+    const { host, choose, told, ready } = await mount({ country: "CA", state: "CA-ON" });
+    await choose("city", "Toronto", "input");
+    await vi.waitFor(() => expect(host.cityId).toBe("Q172"));
+    const loads = () => told.filter((one) => one.type === "kuni-load").length;
+    const before = loads();
+    host.city = "Toronto";
+    host.state = "CA-ON";
+    host.country = "CA";
+    await ready();
+    expect([host.getAttribute("data-ready"), loads(), host.cityId]).toEqual(["true", before, "Q172"]);
   });
 });

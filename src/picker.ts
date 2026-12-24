@@ -1,11 +1,10 @@
 /** Three linked fields, country, state and city, as a form element. Safe to import without a DOM. */
 import type { City } from "./city-rows";
+import { ElementBase, languageOf, upgradeProperties } from "./element-base";
 import { countries, country as countryOf } from "./index";
 import { loadSubdivisions } from "./load";
 import { cityState, matchCity, stateCode, statesOf, stateWord, suggestCities } from "./picker-rules";
 import type { Subdivision } from "./types";
-
-const ElementBase: typeof HTMLElement = typeof HTMLElement === "undefined" ? class {} as unknown as typeof HTMLElement : HTMLElement;
 
 /**
  * The picker's fields; the `fields` attribute takes any of them.
@@ -89,9 +88,9 @@ export class KuniPicker extends ElementBase {
   #cities: readonly City[] | null = null;
   #loadingCities: Promise<void> | null = null;
   #asking = 0;
-  #failed = false;
+  // Which list did not arrive; "" while nothing has failed.
+  #failed: "" | "states" | "cities" = "";
   #formDisabled = false;
-  #started = false;
   #parts: { boxes: Record<string, HTMLElement>; labels: Record<string, HTMLElement>; country: HTMLSelectElement; state: HTMLSelectElement; city: HTMLInputElement; options: HTMLElement; hint: HTMLElement; status: HTMLElement } | null = null;
   #watcher: MutationObserver | null = null;
 
@@ -143,7 +142,7 @@ export class KuniPicker extends ElementBase {
   set cityIdField(value: string | null | undefined) { write(this, "city-id-field", value); }
   /** The present choice; setting it leaves what `reset` returns to. */
   get value(): KuniPickerValue { return { ...this.#value, cityId: this.#cityId }; }
-  set value(value: Partial<KuniPickerValue> | null | undefined) { void this.#choose(value?.country ?? "", value?.state ?? "", value?.city ?? ""); }
+  set value(value: Partial<KuniPickerValue> | null | undefined) { void this.#choose(String(value?.country ?? ""), String(value?.state ?? ""), String(value?.city ?? "")); }
   /** The form the picker is in. */
   get form(): HTMLFormElement | null { return this.#internals?.form ?? null; }
   /** Why the picker is not valid. */
@@ -160,20 +159,20 @@ export class KuniPicker extends ElementBase {
   reportValidity(): boolean { return this.#internals?.reportValidity() ?? true; }
 
   connectedCallback(): void {
-    // A property set before the element was registered sits on the instance and hides the class's own.
-    for (const name of PROPERTIES) if (Object.hasOwn(this, name)) {
-      const host = this as unknown as Record<string, unknown>;
-      const value = host[name]; delete host[name]; host[name] = value;
-    }
+    upgradeProperties(this, PROPERTIES);
     this.#build();
     this.#watcher ??= new MutationObserver(() => this.#render());
     this.#watcher.observe(this.ownerDocument.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    if (!this.#started) { this.#started = true; this.formResetCallback(); }
+    // A value given before the picker was on the page stands; otherwise the attributes fill it.
+    if (this.#asking === 0) this.formResetCallback();
     else this.#render();
   }
   disconnectedCallback(): void { this.#watcher?.disconnect(); this.#watcher = null; }
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void {
-    if (!this.#started) return;
+    if (this.#asking === 0) return;
+    // A framework that writes back what the picker just told it must not start the lists loading again.
+    const shown = name === "country" || name === "state" || name === "city" ? this.#value[name] : null;
+    if (this.#failed === "" && shown === (value ?? "")) return;
     if (name === "country") void this.#choose(value ?? "", this.getAttribute("state") ?? "", this.getAttribute("city") ?? "");
     else if (name === "state") void this.#choose(this.#value.country, value ?? "", this.#value.city);
     else if (name === "city") void this.#choose(this.#value.country, this.#value.state, value ?? "");
@@ -190,11 +189,10 @@ export class KuniPicker extends ElementBase {
     this.value = value;
   }
 
-  #language(): "en" | "ja" { return (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang).toLowerCase().startsWith("ja") ? "ja" : "en"; }
   #shows(field: string): boolean { return this.fields.toLowerCase().split(/[\s,]+/).includes(field); }
   #offered(): readonly string[] {
     const allowed = codes(this.countries);
-    const all = countries({ order: this.#language() }).map((one) => one.alpha2 as string);
+    const all = countries({ order: languageOf(this) }).map((one) => one.alpha2 as string);
     return allowed.length === 0 ? all : all.filter((code) => allowed.includes(code));
   }
 
@@ -202,7 +200,7 @@ export class KuniPicker extends ElementBase {
     const found = countryOf(wanted)?.alpha2 ?? "";
     const code = found !== "" && this.#offered().includes(found) ? found : "";
     const ask = ++this.#asking;
-    this.#failed = false;
+    this.#failed = "";
     this.#cities = null; this.#loadingCities = null; this.#cityId = "";
     this.#value = { country: code, state: code === "" ? "" : state.trim(), city };
     this.#list = code === "" ? [] : null;
@@ -210,11 +208,15 @@ export class KuniPicker extends ElementBase {
     this.#render();
     if (code !== "") {
       let list: readonly Subdivision[] = [];
+      let lost = false;
       try { list = (await loadSubdivisions(code)) ?? []; }
-      catch { if (ask === this.#asking) this.#fail(code); }
+      catch { lost = true; if (ask === this.#asking) this.#fail(code, "states"); }
       if (ask !== this.#asking) return;
       this.#list = list;
-      this.#value.state = stateCode(list, this.#value.state);
+      // With no list to check it against, the stored state is kept and sent as it came.
+      if (!lost) this.#value.state = stateCode(list, this.#value.state);
+      // The cities may have arrived first, when no state could yet tell two of a name apart.
+      this.#identify();
       this.#render();
       if (this.#value.city !== "" && this.#shows("city")) await this.#needCities();
       if (ask !== this.#asking) return;
@@ -229,18 +231,20 @@ export class KuniPicker extends ElementBase {
     this.#loadingCities ??= import("./cities.js").then(({ citiesOf }) => citiesOf(code)).then((cities) => {
       if (ask !== this.#asking) return;
       this.#cities = cities ?? [];
-      this.#identify(); this.#suggest(); this.#sync();
+      this.#identify();
+      if (this.#failed === "cities") { this.#failed = ""; this.#render(); }
+      else { this.#suggest(); this.#sync(); }
     }).catch(() => {
       if (ask !== this.#asking) return;
-      this.#loadingCities = null; this.#fail(code);
+      this.#loadingCities = null; this.#fail(code, "cities");
     });
     return this.#loadingCities;
   }
-  #fail(code: string): void { this.#failed = true; this.#render(); this.#tell("kuni-error", { country: code, message: WORDS.en.failed }); }
+  #fail(code: string, list: "states" | "cities"): void { this.#failed = list; this.#render(); this.#tell("kuni-error", { country: code, message: WORDS.en.failed }); }
   #under(): string { return this.#list === null ? "" : cityState(this.#list, this.#value.state); }
   #identify(): void { this.#cityId = this.#cities === null ? "" : matchCity(this.#cities, this.#under(), this.#value.city)?.id ?? ""; }
   #detail(): KuniPickerDetail {
-    const language = this.#language();
+    const language = languageOf(this);
     const state = this.#list?.find((one) => one.code === this.#value.state);
     return { ...this.value, countryName: countryOf(this.#value.country)?.name[language] ?? "", stateName: state === undefined ? "" : state.name[language] ?? state.name.en };
   }
@@ -292,7 +296,7 @@ export class KuniPicker extends ElementBase {
   #changed(): void { this.#tell("change", this.#detail()); }
   #suggest(): void {
     if (this.#parts === null) return;
-    const language = this.#language();
+    const language = languageOf(this);
     const found = this.#cities === null ? [] : suggestCities(this.#cities, this.#under(), this.#value.city);
     this.#parts.options.replaceChildren(...found.map((city) => {
       const option = this.ownerDocument.createElement("option");
@@ -305,7 +309,7 @@ export class KuniPicker extends ElementBase {
   #render(): void {
     const parts = this.#parts;
     if (parts === null) return;
-    const language = this.#language();
+    const language = languageOf(this);
     const words = WORDS[language];
     const disabled = this.disabled || this.#formDisabled;
     this.style.colorScheme = this.theme === "dark" || this.theme === "light" ? this.theme : "light dark";
@@ -332,7 +336,7 @@ export class KuniPicker extends ElementBase {
     if (parts.city.value !== this.#value.city) parts.city.value = this.#value.city;
     for (const [field, control] of [["country", parts.country], ["state", parts.state], ["city", parts.city]] as const) control.setAttribute("aria-required", String(this.required && this.#shows(field)));
     parts.hint.textContent = words.hint;
-    parts.status.textContent = this.#failed ? words.failed : "";
+    parts.status.textContent = this.#failed === "" ? "" : words.failed;
     this.#suggest();
     this.#sync();
   }
@@ -349,7 +353,7 @@ export class KuniPicker extends ElementBase {
       if (this.cityIdField !== null) data.append(this.cityIdField, this.#cityId);
     }
     internals.setFormValue(data, JSON.stringify({ country, state, city }));
-    const words = WORDS[this.#language()];
+    const words = WORDS[languageOf(this)];
     const missing: readonly [string, HTMLElement] | null = !this.required ? null
       : this.#shows("country") && country === "" ? [words.needCountry, parts.country]
       : this.#shows("state") && state === "" && !parts.boxes.state!.hidden ? [words.needState(parts.labels.state!.textContent ?? ""), parts.state]
