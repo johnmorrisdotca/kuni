@@ -23,7 +23,7 @@ export function stateWord(country: string, list: readonly Subdivision[], languag
 export function statesOf(list: readonly Subdivision[], chosen: string, language: "en" | "ja"): readonly Subdivision[] {
   const shown = list.filter((one) => one.level === 1 || one.code === chosen);
   // Japanese names in kanji have no useful collation, so they stay in code order.
-  return language === "ja" ? shown : shown.sort((a, b) => a.name.en.localeCompare(b.name.en, "en"));
+  return language === "ja" ? shown : shown.sort((a, b) => (fold(a.name.en) < fold(b.name.en) ? -1 : 1));
 }
 
 /** A full code ("CA-ON") from a full or short one ("on") that the list holds, or "". */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { citiesOf } from "./cities";
+import { fold } from "./fold";
 import { loadSubdivisions } from "./load";
 import { KUNI_PICKER_FIELDS, definePicker } from "./picker";
 import { cityState, matchCity, stateCode, statesOf, stateWord, suggestCities } from "./picker-rules";
@@ -23,7 +24,8 @@ describe("the picker's states", () => {
     const list = await states("FR");
     const english = statesOf(list, "", "en");
     expect(english.every((one) => one.level === 1)).toBe(true);
-    expect(english.map((one) => one.name.en)).toEqual([...english.map((one) => one.name.en)].sort((a, b) => a.localeCompare(b, "en")));
+    const names = english.map((one) => fold(one.name.en));
+    expect(names).toEqual([...names].sort());
     expect(statesOf(await states("JP"), "", "ja")[0]!.code).toBe("JP-01");
     expect(statesOf(list, "FR-75C", "en").some((one) => one.code === "FR-75C")).toBe(true);
     expect(cityState(list, "FR-75C")).toBe("FR-IDF");
