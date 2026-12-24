@@ -14,6 +14,7 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - The demo's form view and the builder use the picker. / デモのフォームの画面と、コードを作るページで、この入力欄を使えるようにしました。
+- The documentation has a site map for search engines, and the links in the page header stay at the top right. / ドキュメントに検索エンジン向けのサイトマップを付けました。ページ上部のリンクは右上に表示されます。
 
 ## [1.23.0] - 2026-12-22
 
