@@ -198,6 +198,18 @@ interface ScoredPlace {
   level: number;
 }
 
+// A record's names folded, kept: folding every city's names again at each letter typed is most of a search.
+const foldedNames = new WeakMap<object, readonly string[]>();
+const foldedOf = (record: object, names: readonly (string | null | undefined)[]): readonly string[] => {
+  let folded = foldedNames.get(record);
+  if (folded === undefined) {
+    folded = names.flatMap((name) => (name ? [fold(name)] : []));
+    foldedNames.set(record, folded);
+  }
+
+  return folded;
+};
+
 const matchingPlaces = async (text: string, options: SearchPlacesOptions, browse: boolean): Promise<ScoredPlace[]> => {
   const typed = typeof text === "string" ? text.trim() : "";
   const wanted = fold(typed);
@@ -224,9 +236,8 @@ const matchingPlaces = async (text: string, options: SearchPlacesOptions, browse
     let score = wanted === "" || tagged ? 1 : Infinity;
     let length = 0;
     if (wanted !== "") {
-      for (const name of names) {
-        if (!name) continue;
-        const folded = fold(name);
+      // The record is the hit's own: hit.country, hit.city and so on.
+      for (const folded of foldedOf((hit as unknown as Record<PlaceKind, object>)[hit.kind], names)) {
         const at = folded.indexOf(wanted);
         if (at < 0) continue;
         const here = folded === wanted ? 0 : at === 0 ? 2 : folded.includes(` ${wanted}`) ? 3 : 4;

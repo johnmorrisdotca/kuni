@@ -43,7 +43,16 @@ export function cityState(list: readonly Subdivision[], code: string): string {
   return one?.code ?? code;
 }
 
-const namesOf = (city: City): string[] => [city.name.en, city.name.ja, city.name.jaShort, city.name.native].filter((name) => name !== undefined).map(fold);
+// Kept for each city: folding thousands of names again at each letter typed makes the field stutter.
+const folded = new WeakMap<City, readonly string[]>();
+const namesOf = (city: City): readonly string[] => {
+  let names = folded.get(city);
+  if (names === undefined) {
+    names = [city.name.en, city.name.ja, city.name.jaShort, city.name.native].filter((name) => name !== undefined).map(fold);
+    folded.set(city, names);
+  }
+  return names;
+};
 
 /** Up to `limit` cities to suggest, those whose name starts with what was typed first, otherwise the most populous first. */
 export function suggestCities(cities: readonly City[], state: string, typed: string, limit = 100): readonly City[] {
