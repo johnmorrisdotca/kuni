@@ -26,18 +26,27 @@ export const mapSvg = async (code: string, language: "en" | "ja", drawing: Pick<
   return drawChizu(map, { language, tones, colors, box, style: true, featureLayer, features: drawing.capital === false ? [] : ["capitals"] });
 };
 
+// What in CSS can load from outside the drawing: an import, a url() that is not a part of it, image-set, or an escape that hides any of these.
+const loads = (css: string): boolean => /@import|image-set\(|url\((?!\s*["']?#)|\\/i.test(css);
+
 /** The SVG in the text as an element of this page, without scripts, event handlers, or anything that leads out of it; null where the text is not one SVG. */
 export function safeSvg(page: Document, value: string, label: string): SVGElement | null {
   const parsed = new DOMParser().parseFromString(value, "image/svg+xml");
   if (parsed.querySelector("parsererror") || parsed.documentElement.localName !== "svg") return null;
-  const svg = page.importNode(parsed.documentElement, true) as unknown as SVGElement;
+  // Cleaned where it was parsed, which loads nothing: an element brought into the page first may ask for its address at once.
+  const svg = parsed.documentElement as unknown as SVGElement;
   for (const node of svg.querySelectorAll("script,foreignObject,iframe,object,embed,image")) node.remove();
+  // An HTML element inside a drawing loads and styles as it would in the page.
+  for (const node of svg.querySelectorAll("*")) if (node.namespaceURI !== svg.namespaceURI) node.remove();
+  // An animation can give a link back its address after it was taken out.
+  for (const node of svg.querySelectorAll("[attributeName]")) if (/(^|:)href$/i.test(node.getAttribute("attributeName")!.trim())) node.remove();
   for (const node of [svg, ...svg.querySelectorAll("*")]) for (const attr of [...node.attributes]) {
-    if (/^on/i.test(attr.name) || (attr.localName.toLowerCase() === "href" && !attr.value.startsWith("#"))) node.removeAttribute(attr.name);
+    const name = attr.localName.toLowerCase();
+    if (name.startsWith("on") || name === "base" || (name === "href" && !attr.value.startsWith("#")) || loads(attr.value)) node.removeAttributeNode(attr);
   }
   for (const style of svg.querySelectorAll("style")) {
-    if (/@import/i.test(style.textContent ?? "") || [...(style.textContent ?? "").matchAll(/url\(([^)]*)\)/gi)].some((match) => !match[1].trim().replace(/^["']|["']$/g, "").startsWith("#"))) style.remove();
+    if (loads(style.textContent ?? "")) style.remove();
     else style.textContent = (style.textContent ?? "").replaceAll(':root:not([data-theme="light"])', ':host(:not([theme="light"]))').replaceAll(':root[data-theme="dark"]', ':host([theme="dark"])');
   }
-  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label); return svg;
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label); return page.importNode(svg, true);
 }
