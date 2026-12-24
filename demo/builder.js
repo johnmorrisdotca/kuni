@@ -51,7 +51,7 @@ const pick = (id, name, kind, en, ja, extra = {}) => ({ ...row(id, kind, en, ja,
 options.push(
   pick("country", "country", "text", ["Country", "The country chosen at the start, such as CA."], ["国", "最初に選んでおく国です（CAなど）。"]),
   pick("state", "state", "text", ["State", "A saved state or province code, such as CA-ON."], ["州", "保存してある州や県のコードです（CA-ONなど）。"]),
-  pick("city", "city", "text", ["City", "A saved city or town name."], ["市・町", "保存してある市や町の名前です。"]),
+  pick("city", "city", "text", ["City", "A saved city or town name."], ["市区町村", "保存してある市区町村の名前です。"]),
   pick("first", "first", "text", ["Countries at the top", "Country codes listed first, such as CA US."], ["上に出す国", "一覧の上に出す国のコードです（CA USなど）。"]),
   pick("countries", "countries", "text", ["Countries allowed", "Only these country codes are offered."], ["選べる国", "ここに書いた国だけを選べます。"]),
   pick("shown", "fields", "text", ["Fields shown", "Any of country, state and city."], ["表示する欄", "country、state、cityから選びます。"], { default: "country state city" }),

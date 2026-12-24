@@ -168,7 +168,7 @@ Each kind of data has an entry point of its own, so a page carries only what it 
 
 `<kuni-picker>` is three linked fields for a form: the country, its states or provinces, and a city that may be typed when it is not listed. If you use `country-state-city` today, [the moving guide](docs/guides/moving-from-country-state-city.md) has every old call beside the new one, and what Kuni does not have.
 
-`<kuni-picker>` は、フォームで使う連動した3つの欄です。国、州や県、市を選びます。一覧にない市は入力できます。`country-state-city` を使っている場合は、[移行ガイド](docs/guides/ja/moving-from-country-state-city.md)を見てください。古い呼び出しと新しい書き方の対応と、Kuni にないものをまとめています。
+`<kuni-picker>` は、フォームで使う連動した3つの欄です。国、州や県、市を選びます。一覧にない市も入力できます。`country-state-city` を使っている場合は、[移行ガイド](docs/guides/ja/moving-from-country-state-city.md)を見てください。古い呼び出しと新しい書き方の対応と、Kuni にないものをまとめています。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kuni@1/dist/picker-define.js"></script>

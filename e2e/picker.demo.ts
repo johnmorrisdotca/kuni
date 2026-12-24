@@ -135,7 +135,7 @@ for (const [lang, theme] of [["en", "light"], ["ja", "dark"]] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await form(page, `lang="${lang}" theme="${theme}" country="JP" state="JP-13" required`);
     await ready(page);
-    await expect(picker(page).locator("label")).toHaveText(lang === "ja" ? ["国", "都道府県", "市・町"] : ["Country", "Prefecture", "City"]);
+    await expect(picker(page).locator("label")).toHaveText(lang === "ja" ? ["国", "都道府県", "市区町村"] : ["Country", "Prefecture", "City"]);
     if (testInfo.project.name.endsWith("phone")) {
       for (const control of await picker(page).locator("select, input").all()) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }

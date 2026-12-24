@@ -122,7 +122,7 @@ void bootstrapApplication(CountryComponent, { providers: [provideZonelessChangeD
 
 ## 国・州・市の入力欄
 
-`<kuni-picker>` はフォームの中で国・州（都道府県）・市を選ぶ要素です。`@johnmorrisdotca/kuni/picker/define` を読み込みます。フォームを送信すると `country`、`state`、`city` が送られます。選び直されると `change` が発生し、`detail` にコードと名前が入ります。
+`<kuni-picker>` はフォームの中で国・州（都道府県）・市を選ぶ要素です。`@johnmorrisdotca/kuni/picker/define` を読み込みます。フォームを送信すると `country`、`state`、`city` が送られます。選択や入力が変わると `change` が発生し、`detail` にコードと名前が入ります。
 
 ### React
 
