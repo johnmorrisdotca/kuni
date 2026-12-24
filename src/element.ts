@@ -72,6 +72,12 @@ export function readCardColors(text: string | null): Record<string, string> | nu
   return Object.fromEntries(entries);
 }
 const DEFAULT_FIELDS = "name codes flag map capital population area currency";
+const PROPERTIES = ["code", "fields", "theme", "size", "width", "label", "colors", "capital", "options"];
+const PIXELS: Readonly<Record<string, number>> = { small: 240, medium: 360, large: 480 };
+const refusals = {
+  en: { code: "Choose a country code or an ISO subdivision code.", subdivision: "That subdivision code is not in Kuni.", fields: "Choose field names listed by KUNI_CARD_FIELDS.", colors: "Colours must be code:hex-colour pairs." },
+  ja: { code: "国コードか ISO 3166-2 の行政区画コードを指定してください。", subdivision: "その行政区画コードは Kuni にありません。", fields: "項目名は KUNI_CARD_FIELDS にあるものを指定してください。", colors: "地域コードと16進数の色を、コード:色の形式で指定してください。" },
+};
 const labels = {
   en: { name: "Name", codes: "Codes", ioc: "IOC code", flag: "Flag", map: "Map", capital: "Capital or seat", population: "Population", area: "Area", continent: "Continent", subregion: "Subregion", currency: "Currency", languages: "Languages", "calling-code": "Calling code", tld: "Domain", zones: "Time zones" },
   ja: { name: "名前", codes: "国コード", ioc: "IOCコード", flag: "旗", map: "地図", capital: "首都・行政の中心地", population: "人口", area: "面積", continent: "大陸", subregion: "地域", currency: "通貨", languages: "言語", "calling-code": "国番号", tld: "国別ドメイン", zones: "タイムゾーン" },
@@ -154,6 +160,11 @@ export class KuniCard extends ElementBase {
   #scheduled = false;
   #watcher: MutationObserver | null = null;
   connectedCallback(): void {
+    // A property set before the element was registered sits on the instance and hides the class's own.
+    for (const name of PROPERTIES) if (Object.hasOwn(this, name)) {
+      const host = this as unknown as Record<string, unknown>;
+      const value = host[name]; delete host[name]; host[name] = value;
+    }
     this.#root ??= this.attachShadow({ mode: "open" });
     this.#watcher ??= new MutationObserver(() => this.refresh());
     this.#watcher.observe(this.ownerDocument.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -175,7 +186,7 @@ export class KuniCard extends ElementBase {
     const svg = this.ownerDocument.importNode(parsed.documentElement, true) as unknown as SVGElement;
     for (const node of svg.querySelectorAll("script,foreignObject,iframe,object,embed,image")) node.remove();
     for (const node of [svg, ...svg.querySelectorAll("*")]) for (const attr of [...node.attributes]) {
-      if (/^on/i.test(attr.name) || (/^(?:href|xlink:href)$/i.test(attr.name) && !attr.value.startsWith("#"))) node.removeAttribute(attr.name);
+      if (/^on/i.test(attr.name) || (attr.localName.toLowerCase() === "href" && !attr.value.startsWith("#"))) node.removeAttribute(attr.name);
     }
     for (const style of svg.querySelectorAll("style")) {
       if (/@import/i.test(style.textContent ?? "") || [...(style.textContent ?? "").matchAll(/url\(([^)]*)\)/gi)].some((match) => !match[1].trim().replace(/^["']|["']$/g, "").startsWith("#"))) style.remove();
@@ -186,25 +197,26 @@ export class KuniCard extends ElementBase {
   async #draw(): Promise<void> {
     const revision = ++this.#revision; this.removeAttribute("data-ready");
     const code = this.code.trim().toUpperCase().replace(/_/g, "-");
+    const language = (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang).toLowerCase().startsWith("ja") ? "ja" : "en";
     try {
       const parentCode = code.split("-")[0]; const parent = country(parentCode);
-      if (!parent) throw new Error("Choose a country code or an ISO subdivision code.");
+      if (!parent) throw new Error(refusals[language].code);
       const subdivision = code.includes("-") ? (await loadSubdivisions(parent.alpha2))?.find((one) => one.code === code) : null;
-      if (code.includes("-") && !subdivision) throw new Error("That subdivision code is not in Kuni.");
+      if (code.includes("-") && !subdivision) throw new Error(refusals[language].subdivision);
       const one = subdivision ?? parent;
       const fact = subdivision ? (await loadSubdivisionFacts(parent.alpha2))?.find((one) => one.code === code) : facts(parent.alpha2);
       if (!this.isConnected || revision !== this.#revision) return;
-      const language = (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang).toLowerCase().startsWith("ja") ? "ja" : "en";
       const requested = this.fields.split(/[\s,]+/).filter(Boolean);
-      if (requested.some((name) => !KUNI_CARD_FIELDS.includes(name as typeof KUNI_CARD_FIELDS[number]))) throw new Error("Choose field names listed by KUNI_CARD_FIELDS.");
+      if (requested.some((name) => !KUNI_CARD_FIELDS.includes(name as typeof KUNI_CARD_FIELDS[number]))) throw new Error(refusals[language].fields);
       const fields = [...new Set(requested)];
       this.style.colorScheme = this.theme === "dark" || this.theme === "light" ? this.theme : "light dark";
-      const width = Number(this.width); this.style.width = `${this.width !== null && Number.isFinite(width) && width >= 100 ? Math.min(width, 2000) : ({ small: 240, medium: 360, large: 480 }[this.size] ?? 360)}px`;
+      const width = Number(this.width); this.style.width = `${this.width !== null && Number.isFinite(width) && width >= 100 ? Math.min(width, 2000) : (Object.hasOwn(PIXELS, this.size) ? PIXELS[this.size] : 360)}px`;
       const style = this.ownerDocument.createElement("style"); style.textContent = STYLE;
       const name = one.name[language] ?? one.name.en;
       const article = this.#text("article", ""); article.className = "card"; article.setAttribute("aria-label", this.label ?? name);
       this.#root!.replaceChildren(style, article);
       const displayNumber = (value: number | null | undefined, year: number | null | undefined): string => value === null || value === undefined ? "—" : `${String(value).split(".").map((part, index) => index === 0 ? part.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : part).join(".")}${year ? ` (${year})` : ""}`;
+      // The country's capital is in the main record; a subdivision's facts carry its own seat.
       const capital = subdivision ? (fact && "capital" in fact ? fact.capital : null) : parent.capital;
       const values: Record<string, string> = {
         ioc: parent.ioc ?? "—",
@@ -215,11 +227,9 @@ export class KuniCard extends ElementBase {
         continent: continentName(parent.continent, language) ?? "—", subregion: parent.subregion ? subregionName(parent.subregion, language) ?? "—" : "—",
         currency: parent.currency?.join(", ") ?? "—", languages: parent.languages?.join(", ") ?? "—", "calling-code": parent.callingCode ?? "—", tld: parent.tld ? `.${parent.tld}` : "—", zones: parent.zones?.join(", ") ?? "—",
       };
-      // Country capital is in the main country record; subdivision facts carry its own seat.
-      if (!subdivision) values.capital = parent.capital?.[language] ?? parent.capital?.en ?? "—";
       const capitalReading = subdivision && fact && "capital" in fact ? fact.capital?.reading : undefined;
       const colors = this.hasAttribute("colors") ? readCardColors(this.colors) : this.#options.colors ?? {};
-      if (colors === null) throw new Error(language === "ja" ? "地域コードと16進数の色を、コード:色の形式で指定してください。" : "Colours must be code:hex-colour pairs.");
+      if (colors === null) throw new Error(refusals[language].colors);
       const artwork: Promise<void>[] = [];
       for (const field of fields) {
         if (field === "name") {
