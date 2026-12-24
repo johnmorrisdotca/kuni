@@ -12,10 +12,10 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
-- `<kuni-picker>` keeps a value given before it is on the page, keeps a saved state when the states cannot be loaded, takes its error message back when a second try works, finds the city's id when the states arrive after the cities, takes a number in `value` as text, and no longer loads again when an attribute is set to what it already shows. / `<kuni-picker>` は、ページに置く前に指定した値を保持します。州の一覧を読み込めなくても保存済みの州を保持し、再試行に成功するとエラー表示を消します。州の一覧が市より後に届いても市の id が分かるようになりました。`value` の数値は文字列として扱い、表示中と同じ値を属性に設定しても読み込み直しません。
-- `<kuni-card>`: a property set before the element was registered takes effect, a link in a host's SVG is removed whatever prefix it is written with, and a Japanese card refuses in Japanese. / `<kuni-card>` は、要素の登録前に設定したプロパティが反映されるようになりました。渡された SVG のリンクは、接頭辞に関係なく取り除きます。日本語のカードではエラーも日本語で表示します。
-- `searchPlaces` with a kind that is not one passes it over instead of throwing. / `searchPlaces` は、`kinds` に存在しない種類を指定してもエラーにならず、その指定を無視します。
-- The demo opens an address with an unknown view or a stray `%`, and a shared quiz link gives the same choices however fast it is opened. / デモは、存在しない画面名や単独の `%` を含むアドレスでも開きます。共有したクイズのリンクは、すばやく開き直しても同じ選択肢になります。
+- `<kuni-picker>` keeps a value that was set before it was added to the page, and keeps a saved state when the list of states cannot be loaded. Its error message goes away when a second try works. It finds the city's id when the states arrive after the cities. A number in `value` is read as text, and setting an attribute to the value already shown no longer loads the lists again. / `<kuni-picker>` は、ページに置く前に指定した値を保持します。州や県の一覧を読み込めなくても保存済みの州や県の値を保持し、再試行に成功するとエラー表示を消します。州や県の一覧が市より後に届いても市の id が分かるようになりました。`value` の数値は文字列として扱い、表示中と同じ値を属性に設定しても読み込み直しません。
+- `<kuni-card>` uses properties that were set before the element was registered. Links in an SVG that the page supplies are removed, whatever namespace prefix they are written with. A Japanese card shows its error messages in Japanese. / `<kuni-card>` は、要素の登録前に設定したプロパティが反映されるようになりました。ページ側が渡した SVG のリンクは、名前空間の接頭辞がどう書かれていても取り除きます。日本語のカードではエラーメッセージも日本語になります。
+- `searchPlaces` ignores an unknown kind in `kinds` instead of throwing. / `searchPlaces` は、`kinds` に存在しない種類を指定してもエラーにならず、その指定を無視します。
+- The demo opens an address with an unknown view or a stray `%`, and a shared quiz link gives the same choices even when it is opened again quickly. / デモは、存在しない画面名や単独の `%` を含むアドレスでも開きます。共有したクイズのリンクは、すばやく開き直しても同じ選択肢になります。
 
 ## [1.24.0] - 2026-12-25
 
