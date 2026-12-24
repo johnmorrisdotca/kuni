@@ -71,6 +71,12 @@ describe("the picker's city field", () => {
     expect(matchCity(cities, "", "Springfield")).toBeNull();
     expect(matchCity(cities, "US-IL", "Springfield")?.subdivision).toBe("US-IL");
   });
+
+  it("does not guess between two cities of one name in one state", async () => {
+    const cities = (await citiesOf("CN"))!;
+    expect(cities.filter((city) => city.subdivision === "CN-GD" && city.name.en === "Chang'an Town")).toHaveLength(2);
+    expect(matchCity(cities, "CN-GD", "Chang'an Town")).toBeNull();
+  });
 });
 
 describe("the picker's entry", () => {

@@ -70,7 +70,7 @@ export function matchCity(cities: readonly City[], state: string, typed: string)
   const found = cities.filter((city) => namesOf(city).includes(wanted));
   if (state === "") return found.length === 1 ? found[0]! : null;
   const inside = found.filter((city) => city.subdivision === state);
-  if (inside.length > 0) return inside[0]!;
+  if (inside.length > 0) return inside.length === 1 ? inside[0]! : null;
   const unfiled = found.filter((city) => city.subdivision === null);
   return unfiled.length === 1 ? unfiled[0]! : null;
 }
