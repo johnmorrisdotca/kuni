@@ -366,7 +366,7 @@ ${lines.join(",\n")}
   mkdirSync(SOURCES_DIR, { recursive: true });
   let manifest = readManifest();
   const path = `wikidata-cities-${read}.json`;
-  for (const old of manifest.files.filter((file) => file.path.startsWith("wikidata-cities-") && file.path !== path)) {
+  for (const old of manifest.files.filter((file) => /^wikidata-cities-\d/.test(file.path) && file.path !== path)) {
     rmSync(join(SOURCES_DIR, old.path), { force: true });
     manifest = { files: manifest.files.filter((file) => file.path !== old.path) };
   }
