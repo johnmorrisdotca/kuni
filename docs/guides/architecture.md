@@ -14,9 +14,6 @@ src/
 ├── picker.ts              the country, state and city picker
 ├── picker-define.ts       register the picker element
 ├── picker-rules.ts        the state list, its word and city matching for the picker
-├── picker.ts              the country, state and city picker
-├── picker-define.ts       register the picker element
-├── picker-rules.ts        the picker's state word and city matching
 ├── index.ts            the main entry: the countries and their lookups
 ├── codes.ts            the "/codes" entry: the codes alone
 ├── subdivisions.ts     the "/subdivisions" entry: every subdivision and its lookups

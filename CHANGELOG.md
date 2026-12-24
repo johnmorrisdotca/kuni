@@ -6,6 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `<kuni-picker>`, three linked fields for a form (country, state or province, and city), as `/picker` and `/picker/define`. A town that is not listed can be typed. It submits with the form, takes part in `required` and `reset`, and works in English and Japanese. / `<kuni-picker>` を追加しました（`/picker`、`/picker/define`）。国、州や県、市の連動した3つの欄です。一覧にない町も入力できます。フォームと一緒に送信でき、`required` と `reset` に対応します。英語と日本語で使えます。
+- A guide, [Moving from country-state-city](docs/guides/moving-from-country-state-city.md): what is gained and missing, every old call beside the new one, and how to convert saved state codes. / ガイド「[country-state-city からの移行](docs/guides/ja/moving-from-country-state-city.md)」を追加しました。良くなる点と足りない点、古い呼び出しと新しい書き方の対応、保存済みの州コードの変換方法をまとめています。
+
+### Changed
+
+- The demo's form view and the builder use the picker. / デモのフォームの画面と、コードを作るページで、この入力欄を使えるようにしました。
+
 ## [1.23.0] - 2026-12-22
 
 ### Added
