@@ -27,3 +27,5 @@ header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; 
 }
 @media (max-width: 359px) { header nav a { padding: 0 2px; font-size: .8rem; } }
 @media (max-width: 339px) { header nav { min-height: 7.5rem; align-content: flex-start; } }
+header .name a { white-space: nowrap; }
+@media (max-width: 479px) { header nav { column-gap: 3px; } header nav a { padding: 0 2px; } }
