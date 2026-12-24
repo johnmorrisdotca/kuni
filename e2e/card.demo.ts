@@ -59,3 +59,12 @@ test("nothing in a host's SVG can bring a link back, run or load from outside", 
   expect(markup).toContain('attributeName="fill"');
   expect(asked).toEqual([]);
 });
+
+test("a size that is not one is drawn at the medium width", async ({ page }) => {
+  await card(page, 'code="JP" fields="name" size="toString"');
+  await page.evaluate(async () => {
+    const url = "/dist/element-define.js";
+    await import(url);
+  });
+  await expect(page.locator("kuni-card")).toHaveAttribute("style", /width: 360px/);
+});

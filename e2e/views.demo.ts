@@ -323,3 +323,48 @@ test("an address that names no view, or holds a stray percent sign, still opens 
   }
   expect(errors).toEqual([]);
 });
+
+test("a shared quiz link gives the same choices when it is opened again before the cities are in", async ({ page }) => {
+  // With the lists filled twice, seed 2 is one of those that offer other cities.
+  const choices = page.locator(at("quiz-choices"));
+  const go = (hash: string) => page.evaluate((to) => { location.hash = to; }, hash);
+  const errors = await view(page, "quiz/capital/1");
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("http://kuni.test/dist/cities/1m.js", async (route) => { await held; await route.fallback(); });
+  const wanted = page.waitForRequest("http://kuni.test/dist/cities/1m.js");
+  await go("#/quiz/largest-city/5");
+  await wanted;
+  await go("#/quiz/largest-city/2");
+  await expect(page).toHaveURL(/largest-city\/2$/);
+  release();
+  await expect(page.locator(at("quiz-link"))).toContainText("largest-city/2");
+  const raced = await choices.textContent();
+  await page.reload();
+  await page.waitForSelector('main[data-view-ready="true"]');
+  await expect(page.locator(at("quiz-link"))).toContainText("largest-city/2");
+  expect(await choices.textContent()).toBe(raced);
+  expect(errors).toEqual([]);
+});
+
+test("the data quality view asks again after a download that failed", async ({ page }) => {
+  await serve(page);
+  let failed = false;
+  await page.route("http://kuni.test/quality.json", async (route) => {
+    if (failed) return route.fallback();
+    failed = true;
+    return route.abort();
+  });
+  await page.goto("http://kuni.test/index.html#/quality");
+  await expect.poll(() => failed).toBe(true);
+  await page.evaluate(() => { location.hash = "#/lookup"; });
+  await page.evaluate(() => { location.hash = "#/quality"; });
+  await expect(page.locator(at("quality-bodies"))).toContainText("NATO");
+});
+
+test("the form's code holds no backtick or dollar sign of what was typed", async ({ page }) => {
+  await view(page, "form/JP");
+  await page.locator(`${at("form-picker")} input`).fill("a`b$c");
+  await page.locator(at("form-code")).locator('[data-value="angular"]').click();
+  await expect(page.locator(at("form-snippet"))).toContainText('city="a&#96;b&#36;c"');
+});
