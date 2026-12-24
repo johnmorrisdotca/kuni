@@ -311,4 +311,11 @@ describe("the picker element", () => {
     await vi.waitFor(() => expect(part("cities").children.length).toBeGreaterThan(0));
     expect(status()).not.toBe("");
   });
+
+  it.each([["on", "CA-ON"], [" ca_on ", "CA-ON"], ["CA-ON", "CA-ON"], ["US-banana", ""], ["US-WA", ""], ["Ontario", ""], ["", ""]])("holds the state %j, unchecked, only in the form of a code", async (state, kept) => {
+    gate.fail = true;
+    const { internals } = await mount({ country: "CA", state });
+    gate.fail = false;
+    expect(internals.sent.state).toBe(kept);
+  });
 });

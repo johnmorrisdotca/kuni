@@ -26,9 +26,18 @@ export function statesOf(list: readonly Subdivision[], chosen: string, language:
   return language === "ja" ? shown : shown.sort((a, b) => (fold(a.name.en) < fold(b.name.en) ? -1 : 1));
 }
 
+const asCode = (wanted: string): string => wanted.trim().toUpperCase().replace(/_/g, "-");
+
+/** With no list to check it against: a full or short code of the country in the form ISO 3166-2 writes, or "". */
+export function stateForm(country: string, wanted: string): string {
+  const text = asCode(wanted);
+  const full = text.includes("-") ? text : `${country}-${text}`;
+  return new RegExp(`^${country}-[A-Z0-9]{1,3}$`).test(full) ? full : "";
+}
+
 /** A full code ("CA-ON") from a full or short one ("on") that the list holds, or "". */
 export function stateCode(list: readonly Subdivision[], wanted: string): string {
-  const text = wanted.trim().toUpperCase().replace(/_/g, "-");
+  const text = asCode(wanted);
   if (text === "") return "";
   return list.find((one) => one.code === text || one.shortCode === text)?.code ?? "";
 }

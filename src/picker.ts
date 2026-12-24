@@ -3,7 +3,7 @@ import type { City } from "./city-rows";
 import { ElementBase, languageOf, upgradeProperties } from "./element-base";
 import { countries, country as countryOf } from "./index";
 import { loadSubdivisions } from "./load";
-import { cityState, matchCity, stateCode, statesOf, stateWord, suggestCities } from "./picker-rules";
+import { cityState, matchCity, stateCode, stateForm, statesOf, stateWord, suggestCities } from "./picker-rules";
 import type { Subdivision } from "./types";
 
 /**
@@ -213,8 +213,7 @@ export class KuniPicker extends ElementBase {
       catch { lost = true; if (ask === this.#asking) this.#fail(code, "states"); }
       if (ask !== this.#asking) return;
       this.#list = list;
-      // With no list to check it against, the stored state is kept and sent as it came.
-      if (!lost) this.#value.state = stateCode(list, this.#value.state);
+      this.#value.state = lost ? stateForm(code, this.#value.state) : stateCode(list, this.#value.state);
       // The cities may have arrived first, when no state could yet tell two of a name apart.
       this.#identify();
       this.#render();
