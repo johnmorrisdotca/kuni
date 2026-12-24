@@ -155,7 +155,7 @@ describe("the picker element", () => {
     const { host, box, choose } = await mount({ required: "" });
     expect([host.checkValidity(), host.validationMessage]).toEqual([false, "Choose a country."]);
     await choose("country", "CA");
-    expect(host.validationMessage).toBe("Choose a value: Province");
+    expect(host.validationMessage).toBe("Choose the province.");
     await choose("state", "CA-ON");
     expect(host.validationMessage).toBe("Enter a city or town.");
     await choose("city", "Tinytown", "input");

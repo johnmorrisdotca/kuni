@@ -3,7 +3,7 @@ import type { City } from "./city-rows";
 import { fold } from "./fold";
 import type { Subdivision } from "./types";
 
-const SUFFIXES = ["州", "県", "省", "郡", "区", "市", "府", "道"];
+const SUFFIXES = ["州", "県", "省", "郡", "教区", "区", "市", "府", "道"];
 const WORDS = { en: "Region", ja: "地域" };
 
 /** The country's own word for its first level: "Province", 州. Japan's four kinds of prefecture are named together. */
@@ -11,9 +11,9 @@ export function stateWord(country: string, list: readonly Subdivision[], languag
   if (country === "JP") return language === "ja" ? "都道府県" : "Prefecture";
   const counts = new Map<string, number>();
   for (const one of list) if (one.level === 1 && one.type !== null) counts.set(one.type, (counts.get(one.type) ?? 0) + 1);
-  const type = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
-  // The United Kingdom's first level is "countries", which would give a form two fields called Country.
-  if (type === undefined || type === "country") return WORDS[language];
+  const [type, count = 0] = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0] ?? [];
+  // The United Kingdom's first level is "countries" and South Korea's mostly "cities", which would give a form two fields of one name.
+  if (type === undefined || type === "country" || type === "city" || count * 2 <= list.filter((one) => one.level === 1).length) return WORDS[language];
   if (language === "en") return type.charAt(0).toUpperCase() + type.slice(1).replace(/-/g, " ");
   const names = list.filter((one) => one.level === 1 && one.type === type).map((one) => one.name.ja);
   return SUFFIXES.find((end) => names.every((name) => name?.endsWith(end))) ?? WORDS.ja;

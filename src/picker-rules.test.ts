@@ -18,6 +18,11 @@ describe("the picker's states", () => {
     expect(stateWord("GB", await states("GB"), "en")).toBe("Region");
     expect(stateWord("SG", await states("SG"), "en")).toBe("Region");
     expect(stateWord("FR", [], "ja")).toBe("地域");
+    expect(stateWord("AD", await states("AD"), "ja")).toBe("教区");
+    for (const code of ["KR", "HU", "MT", "TV", "GE"]) {
+      expect(stateWord(code, await states(code), "en")).toBe("Region");
+      expect(stateWord(code, await states(code), "ja")).toBe("地域");
+    }
   });
 
   it("are the first level, by name in English and in code order in Japanese, keeping a stored deeper code", async () => {

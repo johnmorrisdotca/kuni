@@ -52,8 +52,8 @@ export interface KuniPickerDetail extends KuniPickerValue {
 }
 
 const WORDS = {
-  en: { country: "Country", city: "City", choose: "Choose…", loading: "Loading…", hint: "You can type a town that is not listed.", needCountry: "Choose a country.", needState: "Choose a value: ", needCity: "Enter a city or town.", failed: "The list could not be loaded. Reload the page to try again." },
-  ja: { country: "国", city: "市・町", choose: "選択してください", loading: "読み込み中…", hint: "一覧にない町も入力できます。", needCountry: "国を選んでください。", needState: "選んでください：", needCity: "市・町を入力してください。", failed: "一覧を読み込めませんでした。ページを再読み込みしてください。" },
+  en: { country: "Country", city: "City", choose: "Choose…", loading: "Loading…", hint: "You can type a town that is not listed.", needCountry: "Choose a country.", needState: (word: string) => `Choose the ${word.toLowerCase()}.`, needCity: "Enter a city or town.", failed: "The list could not be loaded. Reload the page to try again." },
+  ja: { country: "国", city: "市区町村", choose: "選択してください", loading: "読み込み中…", hint: "一覧にない市区町村も入力できます。", needCountry: "国を選んでください。", needState: (word: string) => `${word}を選んでください。`, needCity: "市区町村を入力してください。", failed: "一覧を読み込めませんでした。ページを再読み込みしてください。" },
 };
 
 const codes = (text: string | null): string[] => (text ?? "").split(/[\s,]+/).filter(Boolean).map((code) => code.toUpperCase());
@@ -352,7 +352,7 @@ export class KuniPicker extends ElementBase {
     const words = WORDS[this.#language()];
     const missing: readonly [string, HTMLElement] | null = !this.required ? null
       : this.#shows("country") && country === "" ? [words.needCountry, parts.country]
-      : this.#shows("state") && state === "" && !parts.boxes.state!.hidden ? [`${words.needState}${parts.labels.state!.textContent}`, parts.state]
+      : this.#shows("state") && state === "" && !parts.boxes.state!.hidden ? [words.needState(parts.labels.state!.textContent ?? ""), parts.state]
       : this.#shows("city") && city.trim() === "" ? [words.needCity, parts.city]
       : null;
     if (missing === null) internals.setValidity({});
