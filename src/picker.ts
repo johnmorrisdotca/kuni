@@ -52,8 +52,8 @@ export interface KuniPickerDetail extends KuniPickerValue {
 }
 
 const WORDS = {
-  en: { country: "Country", city: "City", choose: "Choose…", loading: "Loading…", hint: "You can type a town that is not listed.", needCountry: "Choose a country.", needState: "Choose a value: ", needCity: "Enter a city or town.", failed: "The list could not be loaded. Choose the country again." },
-  ja: { country: "国", city: "市・町", choose: "選択してください", loading: "読み込み中…", hint: "一覧にない町も入力できます。", needCountry: "国を選んでください。", needState: "選んでください：", needCity: "市・町を入力してください。", failed: "一覧を読み込めませんでした。もう一度国を選んでください。" },
+  en: { country: "Country", city: "City", choose: "Choose…", loading: "Loading…", hint: "You can type a town that is not listed.", needCountry: "Choose a country.", needState: "Choose a value: ", needCity: "Enter a city or town.", failed: "The list could not be loaded. Reload the page to try again." },
+  ja: { country: "国", city: "市・町", choose: "選択してください", loading: "読み込み中…", hint: "一覧にない町も入力できます。", needCountry: "国を選んでください。", needState: "選んでください：", needCity: "市・町を入力してください。", failed: "一覧を読み込めませんでした。ページを再読み込みしてください。" },
 };
 
 const codes = (text: string | null): string[] => (text ?? "").split(/[\s,]+/).filter(Boolean).map((code) => code.toUpperCase());
@@ -273,7 +273,7 @@ export class KuniPicker extends ElementBase {
     const style = make("style"); style.textContent = STYLE;
     root.append(style, grid, status);
     this.#parts = { boxes, labels, country, state, city, options, hint, status };
-    country.addEventListener("change", () => { void this.#choose(country.value, "", "").then(() => this.#changed()); this.#changed(); });
+    country.addEventListener("change", () => { void this.#choose(country.value, "", ""); this.#changed(); });
     state.addEventListener("change", () => {
       const listed = this.#cityId;
       this.#value.state = state.value;
@@ -284,7 +284,8 @@ export class KuniPicker extends ElementBase {
     });
     city.addEventListener("focus", () => { void this.#needCities(); });
     city.addEventListener("input", () => { this.#value.city = city.value; this.#identify(); this.#suggest(); this.#sync(); void this.#needCities(); });
-    city.addEventListener("change", () => this.#changed());
+    // Told once the country's cities are in, so that a listed city's id is with it.
+    city.addEventListener("change", () => { const ask = this.#asking; void this.#needCities().then(() => { if (ask === this.#asking) this.#changed(); }); });
     // A field in a shadow root does not submit the form around it on Enter.
     city.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) this.form?.requestSubmit(); });
   }
