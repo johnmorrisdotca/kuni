@@ -254,7 +254,7 @@ export type { NamedSubdivision, NameSource, SubdivisionNames, SubdivisionNamesLa
 
 // The one code the example's name means inside its country, as subdivisionByName will say it.
 function names2(_language: string, rows: Map<string, Candidate>, name: string, code: string): string | null {
-  const same = [...rows].filter(([other, one]) => other.startsWith(code.slice(0, 2) + "-") && key(one.name) === key(name)).map(([other]) => other);
+  const same = [...rows].filter(([other, one]) => other.startsWith(`${code.slice(0, 2)}-`) && key(one.name) === key(name)).map(([other]) => other);
 
   return same.length === 1 ? same[0]! : null;
 }

@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules are in the order of the page's panels, and those compared name different tables. */
 /* Kuni's own look, after family.css: a panel for each lookup, its answer, and the call that made it. */
 :root { --intro-room: 14rem; --intro-room-wide: 7rem; }
 .lookups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px; align-items: start; }
@@ -126,6 +127,7 @@ a.fam-chip { text-decoration: none; color: inherit; font-weight: 600; }
 .quiz-link { font-size: .78rem; overflow-wrap: anywhere; color: var(--muted); flex: 1 1 14rem; min-width: 0; }
 
 /* The picker, on the felt; its colours follow the page's theme switch. */
+/* biome-ignore lint/complexity/noImportantStyles: the picker sets its own color-scheme on the element, which only !important outranks. */
 .widget kuni-picker { color-scheme: inherit !important; --kuni-picker-color: var(--ink); --kuni-picker-background: var(--surface); --kuni-picker-height: 44px; }
 .widget kuni-picker::part(label), .widget kuni-picker::part(hint), .widget kuni-picker::part(status) { color: var(--felt-ink); }
 pre.snippet, #form-output { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; max-height: 24rem; overflow-y: auto; }
@@ -144,6 +146,7 @@ pre.snippet, #form-output { white-space: pre-wrap; overflow-wrap: anywhere; font
   .big-flag { font-size: 2.4rem; }
   .country-title h3 { font-size: 1.3rem; }
 }
+/* biome-ignore lint/complexity/noImportantStyles: a choice for less motion outranks every rule that asks for smooth scrolling. */
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; }

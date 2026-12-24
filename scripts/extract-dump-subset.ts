@@ -69,7 +69,7 @@ const main = async (): Promise<void> => {
       const end = data.indexOf(10, from);
       if (end === -1) break;
       read += 1;
-      if (head.length < 6000) head += data.toString("utf8", from, end) + "\n";
+      if (head.length < 6000) head += `${data.toString("utf8", from, end)}\n`;
       if (data.compare(prefix, 0, prefix.length, from, from + prefix.length) === 0) {
         let id = 0;
         let at = from + prefix.length;

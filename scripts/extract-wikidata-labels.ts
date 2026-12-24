@@ -54,7 +54,7 @@ const main = async (): Promise<void> => {
   const file = join(SOURCES_DIR, `wikidata-labels-${dayOfDump}.json`);
   writeFileSync(
     file,
-    JSON.stringify(
+    `${JSON.stringify(
       {
         source: "https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2",
         licence: "CC0-1.0 (Wikidata's structured data, https://www.wikidata.org/wiki/Wikidata:Licensing)",
@@ -66,7 +66,7 @@ const main = async (): Promise<void> => {
       },
       null,
       0,
-    ).replace(/"labels":\{/, '"labels":{\n').replace(/\},"Q/g, '},\n"Q') + "\n",
+    ).replace(/"labels":\{/, '"labels":{\n').replace(/\},"Q/g, '},\n"Q')}\n`,
   );
   const count = (language: string): number => Object.values(sorted).filter((one) => one[language] !== undefined).length;
   console.log(`${Object.keys(sorted).length} items have a label; ${LABEL_LANGUAGES.map((language) => `${language} ${count(language)}`).join(", ")}`);

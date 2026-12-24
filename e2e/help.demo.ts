@@ -22,7 +22,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
     if (await row.isVisible()) {
       const shown = await row.evaluate((el) => {
         const line = el.classList.contains("fam-seg") || el.hasAttribute("data-help-after") ? el.nextElementSibling : el.querySelector(":scope > .fam-help");
-        return line !== null && line.classList.contains("fam-help") && window.getComputedStyle(line).display !== "none" && line.textContent!.length > 10;
+        return line?.classList.contains("fam-help") && window.getComputedStyle(line).display !== "none" && line.textContent!.length > 10;
       });
       expect(shown).toBe(true);
     }

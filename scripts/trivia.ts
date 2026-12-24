@@ -178,7 +178,7 @@ const buildTrivia = (inputs: TriviaInputs): { records: TriviaRecord[]; doc: stri
     "| --- | --- | --- | --- | --- |",
     ...figureRows,
     "",
-    "Sources: " + [...new Set(Object.values(LARGEST_CITY_FIGURES).flatMap((fix) => (fix.source === undefined ? [] : [fix.source])))].join("; ") + ".",
+    `Sources: ${[...new Set(Object.values(LARGEST_CITY_FIGURES).flatMap((fix) => (fix.source === undefined ? [] : [fix.source])))].join("; ")}.`,
     "",
     `### The largest place is not among kuni's cities, ${Object.keys(LARGEST_CITY_ELSEWHERE).length}`,
     "",

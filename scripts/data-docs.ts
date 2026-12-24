@@ -27,7 +27,7 @@ export function documentDataSource(source: string): string {
       edits.push({start: expression.getStart(parsed), end: expression.end, value: `console.log(${expression.getText(parsed)})`});
     }
     for (const edit of edits.sort((left, right) => right.start-left.start)) code = code.slice(0,edit.start)+edit.value+code.slice(edit.end);
-    return begin+code.split("\n").map((line) => ` *${line ? " "+line : ""}`).join("\n")+end;
+    return begin+code.split("\n").map((line) => ` *${line ? ` ${line}` : ""}`).join("\n")+end;
   });
 }
 
