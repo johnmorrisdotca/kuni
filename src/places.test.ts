@@ -211,3 +211,9 @@ describe("cityNamesOf", () => {
   });
 });
 
+describe("a kind that is not one", () => {
+  it("is passed over, a name every object has included", async () => {
+    const kinds = ["constructor", "toString"] as unknown as ["city"];
+    await expect(searchPlaces("x", { kinds, tag: "city" })).resolves.toEqual([]);
+  });
+});

@@ -210,8 +210,9 @@ const matchingPlaces = async (text: string, options: SearchPlacesOptions, browse
   const fromStart = options.match === "start";
   const kinds = (options.kinds ?? (Object.keys(KIND_TAGS) as PlaceKind[])).filter((kind) => {
     if (inCountry !== null && kind !== "city" && kind !== "subdivision") return false;
+    if (!Object.hasOwn(KIND_TAGS, kind)) return false;
     const tags = KIND_TAGS[kind];
-    if (tags === undefined || (filter !== undefined && !filter.some((id) => tags.has(id)))) return false;
+    if ((filter !== undefined && !filter.some((id) => tags.has(id)))) return false;
     return options.kinds !== undefined || filter !== undefined || (browse && wanted === "")
       || kind === "country" || kind === "city" || [...(queryTags ?? [])].some((id) => tags.has(id));
   });
