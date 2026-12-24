@@ -30,7 +30,7 @@ Stay with country-state-city if you need people to pick a village from a list or
 
 ## The picker
 
-Save this as an HTML file, or paste the script and the tag into a page. This address works from the first Kuni release that includes the picker.
+Save this as an HTML file, or paste the script and the tag into a page.
 
 ```html
 <!doctype html>
