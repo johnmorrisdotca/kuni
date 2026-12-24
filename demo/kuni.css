@@ -151,5 +151,3 @@ pre.snippet, #form-output { white-space: pre-wrap; overflow-wrap: anywhere; font
 header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; }
 /* The words get the room of the longer language, so the header is the same height in English and Japanese. */
 @media (min-width: 700px) and (max-width: 799px) { header .intro { min-height: 8.25rem; } }
-header .name a { white-space: nowrap; }
-@media (max-width: 479px) { header nav { column-gap: 3px; } header nav a { padding: 0 2px; } }
