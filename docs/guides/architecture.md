@@ -10,6 +10,8 @@ description: Read the complete original source tree and generation boundaries.
 ```text
 src/
 ├── element.ts             country and subdivision cards
+├── element-artwork.ts     the card's flag and map, and what is taken out of an SVG
+├── element-base.ts        what both elements need of a page
 ├── element-define.ts      register the card element
 ├── picker.ts              the country, state and city picker
 ├── picker-define.ts       register the picker element
