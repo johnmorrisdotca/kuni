@@ -3,7 +3,7 @@
 Written by `pnpm data` (scripts/build-data.ts); do not edit by hand.
 
 For 4313 subdivisions both Unicode CLDR 48.2.0 and Wikidata (snapshot `wikidata-2026-10-09.json`) have a Japanese
-name. For 226 of them the two are not the same name once case, width, kana and punctuation are folded away. The
+name. For 225 of them the two are not the same name once case, width, kana and punctuation are folded away. The
 package keeps CLDR's name (after the bracket rule in [name-rules.md](name-rules.md)), except for the overridden names
 under Resolved. This list is for a reader of Japanese to judge which is right; most of the differences are a
 type word one source adds (州, 県, 地域圏) or a different spelling of a foreign name in katakana.
@@ -226,14 +226,13 @@ The names below were reviewed by a strong reader of Japanese, not a native one, 
 | --- | --- | --- | --- |
 | CI-ZZ | Zanzan | ザンザン州 | ザンザン地方 |
 
-## Cuba (CU), 4
+## Cuba (CU), 3
 
 | Code | English | CLDR (kept) | Wikidata |
 | --- | --- | --- | --- |
 | CU-03 | Havana | ハバナ | ラ・アバーナ州 |
 | CU-06 | Cienfuegos | シエンフエーゴス州 | シエンフエゴス州 |
 | CU-13 | Santiago de Cuba | サンティアーゴ・デ・クーバ州 | サンティアゴ・デ・クーバ州 |
-| CU-14 | Guantánamo | グァンタナモ州 | グアンタナモ州 |
 
 ## Czechia (CZ), 1
 
