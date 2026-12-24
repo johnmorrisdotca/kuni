@@ -20,6 +20,8 @@ import { join } from "node:path";
 import { refreshDataDocs, writeDocumentedFile } from "./data-docs.ts";
 
 import { CONTINENTS, SUBDIVISION_TYPES } from "../src/types.ts";
+// The folding the package's lookups use, here to find duplicates and agreements.
+import { foldKey as key } from "../src/fold.ts";
 import type { PlaceTagId } from "../src/tags.ts";
 import type { SubdivisionType } from "../src/types.ts";
 import { countryTags, expandTags, subdivisionTags } from "./place-tags.ts";
@@ -159,20 +161,6 @@ const tidy = (text: string): string =>
     .replace(/[\uff10-\uff19\uff21-\uff3a\uff41-\uff5a]/g, (wide) => String.fromCharCode(wide.charCodeAt(0) - 0xfee0))
     .replace(/[\u3000\s]+/g, " ")
     .trim();
-
-// The same folding the package's lookups use (src/fold.ts), here to find duplicates and agreements.
-const fold = (text: string): string =>
-  text
-    .normalize("NFKC")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, (mark) => (mark === "\u3099" || mark === "\u309a" ? mark : ""))
-    .normalize("NFC")
-    .replace(/[\u30a1-\u30f6]/g, (katakana) => String.fromCharCode(katakana.charCodeAt(0) - 0x60))
-    .replace(/['\u2018\u2019`]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-const key = (text: string): string => fold(text).replace(/ /g, "");
 
 const unescapeXml = (text: string): string =>
   text
