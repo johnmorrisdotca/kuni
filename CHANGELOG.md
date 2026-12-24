@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-25
+
 ### Added
 
 - `<kuni-picker>`, three linked fields for a form (country, state or province, and city), as `/picker` and `/picker/define`. A town that is not listed can be typed. It submits with the form, takes part in `required` and `reset`, and works in English and Japanese. / `<kuni-picker>` を追加しました（`/picker`、`/picker/define`）。国、州や県、市の連動した3つの欄です。一覧にない町も入力できます。フォームと一緒に送信でき、`required` と `reset` に対応します。英語と日本語で使えます。

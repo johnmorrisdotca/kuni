@@ -8,6 +8,6 @@
  * console.log(`kuni ${VERSION}`);
  * ```
  */
-const VERSION = "1.23.0";
+const VERSION = "1.24.0";
 
 export { VERSION };
