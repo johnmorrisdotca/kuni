@@ -19,7 +19,12 @@ const EMBEDS = ["embed/"];
 test("every page the build wrote has a title, a description, the header and the credit line", () => {
   const pages = readdirSync("site").filter((file) => file.endsWith(".html") && file !== "api.html");
   expect(pages).toEqual(expect.arrayContaining(PAGES.map((one) => one.path)));
-  for (const name of pages) expect(pageProblems(readFileSync(`site/${name}`, "utf8")), name).toEqual([]);
+  for (const name of pages) {
+    const html = readFileSync(`site/${name}`, "utf8");
+    expect(pageProblems(html), name).toEqual(["no <kazoku-page-credits>: credit the page's data, or link to where it is credited"]);
+    expect(html).toContain('<footer class="fam-foot">');
+    expect(html).toContain(`href="${NOTICE}"`);
+  }
   for (const path of EMBEDS)
     expect(pageProblems(readFileSync(`site/${path}index.html`, "utf8"), { embed: true }), path).toEqual([]);
 });
@@ -37,7 +42,7 @@ for (const lang of ["en", "ja"] as const) {
       await expect(header).toContainText(what);
       await expect(header.getByRole("link").first()).toBeVisible();
       await expect(page).toHaveTitle(lang === "ja" ? `${name}：${what}` : `${name}: ${what}`);
-      const credits = page.locator("kazoku-page-credits");
+      const credits = page.locator("footer.fam-foot");
       await expect(credits).toBeVisible();
       await expect(credits).toContainText(
         "This does not constitute an endorsement by Statistics Canada of this product.",
@@ -45,7 +50,7 @@ for (const lang of ["en", "ja"] as const) {
       await expect(credits).toContainText(
         "OECD (2026), Functional urban areas: population by age and sex, OECD Data Explorer, https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_FUA_DEMO@DF_AGE_SEX (accessed on 2026-11-11).",
       );
-      await expect(credits.getByRole("link")).toHaveAttribute("href", NOTICE);
+      await expect(credits.locator(`a[href="${NOTICE}"]`)).toHaveAttribute("href", NOTICE);
       // once the map has drawn, nothing runs off the side of the page
       await expect
         .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))

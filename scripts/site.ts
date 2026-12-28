@@ -8,7 +8,7 @@ import { build } from "esbuild";
 
 import { BUILDER_DESCRIPTION, EMBED_CREDITS, FRAME_CREDITS, FRAME_TEXTS, INDEX_DESCRIPTION, NOTICE } from "./page-frame.ts";
 import { FACT_GAPS } from "./facts-config.ts";
-import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const { capitalCities } = await import(new URL("../dist/cities/capitals.js", import.meta.url).href) as typeof import("../src/cities/capitals.ts");
@@ -102,7 +102,7 @@ const panels = [
 // The views beside "Look up", each a tab with its own address; views/<name>.js draws each into its body.
 const VIEW_NAMES = ["lookup", "country", "compare", "table", "groupings", "quiz", "form", "quality"];
 const tabs = `<nav class="views" aria-label="Views" data-say-label="views" data-testid="views">
-        ${VIEW_NAMES.map((name) => `<a href="#/${name}" data-view-link="${name}" data-say="tab_${name}"></a>`).join("\n        ")}
+        ${VIEW_NAMES.map((name) => `<a href="#/${name}" class="fam-chip" data-view-link="${name}" data-say="tab_${name}"></a>`).join("\n        ")}
       </nav>`;
 const view = (name: string) => `<section class="view fam-panels" data-view="${name}" aria-labelledby="view-${name}-title" data-testid="view-${name}" hidden>
         <div class="fam-panel">
@@ -124,21 +124,21 @@ const pageParts: Record<string, string> = {
   }),
   icon: ICON,
   header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
-  tabs,
+  viewsNav: tabs,
   lookups: panels.join("\n      "),
   views: VIEW_NAMES.filter((name) => name !== "lookup").map(view).join("\n      "),
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: FRAME_CREDITS.en, creditsJa: FRAME_CREDITS.ja, creditsHref: NOTICE }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 // The family's page frame on each page (kazoku-ui's page-frame): one line saying what the page is, with a way home, and the
 // data's credit line above the footer; its words are scripts/page-frame.ts.
-const FRAME_CREDITS_HTML = pageCreditsHtml(FRAME_CREDITS, { href: NOTICE });
+
 /** A page's <!--frame:header--> and <!--frame:credits--> filled with its frame. */
 const framed = (html: string, file: keyof typeof FRAME_TEXTS) =>
-  html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", FRAME_CREDITS_HTML);
-const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: string) => pageParts[key]), "index.html");
+  html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", pageParts.footer);
+const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: string) => pageParts[key] ?? _match), "index.html");
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -186,7 +186,7 @@ await build({
   minify: true,
   logLevel: "silent",
 });
-writeFileSync("site/index.html", page);
+writeFileSync("site/index.html", withFamilyTabs(page, { id, docs: "docs/index.html", api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
@@ -277,6 +277,6 @@ writeFileSync("site/family-embed-builder.js", `export const FAMILY_EMBED_BUILDER
 const builderParts: Record<string, string> = {
   head: familyHead({ id, title: pageTitle(FRAME_TEXTS["builder.html"].en), description: BUILDER_DESCRIPTION }),
   builderHeader: familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
-  unreviewed: familyUnreviewed({ id }), footer: familyFooter({ id }), script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
+  unreviewed: familyUnreviewed({ id }), footer: familyFooter({ id, credits: FRAME_CREDITS.en, creditsJa: FRAME_CREDITS.ja, creditsHref: NOTICE }), script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: string) => builderParts[key]), "builder.html"));

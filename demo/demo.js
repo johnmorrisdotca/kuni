@@ -197,6 +197,12 @@ const VIEWS = {
 let showing = "";
 
 async function route() {
+  const hash = location.hash.slice(1);
+  if (["browse", "works", "more", "use"].includes(hash)) return;
+  if (hash.startsWith("/") && $("lookup").hidden) {
+    $("tab-lookup").click();
+    history.replaceState(history.state, "", "#" + hash);
+  }
   const [, name = "lookup", ...rest] = (location.hash.replace(/^#\/?/, "/") || "/").split("/");
   const view = Object.hasOwn(VIEWS, name) ? name : "lookup";
   let asked = rest.length === 0 ? undefined : rest.join("/");
@@ -226,6 +232,9 @@ async function route() {
 }
 
 function fillExamples() {
+  $("countries").replaceChildren(...countries({ order: language.lang }).map((one) =>
+    el("a", { class: "fam-chip", href: `#/country/${one.alpha2}` }, `${one.flag} ${one.name[language.lang]} · ${one.alpha2}`),
+  ));
   for (const [name, panel] of Object.entries(PANELS)) {
     $(`${name}-examples`).replaceChildren(
       ...panel.examples.map((example) => {
@@ -255,7 +264,9 @@ function press() {
 }
 
 async function render() {
-  document.querySelector('[data-say="pageDocs"]')?.setAttribute("href",language.lang==="ja"?"docs/ja/index.html":"docs/index.html");
+  for (const link of document.querySelectorAll('header a[data-say="pageDocs"]')) {
+    link.href = language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
   language.say();
   fillCountries();
   find();
@@ -290,6 +301,9 @@ for (const button of $("list-level").querySelectorAll("button")) {
 fillExamples();
 setUpSearch();
 window.addEventListener("hashchange", () => route());
+document.addEventListener("family-tab", (event) => {
+  if (event.detail.tab === "lookup" && location.hash === "#lookup") void route();
+});
 await render();
 await route();
 document.querySelector("main").dataset.ready = "true";

@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kuni",
-  "version": "1.24.1",
+  "version": "1.24.2",
   "description": "Kuni 国 — Countries, states and provinces: ISO 3166 codes and English/Japanese names, subdivisions, country facts and groupings, typed lookups, on-demand country data and an optional card. Zero dependencies.",
   "keywords": [
     "countries",
@@ -4941,7 +4941,7 @@
     "data:elevations": "node scripts/fetch-city-elevations.ts",
     "data:populations": "node scripts/fetch-city-populations.ts",
     "data:record-ids": "node scripts/build-data.ts --record-ids",
-    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site",
+    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site && kazoku-parts site",
     "test:demo": "pnpm site && kazoku-docs-site build && playwright test",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.ts",
     "docs:make": "node scripts/docs-resources.ts && node scripts/docs.ts",
@@ -4960,7 +4960,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/chizu": "2.4.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.18.0",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
     "@playwright/test": "^1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.0.0",

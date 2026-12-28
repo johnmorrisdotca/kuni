@@ -2,7 +2,9 @@
 export const EN = {
   pageDocs: "Docs",
   pageApi: "API",
-  pitch: "Every country and its states, provinces and prefectures, with ISO 3166 codes and names in English and Japanese. Type in any panel and the answer appears, from the package's own data.",
+  namesSource: "Country names come from Unicode CLDR. The package also lists local names and other names you may know.",
+  codesSource: "The country and subdivision codes follow ISO 3166. Try a two-letter code such as JP to open Japan.",
+  pitch: "Find countries, states and provinces by their English or Japanese names or ISO 3166 codes.",
   name: "Kuni (国) is Japanese for “country”, and also for the region somebody comes from.",
   nameLink: "About the name",
   input: "Type",
