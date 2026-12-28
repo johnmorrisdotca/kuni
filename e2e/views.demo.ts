@@ -25,6 +25,16 @@ async function download(page: Page, box: string, kind: string) {
   return { name: file.suggestedFilename(), text: Buffer.concat(chunks).toString("utf8") };
 }
 
+test("a country in Browse opens its own view and keeps the address", async ({ page }) => {
+  const errors = await open(page, "?lang=en");
+  await page.locator("#tab-browse").click();
+  await page.locator('#countries a[href="#/country/JP"]').click();
+  await expect(page.locator("#lookup")).toBeVisible();
+  await expect(page.locator('[data-view="country"]')).toBeVisible();
+  await expect(page).toHaveURL(/#\/country\/JP$/);
+  expect(errors).toEqual([]);
+});
+
 test("the tabs open each view at its own address, and the address opens the view", async ({ page }, testInfo) => {
   const errors = await open(page, "?lang=en");
   await expect(page.locator(at("view-lookup"))).toBeVisible();

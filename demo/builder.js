@@ -9,11 +9,11 @@ import "./kazoku-embed-panel.js";
 const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,pageDocs:"Docs",pageApi: "API",
-    pitch: "Choose a country or subdivision and its fields, preview the card, and copy the code for your page.",
+    pitch: "Preview a country card and copy its code.",
     name: "Kuni means country in Japanese.",
     nameLink: "About the name",
     foot: "The setup is in the link. No personal data is stored.",
-    toGallery: "The country tables",
+    toGallery: "Demo",
     makerCard: "A country card",
     makerCardSays: "Names and dated facts from Kuni, flags from Hata, maps from Chizu.",
     copyLink: "Copy a link to this card",
@@ -22,11 +22,11 @@ const words = {
   },
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,pageDocs:"ドキュメント",pageApi:"API",
-    pitch: "国や行政区画と表示する項目を選び、カードを確認して、ページに埋め込むコードをコピーできます。",
+    pitch: "国のカードを確認して、コードをコピーできます。",
     name: "「国」は英語のcountryに当たる日本語です。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。個人情報は保存しません。",
-    toGallery: "国の一覧",
+    toGallery: "デモ",
     makerCard: "国のカード",
     makerCardSays: "国名、年つきの統計値、Hataの旗、Chizuの地図を表示します。",
     copyLink: "このカードへのリンクをコピー",
@@ -97,7 +97,9 @@ mounted = builder.mount({ words, language: () => page, initial: { card: { code: 
 } });
 
 function docsLink() {
-  document.querySelector('[data-say="pageDocs"]')?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header a[data-say="pageDocs"]')) {
+    link.href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
   // the panel's docs link, the embed guide in the page's language
   document.getElementById("bld-embed")?.setAttribute("docs-href", page.lang === "ja" ? "docs/ja/guides/country-card-and-embeds.html" : "docs/guides/country-card-and-embeds.html");
 }

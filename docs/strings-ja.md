@@ -9,7 +9,9 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | --- | --- | --- |
 | `pageDocs` | Docs | ドキュメント |
 | `pageApi` | API | API |
-| `pitch` | Every country and its states, provinces and prefectures, with ISO 3166 codes and names in English and Japanese. Type in any panel and the answer appears, from the package's own data. | 世界の国と、その州・県・省などの行政区画を、ISO 3166 のコードと英語・日本語の名前で調べられます。どのパネルも、入力するとパッケージ自身のデータからすぐに結果を表示します。 |
+| `namesSource` | Country names come from Unicode CLDR. The package also lists local names and other names you may know. | 国名はUnicode CLDRから取っています。現地での呼び名や、よく使われる別名も載せています。 |
+| `codesSource` | The country and subdivision codes follow ISO 3166. Try a two-letter code such as JP to open Japan. | 国や地域のコードはISO 3166に沿っています。日本を調べるには、二文字のコード「JP」を入力してみてください。 |
+| `pitch` | Find countries, states and provinces by their English or Japanese names or ISO 3166 codes. | 国や州、県を英語や日本語の名前、またはISO 3166のコードで検索できます。 |
 | `name` | Kuni (国) is Japanese for “country”, and also for the region somebody comes from. | 「国（くに）」は国家のことであり、生まれ育った土地のことでもあります。 |
 | `nameLink` | About the name | 名前について |
 | `input` | Type | 入力 |
