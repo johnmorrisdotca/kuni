@@ -64,8 +64,8 @@ describe("subdivision-names/<language>: the data", () => {
       const text = xml(file);
       for (const one of names.subdivisionsOf("JP").filter((each) => each.source.source === "cldr")) {
         const lower = one.code.toLowerCase().replace("-", "");
-        expect(text, `${file} ${one.code}`).toContain(`type="${lower}"`);
-        expect(text, `${file} ${one.code}`).toContain(`>${one.name}</subdivision>`);
+        const element = text.match(new RegExp(`<subdivision type="${lower}"[^>]*>([^<]*)</subdivision>`));
+        expect(element?.[1], `${file} ${one.code}`).toBe(one.name);
       }
     }
   });

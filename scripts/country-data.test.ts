@@ -87,7 +87,7 @@ describe("country data generation from the committed sources", () => {
       expect(byCode.get(code)).toMatchObject({ status: "disputed", sovereign: null });
     }
     const report = doc.join("\n");
-    expect(report).toMatch(/\*\*EH\*\*.*Morocco and the Sahrawi Arab Democratic Republic/);
+    expect(report).toMatch(/\*\*EH\*\*.*Morocco and Sahrawi Arab Democratic Republic/);
     expect(report).toMatch(/\*\*TW\*\*.*limited recognition.*People's Republic of China/);
     expect(report).toMatch(/\*\*XK\*\*.*limited recognition.*Kosovo and Metohija/);
   });
