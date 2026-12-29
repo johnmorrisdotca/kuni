@@ -328,7 +328,7 @@ Not every place has every value. [Limits and coverage](docs/guides/limits.md) co
 
 [Disputed places](docs/guides/disputed-places.md) explains why Kuni lists Crimea under Ukraine while Chizu draws it in Russia by default. It compares the codes, UN positions and maps for seven places.
 
-[領有権などが争われている地域](docs/guides/ja/disputed-places.md)では、Kuni がクリミアをウクライナの行政区画に載せ、Chizu が標準の地図でロシアに含めて描く理由を説明します。7つの地域について、コード、国連の立場、地図での表示を比べます。
+[領有権などが争われている地域](docs/guides/ja/disputed-places.md)では、Kuni がクリミアをウクライナの行政区画に載せ、Chizu が標準の地図でロシア側に描く理由を説明します。7つの地域について、コード、国連の立場、地図での表示を比べます。
 
 ## Accessibility / アクセシビリティ
 

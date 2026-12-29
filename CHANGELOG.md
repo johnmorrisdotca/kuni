@@ -13,7 +13,7 @@ All notable changes to this project are written here. The format follows
 - Look up subdivision names in Portuguese, Arabic and Russian with `/subdivision-names/pt`, `/subdivision-names/ar` and `/subdivision-names/ru`. Each entry uses CLDR 48.2 and returns `null` for missing names.
 - ポルトガル語、アラビア語、ロシア語の行政区画名を、`/subdivision-names/pt`、`/subdivision-names/ar`、`/subdivision-names/ru` で調べられます。CLDR 48.2 を使い、名前がない場合は `null` を返します。
 - The country record for the Caribbean Netherlands (`BQ`) now describes its three special municipalities in English and Japanese. The status report explains the disputes over Taiwan and Kosovo.
-- カリブ・オランダ（`BQ`）の国データに、3つの特別自治体を示す英語と日本語の区分を追加しました。地位の一覧に、台湾とコソボが争われている理由も記しました。
+- カリブ・オランダ（`BQ`）の国データに、3つの特別自治体を示す英語と日本語の区分を追加しました。地位の一覧には、台湾とコソボの地位をめぐる争いについての説明も加えました。
 - A new guide, [Disputed places](docs/guides/disputed-places.md), compares Kuni’s entries, ISO codes, UN positions and Chizu’s maps for seven places.
 - 新しいガイド「[領有権などが争われている地域](docs/guides/ja/disputed-places.md)」では、7つの地域について、Kuni の一覧、ISO のコード、国連の扱い、Chizu の地図での表示を比べます。
 
