@@ -74,6 +74,56 @@ describe("the README", () => {
 });
 
 describe("the other documents", () => {
+  it("lists the disputed places with Kuni's names and codes in both guides", () => {
+    for (const lang of ["en", "ja"] as const) {
+      const file = `docs/guides/${lang === "ja" ? "ja/" : ""}disputed-places.md`;
+      expect(readme).toContain(`(${file})`);
+      const guide = readFileSync(file, "utf8");
+      const sections = guide.split("\n### ").slice(1);
+      expect(sections).toHaveLength(7);
+      for (const section of sections) {
+        expect(section, file).toContain("Chizu");
+        expect(section, file).toContain(lang === "en" ? "UN" : "国連");
+        expect(section, file).toContain("ISO 3166");
+      }
+      const countryName = (code: string) => main.country(code)!.name[lang];
+      const subdivisionName = (code: string) => subdivisions.subdivision(code)!.name[lang];
+      const pairs = lang === "en" ? [
+        `${countryName("XK")} separately as \`XK\``,
+        `${countryName("EH")} separately from Morocco under the ISO 3166-1 code \`EH\``,
+        `\`PS\` ${countryName("PS")}`,
+        `${countryName("TW")} as \`TW\` in the country list`,
+        `Among China's provinces, it lists ${subdivisionName("CN-TW")} as \`CN-TW\``,
+        `\`UA-43\` is the ${subdivisionName("UA-43")}`,
+        `\`UA-40\` is ${subdivisionName("UA-40")}`,
+        `${subdivisionName("JP-01")} as \`JP-01\``,
+        `${subdivisionName("RU-SAK")} as \`RU-SAK\``,
+        `${subdivisionName("IN-JK")} (\`IN-JK\`)`,
+        `${subdivisionName("IN-LA")} (\`IN-LA\`)`,
+        `${subdivisionName("PK-JK")} (\`PK-JK\`)`,
+        `${subdivisionName("PK-GB")} (\`PK-GB\`)`,
+      ] : [
+        `${countryName("XK")}を \`XK\` として`,
+        `${countryName("EH")}をモロッコと分けて、ISO 3166-1 のコード \`EH\``,
+        `\`PS\` の名前は${countryName("PS")}`,
+        `国の一覧に \`TW\` として${countryName("TW")}を`,
+        `中国の省の一覧に \`CN-TW\` として${subdivisionName("CN-TW")}を`,
+        `\`UA-43\` は${subdivisionName("UA-43")}`,
+        `\`UA-40\` は${subdivisionName("UA-40")}`,
+        `${subdivisionName("JP-01")}を \`JP-01\``,
+        `${subdivisionName("RU-SAK")}を \`RU-SAK\``,
+        `${subdivisionName("IN-JK")}（\`IN-JK\`）`,
+        `${subdivisionName("IN-LA")}（\`IN-LA\`）`,
+        `${subdivisionName("PK-JK")}（\`PK-JK\`）`,
+        `${subdivisionName("PK-GB")}（\`PK-GB\`）`,
+      ];
+      for (const pair of pairs) expect(guide, file).toContain(pair);
+      for (const code of ["XK", "EH", "PS", "TW"]) {
+        expect(guide, file).toContain(`\`${main.country(code)!.status}\``);
+      }
+    }
+  });
+
   it("say the version package.json says, and keep it under Unreleased in the changelog until it is released", () => {
     expect(main.VERSION).toBe(pkg.version);
     const log = readFileSync("CHANGELOG.md", "utf8");

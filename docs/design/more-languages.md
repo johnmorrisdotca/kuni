@@ -16,9 +16,11 @@ French and Korean were added afterwards, to complete the eight-language set (Eng
 - **A name must pass `checkName`** (`scripts/subdivision-names-config.ts`): no unbalanced brackets or quotes, at least one Han ideograph for Chinese, and no character that belongs only to the other script or to the Japanese form of a character (県, 関, 広, 沢). A name that fails is left out and listed in the review document with the reason. CLDR's own `zh` file gives 2,199 names in Traditional characters, and these are left out of `zh-Hans`, not converted.
 - **Search folds as the language's country names do** (`foldFor` from `names.ts`), with spaces removed so `baden wurttemberg` finds `Baden-Württemberg`.
 
+Portuguese, Arabic and Russian use CLDR 48.2 alone. A subdivision without a name in that language returns `null`.
+
 ## How the data is fetched
 
-- CLDR: six raw files (`es`, `de`, `zh`, `zh_Hant`, then `fr` and `ko`) from `unicode-org/cldr` at `release-48-2`, fetched by `scripts/fetch-more-languages.ts` with a pause of at least 1.2 seconds between requests, robots.txt read first, a descriptive User-Agent, the files cached outside the repository (`~/.cache/kuni-data`), their SHA-256 in `data-sources/sources.json`, and every request in `data-sources/requests-<day>.log`.
+- CLDR: nine files (`es`, `de`, `zh`, `zh_Hant`, `fr`, `ko`, `pt`, `ar` and `ru`) from `unicode-org/cldr` at `release-48-2`, fetched by `scripts/fetch-more-languages.ts` with a pause of at least 1.2 seconds between requests, robots.txt read first, a descriptive User-Agent, the files cached outside the repository (`~/.cache/kuni-data`), their SHA-256 in `data-sources/sources.json`, and every request in `data-sources/requests-<day>.log`.
 - Wikidata: `query.wikidata.org/robots.txt` disallows `/sparql` and `www.wikidata.org/robots.txt` disallows `/w/` and `/api/`, so neither is called. The truthy dump (`dumps.wikimedia.org`, one file, no robots disallow) is about 40 GB compressed, so it is never stored: `scripts/extract-dump-subset.ts` streams it (curl, with a Range request to resume) through `bzip2 -dc` into a filter that keeps every triple of the 11,550 items kuni already holds, in `~/.cache/kuni-data/dump-subset-<day>.nt`. `scripts/extract-wikidata-labels.ts` then reads the es, de and zh labels from that subset. The same subset is what MODULES-1599 rebuilds the 2026-10 snapshots from, so the dump is read once for both.
 
 ## What a native reader should check

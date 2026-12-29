@@ -29,7 +29,7 @@ description: すべてのエントリーポイントの公開しているもの�
 | `@johnmorrisdotca/kuni/reserved` | `reservedPlace`、`reservedPlaces`、`RESERVED_KINDS`、`RESERVED_READ` と、型 `ReservedPlace`、`ReservedKind`、`ReservedPlacesOptions` |
 | `@johnmorrisdotca/kuni/cities` | `citySet`、`loadCities`、`citiesOf`、`cityById`、`CITY_TIERS` と、型 `City`、`CityAt`、`CitySet`、`CitySource`、`CityTier`、`NearestOptions` |
 | `@johnmorrisdotca/kuni/names/fr`, `@johnmorrisdotca/kuni/names/es`, `@johnmorrisdotca/kuni/names/de`, `@johnmorrisdotca/kuni/names/zh-Hans`, `@johnmorrisdotca/kuni/names/zh-Hant`, `@johnmorrisdotca/kuni/names/ko`, `@johnmorrisdotca/kuni/names/pt`, `@johnmorrisdotca/kuni/names/ar`, `@johnmorrisdotca/kuni/names/ru` | それぞれ：`names`（デフォルトエクスポートでもあります）と `countryName`、`countryVariants`、`countryByName`、`countries`、`fold`、型 `Names`、`NamedCountry`、`NamesLanguage`、`NamesListOptions`、`NamesNameOptions` |
-| `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko` | それぞれ：`names`（デフォルトエクスポートでもあります）と `subdivisionName`、`subdivisionNameSource`、`subdivisionsByName`、`subdivisionByName`、`subdivisionsOf`、`count`、`fold`、型 `SubdivisionNames`、`NamedSubdivision`、`NameSource`、`SubdivisionNamesLanguage`、`SubdivisionNamesSearchOptions` |
+| `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko`, `@johnmorrisdotca/kuni/subdivision-names/pt`, `@johnmorrisdotca/kuni/subdivision-names/ar`, `@johnmorrisdotca/kuni/subdivision-names/ru` | それぞれ：`names`（デフォルトエクスポートでもあります）と `subdivisionName`、`subdivisionNameSource`、`subdivisionsByName`、`subdivisionByName`、`subdivisionsOf`、`count`、`fold`、型 `SubdivisionNames`、`NamedSubdivision`、`NameSource`、`SubdivisionNamesLanguage`、`SubdivisionNamesSearchOptions` |
 | `@johnmorrisdotca/kuni/places` | `continents`、`countriesOf`、`searchPlaces`、`placeFacets`、`placeTagsMatching`、`TAGS`、`cityNamesOf` と、型 `CityName`、`PlaceContinent`、`PlaceFacets`、`PlaceHit`、`PlaceKind`、`PlaceTag`、`PlaceTagId`、`SearchPlacesOptions` |
 | `@johnmorrisdotca/kuni/cities/capitals` | `capitalCities`, `CITIES_READ` |
 | `@johnmorrisdotca/kuni/cities/1m` | `cities1m`, `CITIES_READ` |
@@ -40,6 +40,7 @@ description: すべてのエントリーポイントの公開しているもの�
 国の形：
 
 ```ts
+import type { CountryStatus } from "@johnmorrisdotca/kuni";
 import type { SubdivisionType } from "@johnmorrisdotca/kuni/subdivisions";
 
 interface Country {
@@ -61,6 +62,9 @@ interface Country {
   languages?: string[];           // ["ja"]
   subdivisionType?: SubdivisionType;   // "prefecture"
   aliases?: string[];             // other names it goes by
+  status: CountryStatus;
+  sovereign?: string;
+  type?: { en: string; ja: string | null };
 }
 ```
 

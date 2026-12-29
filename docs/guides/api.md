@@ -29,7 +29,7 @@ The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every
 | `@johnmorrisdotca/kuni/reserved` | `reservedPlace`, `reservedPlaces`, `RESERVED_KINDS`, `RESERVED_READ`, and the types `ReservedPlace`, `ReservedKind` and `ReservedPlacesOptions` |
 | `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities`, `citiesOf`, `cityById`, `CITY_TIERS`, and the types `City`, `CityAt`, `CitySet`, `CitySource`, `CityTier` and `NearestOptions` |
 | `@johnmorrisdotca/kuni/names/fr`, `@johnmorrisdotca/kuni/names/es`, `@johnmorrisdotca/kuni/names/de`, `@johnmorrisdotca/kuni/names/zh-Hans`, `@johnmorrisdotca/kuni/names/zh-Hant`, `@johnmorrisdotca/kuni/names/ko`, `@johnmorrisdotca/kuni/names/pt`, `@johnmorrisdotca/kuni/names/ar`, `@johnmorrisdotca/kuni/names/ru` | each: `names` (also the default export), with `countryName`, `countryVariants`, `countryByName`, `countries` and `fold`, and the types `Names`, `NamedCountry`, `NamesLanguage`, `NamesListOptions` and `NamesNameOptions` |
-| `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko` | each: `names` (also the default export), with `subdivisionName`, `subdivisionNameSource`, `subdivisionsByName`, `subdivisionByName`, `subdivisionsOf`, `count` and `fold`, and the types `SubdivisionNames`, `NamedSubdivision`, `NameSource`, `SubdivisionNamesLanguage` and `SubdivisionNamesSearchOptions` |
+| `@johnmorrisdotca/kuni/subdivision-names/es`, `@johnmorrisdotca/kuni/subdivision-names/de`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hans`, `@johnmorrisdotca/kuni/subdivision-names/zh-Hant`, `@johnmorrisdotca/kuni/subdivision-names/fr`, `@johnmorrisdotca/kuni/subdivision-names/ko`, `@johnmorrisdotca/kuni/subdivision-names/pt`, `@johnmorrisdotca/kuni/subdivision-names/ar`, `@johnmorrisdotca/kuni/subdivision-names/ru` | each: `names` (also the default export), with `subdivisionName`, `subdivisionNameSource`, `subdivisionsByName`, `subdivisionByName`, `subdivisionsOf`, `count` and `fold`, and the types `SubdivisionNames`, `NamedSubdivision`, `NameSource`, `SubdivisionNamesLanguage` and `SubdivisionNamesSearchOptions` |
 | `@johnmorrisdotca/kuni/places` | `continents`, `countriesOf`, `searchPlaces`, `placeFacets`, `placeTagsMatching`, `TAGS`, `cityNamesOf`, and the types `CityName`, `PlaceContinent`, `PlaceFacets`, `PlaceHit`, `PlaceKind`, `PlaceTag`, `PlaceTagId` and `SearchPlacesOptions` |
 | `@johnmorrisdotca/kuni/cities/capitals` | `capitalCities`, `CITIES_READ` |
 | `@johnmorrisdotca/kuni/cities/1m` | `cities1m`, `CITIES_READ` |
@@ -43,6 +43,7 @@ The [API reference](https://johnmorrisdotca.github.io/kuni/api.html) lists every
 A country:
 
 ```ts
+import type { CountryStatus } from "@johnmorrisdotca/kuni";
 import type { SubdivisionType } from "@johnmorrisdotca/kuni/subdivisions";
 
 interface Country {
@@ -64,6 +65,9 @@ interface Country {
   languages?: string[];           // ["ja"]
   subdivisionType?: SubdivisionType;   // "prefecture"
   aliases?: string[];             // other names it goes by
+  status: CountryStatus;
+  sovereign?: string;
+  type?: { en: string; ja: string | null };
 }
 ```
 

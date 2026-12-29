@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 72427,
-      "gzip": 23679
+      "minified": 72559,
+      "gzip": 23711
     },
     "./codes": {
       "minified": 1356,
@@ -88,8 +88,8 @@
       "gzip": 210425
     },
     "./places": {
-      "minified": 239964,
-      "gzip": 71495,
+      "minified": 240096,
+      "gzip": 71529,
       "chunks": {
         "count": 1007,
         "minified": 10247872,
@@ -141,6 +141,18 @@
       "minified": 179601,
       "gzip": 45679
     },
+    "./subdivision-names/pt": {
+      "minified": 86838,
+      "gzip": 39570
+    },
+    "./subdivision-names/ar": {
+      "minified": 334657,
+      "gzip": 46179
+    },
+    "./subdivision-names/ru": {
+      "minified": 315298,
+      "gzip": 49157
+    },
     "./names/ko": {
       "minified": 14137,
       "gzip": 4269
@@ -158,8 +170,8 @@
       "gzip": 4445
     },
     "./element": {
-      "minified": 119342,
-      "gzip": 42246,
+      "minified": 119474,
+      "gzip": 42276,
       "chunks": {
         "count": 401,
         "minified": 735335,
@@ -168,8 +180,8 @@
       }
     },
     "./element/define": {
-      "minified": 119347,
-      "gzip": 42252,
+      "minified": 119479,
+      "gzip": 42282,
       "chunks": {
         "count": 401,
         "minified": 735335,
@@ -178,8 +190,8 @@
       }
     },
     "./picker": {
-      "minified": 88360,
-      "gzip": 29230,
+      "minified": 88492,
+      "gzip": 29266,
       "chunks": {
         "count": 455,
         "minified": 4993639,
@@ -188,8 +200,8 @@
       }
     },
     "./picker/define": {
-      "minified": 88365,
-      "gzip": 29232,
+      "minified": 88497,
+      "gzip": 29267,
       "chunks": {
         "count": 455,
         "minified": 4993639,

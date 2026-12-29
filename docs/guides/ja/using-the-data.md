@@ -10,12 +10,16 @@ description: 国、行政区画、国のデータ、地域グループ、廃止�
 ### 1. 国
 
 ```ts
-import { countries, country, countryByName } from "@johnmorrisdotca/kuni";
+import { countries, country, countryByName, dependenciesOf } from "@johnmorrisdotca/kuni";
 
 country("jp");                      // alpha-2 in either case, "JPN" or "392" too
 countryByName("cote d'ivoire");     // Côte d'Ivoire, CI
 countries({ order: "ja" });         // in Japanese order, by reading where a name is in kanji
 country("DE")?.ioc;                 // "GER", the Olympic committee's code (absent where Wikidata gives none)
+countries({ status: "un-member" }).length;             // 193
+dependenciesOf("DK").map((one) => one.alpha2);         // ["FO", "GL"]
+country("BM")?.sovereign;                              // "GB"
+country("EH")?.sovereign;                              // undefined
 ```
 
 ### 2. 1つの国の行政区画

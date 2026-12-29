@@ -30,7 +30,7 @@ description: すべての import 先と、その内容と大きさです。
 | `@johnmorrisdotca/kuni/reserved` | ISO 3166-1 の外の14の場所（予約コード、利用者が割り当てるコード、事実上の独立国）と `reservedPlace(code)` | 1.6 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities` | `citySet`、`loadCities(...tiers)`、`citiesOf(code)`、`cityById(id)`：検索の機能だけで、都市は含みません | 圧縮して gzip で9.4 kB（ドキュメントサイトの数字は、必要なときに読み込む全区分を数えています） |
 | `@johnmorrisdotca/kuni/names/<language>` | ほかの言語の国名（CLDR）：フランス語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語、ポルトガル語、アラビア語、ロシア語（`/names/fr`、`/names/zh-Hans`） | gzip で各3.8〜4.5 kB |
-| `@johnmorrisdotca/kuni/subdivision-names/<language>` | フランス語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語の行政区画の名前（CLDR と Wikidata。名前ごとに出どころ付き。`/subdivision-names/es`） | gzip で各33〜46 kB（docs/bundle-size.json） |
+| `@johnmorrisdotca/kuni/subdivision-names/<language>` | フランス語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語、ポルトガル語、アラビア語、ロシア語の行政区画の名前（名前ごとに出どころ付き。`/subdivision-names/es`） | `docs/bundle-size.json` を参照 |
 | `@johnmorrisdotca/kuni/places` | 場所を選ぶ部品のための `continents()`、`countriesOf(continent)`、`searchPlaces(text, { lang, limit, match, kinds, tag })`、`placeFacets`、`cityNamesOf(code)` | 73.9 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/capitals` | 国や行政区画のすべての首都 | 188.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/1m` | 人口100万人以上の都市（首都を含みます） | 34.4 kB min+gzip |

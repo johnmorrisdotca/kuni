@@ -66,7 +66,7 @@ describe("country data generation from the committed sources", () => {
   });
 
   it("uses the chosen entity and preserves the status of observer states, territories and associated states", () => {
-    const { records } = buildStatus({
+    const { records, doc } = buildStatus({
       snapshot: snapshot<StatusSnapshot>("wikidata-status-"),
       countries: sourceCountries.map(({ alpha2, name }) => ({ alpha2, en: name.en })),
       itemOf: built.itemOf,
@@ -77,7 +77,19 @@ describe("country data generation from the committed sources", () => {
     expect(byCode.get("VA")).toMatchObject({ status: "un-observer", sovereign: null });
     expect(byCode.get("HK")).toMatchObject({ status: "special-region", sovereign: "CN" });
     expect(byCode.get("CK")).toMatchObject({ status: "territory", sovereign: "NZ", type: { en: "in free association with New Zealand", ja: "ニュージーランドとの自由連合" } });
-    expect(byCode.get("AQ")).toMatchObject({ status: "uninhabited", sovereign: null });
+    expect(byCode.get("AQ")).toMatchObject({ status: "uninhabited", sovereign: null, type: null });
+    expect(byCode.get("BQ")).toMatchObject({
+      status: "territory",
+      sovereign: "NL",
+      type: { en: "three special municipalities of the Netherlands", ja: "オランダの3つの特別自治体" },
+    });
+    for (const code of ["EH", "TW", "XK"]) {
+      expect(byCode.get(code)).toMatchObject({ status: "disputed", sovereign: null });
+    }
+    const report = doc.join("\n");
+    expect(report).toMatch(/\*\*EH\*\*.*Morocco and Sahrawi Arab Democratic Republic/);
+    expect(report).toMatch(/\*\*TW\*\*.*limited recognition.*People's Republic of China/);
+    expect(report).toMatch(/\*\*XK\*\*.*limited recognition.*Kosovo and Metohija/);
   });
 
   it("builds dated full memberships, keeps associates separate and rejects unknown subdivision members", () => {

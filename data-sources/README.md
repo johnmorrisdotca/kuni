@@ -1,6 +1,6 @@
 # The inputs
 
-Everything `pnpm data` (`scripts/build-data.ts`) reads that is not an npm package is kept here, so that the
+Everything `pnpm data` reads that is not an npm package is kept here, so that the
 build never touches the network and makes the same data from the same files every time. `sources.json` lists
 each file with the address it came from, the day it was read and its SHA-256; the build refuses a file whose
 bytes are not the recorded ones.
@@ -9,6 +9,10 @@ bytes are not the recorded ones.
 | --- | --- | --- | --- |
 | `cldr/release-48-2/subdivisions-en.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/subdivisions/en.xml | 2026-10-09 | Unicode-3.0 |
 | `cldr/release-48-2/subdivisions-ja.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/subdivisions/ja.xml | 2026-10-09 | Unicode-3.0 |
+| `cldr/release-48-2/subdivisions-{de,es,zh,zh_Hant}.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/subdivisions/ | 2026-11-18 | Unicode-3.0 |
+| `cldr/release-48-2/subdivisions-{fr,ko}.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/subdivisions/ | 2026-12-14 | Unicode-3.0 |
+| `cldr/release-48-2/subdivisions-{ar,pt,ru}.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/subdivisions/ (read from the local cache) | 2026-12-28 | Unicode-3.0 |
+| `wikidata-labels-2026-11-14.json` | Wikimedia dump labels for Spanish, German and Chinese subdivisions | 2026-11-14 | CC0 |
 | `cldr/release-48-2/validity-subdivision.xml` | https://raw.githubusercontent.com/unicode-org/cldr/release-48-2/common/validity/subdivision.xml | 2026-10-09 | Unicode-3.0 |
 | `iana/tzdb-2026e/zone.tab` | https://data.iana.org/time-zones/tzdb-2026e/zone.tab | 2026-10-09 | Public domain |
 | `iana/tlds-alpha-by-domain.txt` | https://data.iana.org/TLD/tlds-alpha-by-domain.txt (version 2026100900) | 2026-10-09 | IANA, a list of facts |
@@ -42,6 +46,7 @@ release 2026e. The TLD list has no release: IANA keeps one current file, and its
 
 ```sh
 pnpm data:fetch       # the CLDR and IANA files, again, and their lines in sources.json
+pnpm data:more-languages  # refresh the nine CLDR subdivision files and their pins
 pnpm data:wikidata    # a new Wikidata snapshot of the names, named for the day; the old one is removed
 pnpm data:facts       # a new Wikidata snapshot of the facts, named for the day; the old one is removed
 pnpm data:codes       # a new Wikidata snapshot of the IOC and withdrawn codes, named for the day; the old one is removed
@@ -81,7 +86,7 @@ Wikidata's structured data is CC0 (https://www.wikidata.org/wiki/Wikidata:Licens
 
 ## The Wikidata status snapshot
 
-`wikidata-status-<day>.json` (`scripts/fetch-wikidata-status.ts`) holds the answers to the three queries written in it, grouped by code, one line a code, each row's columns named in its `columns`: for every ISO 3166-1 alpha-2 code (P297, deprecated statements left out), what the item is an instance of (P31) with the class's English and Japanese labels, the country it is in (P17) with the alpha-2 code that country holds, and who claims it (P1336), each with the statement's rank and end. `scripts/status.ts` turns the first two into `status`, `sovereign` and `type` and stops with every problem listed when one cannot be stood behind; `scripts/status-config.ts` holds the rules and the few choices, each with its reason, and `docs/status.md` lists them. The claims are kept in the snapshot and make no record.
+`wikidata-status-<day>.json` (`scripts/fetch-wikidata-status.ts`) holds the answers to the three queries written in it, grouped by code, one line a code, each row's columns named in its `columns`: for every ISO 3166-1 alpha-2 code (P297, deprecated statements left out), what the item is an instance of (P31) with the class's English and Japanese labels, the country it is in (P17) with the alpha-2 code that country holds, and who claims it (P1336), each with the statement's rank and end. `scripts/status.ts` turns the first two into `status`, `sovereign` and `type` and stops with every problem listed when one cannot be stood behind; `scripts/status-config.ts` holds the rules and the few choices, each with its reason, and `docs/status.md` lists them. The report lists current claims (P1336) for disputed places. Only P17 and the rules above can supply a sovereign.
 ## The reserved places
 
 `iana/language-subtag-regions.json` and `wikidata-reserved-<day>.json` (`scripts/fetch-reserved.ts`) are the inputs of the `/reserved` entry. The first is IANA's Language Subtag Registry cut down to its two-letter region subtags; the SHA-256 of the whole file at the address is in `sources.json`. The second holds the answers to the six queries written in it, for the items `scripts/reserved-config.ts` names: labels, classes (P31), countries (P17), claimants (P1336), ISO 3166-2 codes (P300), populations (P1082) and the day dissolved (P576). `scripts/reserved.ts` turns them into the records and stops with every problem listed; `docs/reserved.md` lists the places and the choices.

@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kuni",
-  "version": "1.24.2",
+  "version": "1.25.0",
   "description": "Kuni 国 — Countries, states and provinces: ISO 3166 codes and English/Japanese names, subdivisions, country facts and groupings, typed lookups, on-demand country data and an optional card. Zero dependencies.",
   "keywords": [
     "countries",
@@ -416,6 +416,39 @@
         "default": "./dist/subdivision-names/ko.cjs"
       },
       "default": "./dist/subdivision-names/ko.js"
+    },
+    "./subdivision-names/pt": {
+      "import": {
+        "types": "./dist/subdivision-names/pt.d.ts",
+        "default": "./dist/subdivision-names/pt.js"
+      },
+      "require": {
+        "types": "./dist/subdivision-names/pt.d.cts",
+        "default": "./dist/subdivision-names/pt.cjs"
+      },
+      "default": "./dist/subdivision-names/pt.js"
+    },
+    "./subdivision-names/ar": {
+      "import": {
+        "types": "./dist/subdivision-names/ar.d.ts",
+        "default": "./dist/subdivision-names/ar.js"
+      },
+      "require": {
+        "types": "./dist/subdivision-names/ar.d.cts",
+        "default": "./dist/subdivision-names/ar.cjs"
+      },
+      "default": "./dist/subdivision-names/ar.js"
+    },
+    "./subdivision-names/ru": {
+      "import": {
+        "types": "./dist/subdivision-names/ru.d.ts",
+        "default": "./dist/subdivision-names/ru.js"
+      },
+      "require": {
+        "types": "./dist/subdivision-names/ru.d.cts",
+        "default": "./dist/subdivision-names/ru.cjs"
+      },
+      "default": "./dist/subdivision-names/ru.js"
     },
     "./names/ko": {
       "import": {
@@ -4926,7 +4959,7 @@
     "test:package": "pnpm build && node scripts/check-package.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:coverage && node scripts/check-package.ts",
     "prepublishOnly": "pnpm check",
-    "data": "node scripts/build-data.ts && node scripts/build-names.ts",
+    "data": "node scripts/build-data.ts && node scripts/build-names.ts && node scripts/build-subdivision-names.ts",
     "data:report": "node scripts/build-data.ts --report",
     "data:fetch": "node scripts/fetch-sources.ts",
     "data:wikidata": "node scripts/fetch-wikidata.ts",

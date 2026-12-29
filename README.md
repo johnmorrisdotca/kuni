@@ -326,6 +326,10 @@ Not every place has every value. [Limits and coverage](docs/guides/limits.md) co
 
 すべての場所にすべての値があるわけではありません。[上限と収録範囲](docs/guides/ja/limits.md)に、あるものと足りないものの数をまとめています。
 
+[Disputed places](docs/guides/disputed-places.md) explains why Kuni lists Crimea under Ukraine while Chizu draws it in Russia by default. It compares the codes, UN positions and maps for seven places.
+
+[領有権などが争われている地域](docs/guides/ja/disputed-places.md)では、Kuni がクリミアをウクライナの行政区画に載せ、Chizu が標準の地図でロシア側に描く理由を説明します。7つの地域について、コード、国連の立場、地図での表示を比べます。
+
 ## Accessibility / アクセシビリティ
 
 The lookup API gives a page names, codes and readings that a screen reader can say and a person can find by typing.

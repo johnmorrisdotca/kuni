@@ -80,7 +80,7 @@ const buildStatus = (inputs: StatusInputs): { records: StatusRecord[]; doc: stri
       if (TYPE_GAPS[alpha2] === undefined) problems.push(`${alpha2}: no class of TYPE_CLASSES among ${[...classes.values()].map((row) => `${row[2] as string} (${row[1] as string})`).join(", ") || "none"}; add one, or a line in TYPE_GAPS`);
       else used.gaps.add(alpha2);
 
-      return null;
+      return TYPE_GAPS[alpha2]?.type ?? null;
     }
     if (TYPE_GAPS[alpha2] !== undefined) problems.push(`${alpha2} is in TYPE_GAPS and has the class ${chosen.item}`);
     used.classes.add(chosen.item);
@@ -165,14 +165,19 @@ const buildStatus = (inputs: StatusInputs): { records: StatusRecord[]; doc: stri
     "## Choices",
     "",
     ...Object.entries(UN_OBSERVERS.codes).map(([code, name]) => `- **${code}** is an observer: the United Nations lists the ${name} among its non-member observer states.`),
-    ...Object.entries(NO_SOVEREIGN).map(([code, { status, why }]) => `- **${code}**, \`${status}\` with no sovereign: ${why}`),
+    ...Object.entries(NO_SOVEREIGN).map(([code, { status, why, claim }]) => {
+      const claims = current(snapshot.claims[code], code).map((row) => row[3] ?? row[1]);
+      const claimants = claims.length === 0 ? "" : ` ${claim ?? `Wikidata records ${claims.join(" and ")} under “claimed by” (P1336).`}`;
+
+      return `- **${code}** has status \`${status}\` and no sovereign. ${why}${claimants}`;
+    }),
     ...Object.entries(FREE_ASSOCIATION).map(([code, { sovereign, en, why }]) => `- **${code}** belongs to **${sovereign}** and its type is "${en}": ${why}`),
     ...Object.entries(NO_PERMANENT_RESIDENTS).map(([code, { quote, url, read }]) => `- **${code}** is \`uninhabited\` though Wikidata gives it a population: "${quote}" (${url}, read ${read}).`),
     ...Object.entries(SOVEREIGN_ITEMS).map(([item, { code, why }]) => `- A country item ${item} is read as **${code}**: ${why}`),
     ...decided.map((line) => `- **${line.slice(0, 2)}**${line.slice(2)}`),
     ...TYPE_CLASSES.filter((one) => one.why !== undefined).map((one) => `- The type from the class ${one.item}${one.en === undefined ? "" : `, ${one.en}`}${one.ja === null ? ", with no Japanese" : ""}: ${one.why}`),
     ...Object.entries(TYPE_JA_BY_CODE).map(([code, { ja, why }]) => `- **${code}** has the Japanese type ${ja}: ${why}`),
-    ...Object.entries(TYPE_GAPS).map(([code, why]) => `- **${code}** has no type: ${why}`),
+    ...Object.entries(TYPE_GAPS).map(([code, { type, why }]) => `- **${code}** ${type === undefined ? "has no type" : `has the type "${type.en}"`}. ${why}`),
     "",
     "## Countries Wikidata names that were not read as a sovereign",
     "",
