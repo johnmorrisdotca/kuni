@@ -81,7 +81,7 @@ Read from Wikidata on 2026-11-17 (`data-sources/wikidata-status-2026-11-17.json`
 - **VA** is an observer: the United Nations lists the Holy See among its non-member observer states.
 - **EH** has status `disputed` and no sovereign. Wikidata lists Western Sahara as a disputed territory (P31, preferred rank) on the United Nations list of non-self-governing territories. Wikidata records Morocco and Sahrawi Arab Democratic Republic under “claimed by” (P1336).
 - **TW** has status `disputed` and no sovereign. Wikidata lists Taiwan as a state with limited recognition (P31). Wikidata records People's Republic of China under “claimed by” (P1336).
-- **XK** has status `disputed` and no sovereign. Wikidata lists Kosovo as a state with limited recognition (P31). Its code is user-assigned. Wikidata records Kosovo and Metohija under “claimed by” (P1336).
+- **XK** has status `disputed` and no sovereign. Wikidata lists Kosovo as a state with limited recognition (P31). Its code is user-assigned. Serbia claims it as its Autonomous Province of Kosovo and Metohija (Wikidata, “claimed by”, P1336).
 - **NU** belongs to **NZ** and its type is "in free association with New Zealand": Niue is in free association with New Zealand. Wikidata names no other state for it.
 - **CK** belongs to **NZ** and its type is "in free association with New Zealand": The Cook Islands are in free association with New Zealand, as Niue is. Wikidata's class, associated state, names the arrangement and not the state in it.
 - **GS** is `uninhabited` though Wikidata gives it a population: "There are no permanent residents in the Territory but the British Antarctic Survey (BAS) operates two bases on South Georgia." (https://gov.gs/about-sgssi/, read 2026-11-17).
