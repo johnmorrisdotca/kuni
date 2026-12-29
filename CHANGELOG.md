@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Look up subdivision names in Portuguese, Arabic and Russian with `/subdivision-names/pt`, `/subdivision-names/ar` and `/subdivision-names/ru`. Each entry uses CLDR 48.2 and returns `null` for missing names. / ポルトガル語、アラビア語、ロシア語の行政区画名を、それぞれ `/subdivision-names/pt`、`/subdivision-names/ar`、`/subdivision-names/ru` で調べられます。CLDR 48.2 に名前がない場合は `null` を返します。
+- The country record for the Caribbean Netherlands (`BQ`) now describes its three special municipalities in English and Japanese. The status report explains the disputes over Taiwan and Kosovo. / カリブ・オランダ（`BQ`）の国データに、3つの特別自治体を示す英語と日本語の区分を追加しました。地位の一覧に台湾とコソボの係争の理由も記しました。
+
 ## [1.24.2] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

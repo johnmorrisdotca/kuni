@@ -30,7 +30,7 @@ description: Every import path, what it carries and its size.
 | `@johnmorrisdotca/kuni/reserved` | The 14 places outside ISO 3166-1 (reserved and user-assigned codes, de-facto states) and `reservedPlace(code)` | 1.6 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities` | `citySet`, `loadCities(...tiers)`, `citiesOf(code)` and `cityById(id)`: the lookups, with no city in it | 9.4 kB min+gzip (the docs site's figure counts every tier, which load on demand) |
 | `@johnmorrisdotca/kuni/names/<language>` | The countries' names in one more language, from CLDR: French, Spanish, German, Simplified and Traditional Chinese, Korean, Portuguese, Arabic or Russian (`/names/fr`, `/names/zh-Hans`) | 3.8–4.5 kB gzip each |
-| `@johnmorrisdotca/kuni/subdivision-names/<language>` | The subdivisions' names in French, Spanish, German, Simplified or Traditional Chinese or Korean, from CLDR and Wikidata, each with its source (`/subdivision-names/es`) | 33–46 kB gzip each (docs/bundle-size.json) |
+| `@johnmorrisdotca/kuni/subdivision-names/<language>` | The subdivisions' names in French, Spanish, German, Simplified or Traditional Chinese, Korean, Portuguese, Arabic or Russian, each with its source (`/subdivision-names/es`) | See `docs/bundle-size.json` |
 | `@johnmorrisdotca/kuni/places` | `continents()`, `countriesOf(continent)`, `searchPlaces(text, { lang, limit, match, kinds, tag })`, `placeFacets` and `cityNamesOf(code)`, for a place chooser | 73.9 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/capitals` | Every capital, of a country or of a subdivision | 188.2 kB min+gzip |
 | `@johnmorrisdotca/kuni/cities/1m` | The cities of a million people or more (capitals too) | 34.4 kB min+gzip |

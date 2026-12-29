@@ -55,6 +55,7 @@ describe("what each country is", () => {
     expect(country("JE")?.type?.en).toBe("Crown Dependency");
     expect(country("PR")?.type?.en).toBe("unincorporated territory of the United States");
     expect(country("AW")?.type).toEqual({ en: "constituent country of the Kingdom of the Netherlands", ja: "オランダ王国の構成国" });
+    expect(country("BQ")?.type).toEqual({ en: "three special municipalities of the Netherlands", ja: "オランダの3つの特別自治体" });
     expect(country("HK")?.type).toEqual({ en: "special administrative region of China", ja: "中国の特別行政区" });
     expect(country("PF")?.type?.en).toBe("overseas collectivity of France");
     expect(country("BV")?.type).toEqual({ en: "dependency of Norway", ja: "ノルウェーの属領" });
@@ -70,12 +71,11 @@ describe("what each country is", () => {
     expect(country("PR")?.type?.ja).toBe("アメリカ合衆国の未編入領域");
     expect(country("NU")?.type).toEqual({ en: "in free association with New Zealand", ja: "ニュージーランドとの自由連合" });
     // Whoever has a sovereign names it in Japanese.
-    for (const one of countries({ status: "territory" })) if (one.type?.ja != null && one.alpha2 !== "BQ") expect(one.type.ja, one.alpha2).toMatch(/の|との/);
+    for (const one of countries({ status: "territory" })) if (one.type?.ja != null) expect(one.type.ja, one.alpha2).toMatch(/の|との/);
     expect(country("JP")?.type).toBeUndefined();
     expect(country("VA")?.type).toBeUndefined();
-    // The two with no type are the two the build explains (scripts/status-config.ts, TYPE_GAPS).
     const untyped = countries().filter((one) => one.status !== "un-member" && one.status !== "un-observer" && one.type === undefined);
-    expect(untyped.map((one) => one.alpha2)).toEqual(["AQ", "BQ", "TW", "XK"]);
+    expect(untyped.map((one) => one.alpha2)).toEqual(["AQ", "TW", "XK"]);
   });
 
   it("filters by status in any order, and hands out frozen lists", () => {

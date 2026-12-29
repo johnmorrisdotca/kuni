@@ -34,11 +34,15 @@ describe("the built entries", () => {
 
   it("keep each language's subdivision names in their own entry, out of the main entry and the country names", () => {
     const files = readdirSync("dist/subdivision-names").filter((file) => file.endsWith(".js"));
-    expect(files).toHaveLength(6);
-    // Spanish, German, French and Korean are about 5,000 names each; Chinese is as many as CLDR and Wikidata give. A budget a name list cannot grow through unseen.
+    expect(files).toHaveLength(9);
     for (const file of files) expect(size(`dist/subdivision-names/${file}`), file).toBeLessThan(260 * KB);
     expect(readFileSync("dist/index.js", "utf8")).not.toContain("Cataluña");
     expect(readFileSync("dist/names/es.js", "utf8")).not.toContain("Cataluña");
+    expect(readFileSync("dist/names/pt.js", "utf8")).not.toContain("São Paulo");
+    const portuguese = readFileSync("dist/subdivision-names/pt.js", "utf8");
+    expect(portuguese).toContain("Tóquio");
+    expect(portuguese).not.toContain("طوكيو");
+    expect(portuguese).not.toContain("Токио");
   });
 
   it("keep the codes alone under 3 KB", () => {

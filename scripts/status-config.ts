@@ -55,15 +55,15 @@ const NO_PERMANENT_RESIDENTS: Record<string, { quote: string; url: string; read:
 const NO_SOVEREIGN: Record<string, { status: "disputed" | "territory"; why: string }> = {
   EH: {
     status: "disputed",
-    why: "Western Sahara: Wikidata calls it a disputed territory (P31, preferred rank) on the United Nations list of non-self-governing territories, and records two claimants (P1336), Morocco and the Sahrawi Arab Democratic Republic. No sovereign is given.",
+    why: "Wikidata lists Western Sahara as a disputed territory (P31, preferred rank) on the United Nations list of non-self-governing territories.",
   },
   TW: {
     status: "disputed",
-    why: "Taiwan keeps the name it already has. It is neither a member nor an observer of the United Nations, and no sovereign is given. No type is added.",
+    why: "Wikidata lists Taiwan as a state with limited recognition (P31).",
   },
   XK: {
     status: "disputed",
-    why: "Kosovo keeps the name it already has. It is neither a member nor an observer of the United Nations, its code is user-assigned, and no sovereign is given. No type is added.",
+    why: "Wikidata lists Kosovo as a state with limited recognition (P31). Its code is user-assigned.",
   },
 };
 
@@ -114,10 +114,13 @@ const TYPE_JA_BY_CODE: Record<string, { ja: string; why: string }> = {
   TK: { ja: "ニュージーランドの属領", why: "Tokelau: Wikidata's Japanese label for the class, 属領, leaves out whose it is." },
 };
 
-// The codes that get no type, because their item is an instance of nothing in TYPE_CLASSES.
-const TYPE_GAPS: Record<string, string> = {
-  AQ: "Antarctica: Wikidata's item is the continent, and no class of TYPE_CLASSES fits a continent.",
-  BQ: "The Caribbean Netherlands: Wikidata's item says only that it is an island group and an administrative entity. Its three islands are special municipalities of the Netherlands, which the item for the three together does not say.",
+// BQ groups three municipalities. The class of the group alone leaves out the arrangement.
+const TYPE_GAPS: Record<string, { why: string; type?: { en: string; ja: string } }> = {
+  AQ: { why: "Antarctica is a continent. None of the classes fits a continent." },
+  BQ: {
+    type: { en: "three special municipalities of the Netherlands", ja: "オランダの3つの特別自治体" },
+    why: "The Caribbean Netherlands covers Bonaire, Sint Eustatius and Saba. Wikidata lists the group as an island group and an administrative entity. The three subdivisions BQ-BO, BQ-SE and BQ-SA are each a Caribbean public entity (Q3237519).",
+  },
 };
 
 export { FREE_ASSOCIATION, NO_PERMANENT_RESIDENTS, NO_SOVEREIGN, NO_TYPE, SOVEREIGN_ITEMS, SPECIAL_REGION_CLASS, TYPE_CLASSES, TYPE_GAPS, TYPE_JA_BY_CODE, UN_OBSERVERS };

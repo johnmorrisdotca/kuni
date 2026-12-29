@@ -95,6 +95,7 @@ pnpm check            # lint, types, build, tests (sizes included) and the packe
 pnpm test:demo        # build the demo and play it in a real browser
 pnpm data             # rebuild src/data/ from data-sources/ and node_modules (no network)
 pnpm data:names     # rebuild src/names/ and src/data/names/ alone, from node_modules (no network; `pnpm data` runs it too)
+pnpm data:subdivision-names  # rebuild the nine subdivision name entries and their report (also run by pnpm data)
 pnpm data:report      # the coverage, and docs/ja-gaps.md
 pnpm data:fetch       # download the CLDR and IANA inputs again (network)
 pnpm data:wikidata    # take a new Wikidata snapshot of the names (network)

@@ -204,9 +204,9 @@ interface Country {
   /** The alpha-2 code of the state it belongs to: "GB" for Bermuda, "DK" for Greenland. Absent for a state, and where the sources name none. */
   sovereign?: string;
   /**
-   * What kind of place it is, in the words of Wikidata's class for it: "British Overseas Territory" and
+   * What kind of place it is, usually from Wikidata’s class for it: "British Overseas Territory" and
    * イギリスの海外領土. Absent for the members and observers of the United Nations; ja is null where Wikidata has no
-   * Japanese word.
+   * Japanese word. For BQ the type describes the three municipalities together.
    */
   type?: { en: string; ja: string | null };
 }
