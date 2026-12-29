@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The new [Disputed places](docs/guides/disputed-places.md) guide compares Kuni's entries, ISO codes, UN positions and Chizu's maps for seven places. / 新しいガイド「[領有権などが争われている地域](docs/guides/ja/disputed-places.md)」では、7つの地域について、Kuni の一覧、ISO のコード、国連の立場、Chizu の地図での表示を比べます。
+
 ## [1.24.2] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

@@ -74,6 +74,32 @@ describe("the README", () => {
 });
 
 describe("the other documents", () => {
+  it("lists the disputed places with Kuni's names and codes in both guides", () => {
+    for (const lang of ["en", "ja"] as const) {
+      const file = `docs/guides/${lang === "ja" ? "ja/" : ""}disputed-places.md`;
+      expect(readme).toContain(`(${file})`);
+      const guide = readFileSync(file, "utf8");
+      const sections = guide.split("\n### ").slice(1);
+      expect(sections).toHaveLength(7);
+      for (const section of sections) {
+        expect(section, file).toContain("Chizu");
+        expect(section, file).toContain(lang === "en" ? "UN" : "国連");
+        expect(section, file).toContain("ISO 3166");
+      }
+      for (const code of ["XK", "EH", "PS", "TW"]) {
+        const place = main.country(code)!;
+        expect(guide, file).toContain(`\`${code}\``);
+        expect(guide, file).toContain(place.name[lang]);
+        expect(guide, file).toContain(`\`${place.status}\``);
+      }
+      for (const code of ["CN-TW", "UA-43", "UA-40", "JP-01", "RU-SAK", "IN-JK", "IN-LA", "PK-JK", "PK-GB"]) {
+        const place = subdivisions.subdivision(code)!;
+        expect(guide, file).toContain(`\`${code}\``);
+        expect(guide, file).toContain(place.name[lang]!);
+      }
+    }
+  });
+
   it("say the version package.json says, and keep it under Unreleased in the changelog until it is released", () => {
     expect(main.VERSION).toBe(pkg.version);
     const log = readFileSync("CHANGELOG.md", "utf8");
