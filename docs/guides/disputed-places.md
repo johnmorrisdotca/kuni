@@ -55,7 +55,7 @@ Russia has controlled both since 2014. [UN General Assembly resolution 68/262](h
 
 Chizu draws both in Russia by default. On Russia's regions map, both keep their Ukrainian codes and have `disputed: true`. The `ukr` view draws them in Ukraine and removes them from Russia's regions map.
 
-### Northern Territories
+### Northern Territories (southern Kuril Islands)
 
 Japan claims Etorofu, Kunashiri, Shikotan and the Habomai islets. Russia administers them as part of Sakhalin. Kuni lists Hokkaidō as `JP-01` and Sakhalin as `RU-SAK`. ISO 3166-2 gives the four islands no separate codes, and Kuni has no separate entries for them.
 
