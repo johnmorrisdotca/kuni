@@ -51,8 +51,9 @@ const NO_PERMANENT_RESIDENTS: Record<string, { quote: string; url: string; read:
 };
 
 // The codes that are neither a member nor an observer of the United Nations and are in no other state by
-// Wikidata's P17. `status` is what they are given, `why` what the snapshot says.
-const NO_SOVEREIGN: Record<string, { status: "disputed" | "territory"; why: string }> = {
+// Wikidata's P17. `status` is what they are given, `why` what the snapshot says. `claim` says who claims the place
+// where the label of Wikidata's claimant alone does not tell a reader.
+const NO_SOVEREIGN: Record<string, { status: "disputed" | "territory"; why: string; claim?: string }> = {
   EH: {
     status: "disputed",
     why: "Wikidata lists Western Sahara as a disputed territory (P31, preferred rank) on the United Nations list of non-self-governing territories.",
@@ -64,6 +65,7 @@ const NO_SOVEREIGN: Record<string, { status: "disputed" | "territory"; why: stri
   XK: {
     status: "disputed",
     why: "Wikidata lists Kosovo as a state with limited recognition (P31). Its code is user-assigned.",
+    claim: "Serbia claims it as its Autonomous Province of Kosovo and Metohija (Wikidata, “claimed by”, P1336).",
   },
 };
 

@@ -165,9 +165,9 @@ const buildStatus = (inputs: StatusInputs): { records: StatusRecord[]; doc: stri
     "## Choices",
     "",
     ...Object.entries(UN_OBSERVERS.codes).map(([code, name]) => `- **${code}** is an observer: the United Nations lists the ${name} among its non-member observer states.`),
-    ...Object.entries(NO_SOVEREIGN).map(([code, { status, why }]) => {
+    ...Object.entries(NO_SOVEREIGN).map(([code, { status, why, claim }]) => {
       const claims = current(snapshot.claims[code], code).map((row) => row[3] ?? row[1]);
-      const claimants = claims.length === 0 ? "" : ` Wikidata records ${claims.join(" and ")} under “claimed by” (P1336).`;
+      const claimants = claims.length === 0 ? "" : ` ${claim ?? `Wikidata records ${claims.join(" and ")} under “claimed by” (P1336).`}`;
 
       return `- **${code}** has status \`${status}\` and no sovereign. ${why}${claimants}`;
     }),
