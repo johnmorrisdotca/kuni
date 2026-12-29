@@ -314,7 +314,7 @@ const SUBREGION_NAMES: Readonly<Record<string, readonly [string, string]>> = {
 // What each code that is not a member of the United Nations is, a line each: alpha2|status|sovereign|type, where
 // status is a letter (o an observer, t a territory, s a special region, d disputed, u uninhabited), sovereign an
 // alpha-2 code and type an index into STATUS_TYPES; an absent value is empty. src/rows.ts reads them.
-const STATUS_ROWS = "AI|t|GB|0\nAQ|u\nAS|t|US|1\nAW|t|NL|2\nAX|t|FI|3\nBL|t|FR|4\nBM|t|GB|0\nBQ|t|NL\nBV|u|NO|5\nCC|t|AU|6\nCK|t|NZ|7\nCW|t|NL|2\nCX|t|AU|6\nEH|d||8\nFK|t|GB|0\nFO|t|DK|9\nGF|t|FR|10\nGG|t|GB|11\nGI|t|GB|0\nGL|t|DK|9\nGP|t|FR|10\nGS|u|GB|0\nGU|t|US|1\nHK|s|CN|12\nHM|u|AU|6\nIM|t|GB|11\nIO|t|GB|0\nJE|t|GB|11\nKY|t|GB|0\nMF|t|FR|4\nMO|s|CN|12\nMP|t|US|1\nMQ|t|FR|10\nMS|t|GB|0\nNC|t|FR|4\nNF|t|AU|6\nNU|t|NZ|7\nPF|t|FR|4\nPM|t|FR|4\nPN|t|GB|0\nPR|t|US|1\nPS|o\nRE|t|FR|10\nSH|t|GB|0\nSJ|t|NO|13\nSX|t|NL|2\nTC|t|GB|0\nTF|t|FR|14\nTK|t|NZ|15\nTW|d\nUM|t|US|16\nVA|o\nVG|t|GB|0\nVI|t|US|1\nWF|t|FR|4\nXK|d\nYT|t|FR|10";
+const STATUS_ROWS = "AI|t|GB|0\nAQ|u\nAS|t|US|1\nAW|t|NL|2\nAX|t|FI|3\nBL|t|FR|4\nBM|t|GB|0\nBQ|t|NL|5\nBV|u|NO|6\nCC|t|AU|7\nCK|t|NZ|8\nCW|t|NL|2\nCX|t|AU|7\nEH|d||9\nFK|t|GB|0\nFO|t|DK|10\nGF|t|FR|11\nGG|t|GB|12\nGI|t|GB|0\nGL|t|DK|10\nGP|t|FR|11\nGS|u|GB|0\nGU|t|US|1\nHK|s|CN|13\nHM|u|AU|7\nIM|t|GB|12\nIO|t|GB|0\nJE|t|GB|12\nKY|t|GB|0\nMF|t|FR|4\nMO|s|CN|13\nMP|t|US|1\nMQ|t|FR|11\nMS|t|GB|0\nNC|t|FR|4\nNF|t|AU|7\nNU|t|NZ|8\nPF|t|FR|4\nPM|t|FR|4\nPN|t|GB|0\nPR|t|US|1\nPS|o\nRE|t|FR|11\nSH|t|GB|0\nSJ|t|NO|14\nSX|t|NL|2\nTC|t|GB|0\nTF|t|FR|15\nTK|t|NZ|16\nTW|d\nUM|t|US|17\nVA|o\nVG|t|GB|0\nVI|t|US|1\nWF|t|FR|4\nXK|d\nYT|t|FR|11";
 
 // The types, each in English and Japanese (null where Wikidata has no Japanese label for the class).
 const STATUS_TYPES: readonly (readonly [string, string | null])[] = [
@@ -323,6 +323,7 @@ const STATUS_TYPES: readonly (readonly [string, string | null])[] = [
   ["constituent country of the Kingdom of the Netherlands","オランダ王国の構成国"],
   ["autonomous region","フィンランドの自治領"],
   ["overseas collectivity of France","フランスの海外共同体"],
+  ["three special municipalities of the Netherlands","オランダの3つの特別自治体"],
   ["dependency of Norway","ノルウェーの属領"],
   ["external territory of Australia","オーストラリアの海外領土"],
   ["in free association with New Zealand","ニュージーランドとの自由連合"],
